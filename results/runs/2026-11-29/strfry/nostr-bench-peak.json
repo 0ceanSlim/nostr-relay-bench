@@ -1,0 +1,21 @@
+{
+  "relay_url": "ws://relay:7777/",
+  "relay_name": "strfry",
+  "workers": 8,
+  "num_events": 20000,
+  "async_mode": false,
+  "results": [
+    {
+      "test": "Peak Throughput",
+      "events_per_second": 1019.43,
+      "avg_latency_ms": 7.816,
+      "p50_latency_ms": 7.574,
+      "p90_latency_ms": 9.291,
+      "p95_latency_ms": 10.253,
+      "p99_latency_ms": 14.469,
+      "success_rate": 100.0,
+      "total_events": 20000,
+      "errors": 0
+    }
+  ]
+}

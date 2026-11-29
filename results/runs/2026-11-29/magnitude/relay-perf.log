@@ -1,0 +1,6 @@
+relay-1  | Magnitude Relay 0.1.0 (dev) listening on 0.0.0.0:7777: 2 reactors, 0 events, ready in 0.02s
+relay-1  | index check: all 0 blocks sound (0.00s, while serving)
+relay-1  | heavy burst: 22.1 MB in 1.0 s, 497 REQs, app -, last request kinds 1,7,30023 · limit 100
+relay-1  | heavy burst: 21.1 MB in 1.0 s, 474 REQs, app -, last request kinds 1,7,30023 · limit 100
+relay-1  | heavy burst: 23.7 MB in 0.7 s, 25 REQs, app -, last request kinds 1059 · #p×1 · limit 500 (27 more since the last line)
+relay-1  | heavy burst: 60.6 MB in 0.5 s, 493 REQs, app -, last request kinds 1059 · authors×1 · limit 500 (27 more since the last line)

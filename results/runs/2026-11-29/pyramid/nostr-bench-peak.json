@@ -1,0 +1,21 @@
+{
+  "relay_url": "ws://relay:3334/",
+  "relay_name": "pyramid",
+  "workers": 8,
+  "num_events": 20000,
+  "async_mode": false,
+  "results": [
+    {
+      "test": "Peak Throughput",
+      "events_per_second": 114.88,
+      "avg_latency_ms": 37.131,
+      "p50_latency_ms": 35.107,
+      "p90_latency_ms": 54.284,
+      "p95_latency_ms": 58.270,
+      "p99_latency_ms": 68.547,
+      "success_rate": 99.4,
+      "total_events": 19888,
+      "errors": 112
+    }
+  ]
+}

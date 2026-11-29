@@ -1,0 +1,21 @@
+{
+  "relay_url": "ws://relay:13131/",
+  "relay_name": "ditto-relay",
+  "workers": 8,
+  "num_events": 20000,
+  "async_mode": false,
+  "results": [
+    {
+      "test": "Peak Throughput",
+      "events_per_second": 8150.42,
+      "avg_latency_ms": 0.968,
+      "p50_latency_ms": 0.907,
+      "p90_latency_ms": 1.257,
+      "p95_latency_ms": 1.470,
+      "p99_latency_ms": 2.320,
+      "success_rate": 100.0,
+      "total_events": 20000,
+      "errors": 0
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+relay-1  | [2m2026-11-29T07:11:00.767328Z[0m [32m INFO[0m [2mditto_relay::rank[0m[2m:[0m rebuilding scores for ranked sorts
+relay-1  | [2m2026-11-29T07:11:00.767535Z[0m [32m INFO[0m [2mditto_relay[0m[2m:[0m opened LMDB at /data/db
+relay-1  | [2m2026-11-29T07:11:00.773570Z[0m [32m INFO[0m [2mditto_relay[0m[2m:[0m opened the search index at /data/search
+relay-1  | [2m2026-11-29T07:11:00.774565Z[0m [32m INFO[0m [2mditto_relay[0m[2m:[0m listening on ws://0.0.0.0:13131
+relay-1  | [2m2026-11-29T07:11:00.774601Z[0m [32m INFO[0m [2mditto_relay[0m[2m:[0m serving metrics on http://127.0.0.1:13133/metrics
+relay-1  | [2m2026-11-29T07:11:00.776714Z[0m [32m INFO[0m [2mditto_relay::key[0m[2m:[0m made a new secret key in /data/secret.key
+relay-1  | [2m2026-11-29T07:11:00.776734Z[0m [32m INFO[0m [2mditto_relay[0m[2m:[0m the relay's pubkey is 7f796d8583e34d32b91b2d0dabd6f35d5331492f073cbe873c1c3b515e2e370f
+relay-1  | [2m2026-11-29T07:11:00.778812Z[0m [32m INFO[0m [2mditto_relay::search[0m[2m:[0m search index caught up to 1
+relay-1  | [2m2026-11-29T07:11:32.473255Z[0m [33m WARN[0m [2mditto_relay::metrics[0m[2m:[0m a commit took 1.3s
+relay-1  | [2m2026-11-29T07:11:32.473987Z[0m [33m WARN[0m [2mditto_relay::store[0m[2m:[0m 1 of a batch of 1 writes took 1s or more: queued up to 8.1µs, behind its longest phase since the last batch batch (3.9ms), then the batch took 1.3s; kinds 1059; 1 slow writes since last said
+relay-1  | [2m2026-11-29T07:11:54.795975Z[0m [33m WARN[0m [2mditto_relay::store[0m[2m:[0m 170 of a batch of 170 writes took 1s or more: queued up to 1.1ms, behind its longest phase since the last batch batch (1.2ms), then the batch took 3.6s; kinds 1059; 681 slow writes since last said

@@ -1,0 +1,21 @@
+{
+  "relay_url": "ws://relay:7777/",
+  "relay_name": "wisp",
+  "workers": 8,
+  "num_events": 20000,
+  "async_mode": false,
+  "results": [
+    {
+      "test": "Peak Throughput",
+      "events_per_second": 1804.26,
+      "avg_latency_ms": 4.425,
+      "p50_latency_ms": 4.115,
+      "p90_latency_ms": 5.704,
+      "p95_latency_ms": 6.384,
+      "p99_latency_ms": 8.113,
+      "success_rate": 100.0,
+      "total_events": 20000,
+      "errors": 0
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+ "relay": "grain",
+ "name": "grain",
+ "version": "v0.8.3",
+ "commit": "6091e2ccee0059ed4bdd2994849839fecd2a2cfc",
+ "started": "2026-11-29T07:15:48+00:00",
+ "activity": {
+  "commits_90d": 82,
+  "last_commit": "2026-11-27"
+ },
+ "steps": {
+  "ingest_public": {
+   "rc": 2,
+   "tail": ""
+  },
+  "ingest_dup": {
+   "rc": 2,
+   "tail": ""
+  },
+  "query_classic": {
+   "rc": 2,
+   "tail": ""
+  },
+  "ingest_wraps": {
+   "rc": 0,
+   "tail": ""
+  },
+  "query_vector": {
+   "rc": 2,
+   "tail": ""
+  },
+  "query_count": {
+   "rc": 0,
+   "tail": ""
+  },
+  "neg_light": {
+   "rc": 0,
+   "tail": ""
+  },
+  "neg_heavy": {
+   "rc": 0,
+   "tail": ""
+  },
+  "fanout": {
+   "rc": 2,
+   "tail": ""
+  },
+  "idle": {
+   "rc": 0,
+   "tail": ""
+  },
+  "write_roundtrip": {
+   "rc": 0,
+   "tail": ""
+  },
+  "relay_tester": {
+   "rc": 0
+  }
+ },
+ "nip11": {
+  "name": "\ud83c\udf3e GRAIN Relay",
+  "description": "Go Relay Architecture for Implementing Nostr",
+  "banner": "",
+  "icon": "",
+  "pubkey": "",
+  "contact": "",
+  "supported_nips": [
+   1,
+   9,
+   11,
+   40,
+   42,
+   45,
+   50,
+   70,
+   86
+  ],
+  "software": "https://github.com/0ceanslim/grain",
+  "version": "v0.8.3",
+  "privacy_policy": "",
+  "terms_of_service": "",
+  "limitation": {
+   "max_message_length": 524288,
+   "max_subscriptions": 200,
+   "max_limit": 500,
+   "auth_required": false,
+   "payment_required": false,
+   "restricted_writes": false,
+   "created_at_lower_limit": 1577836800,
+   "created_at_upper_limit": 1795936851
+  },
+  "relay_countries": null,
+  "language_tags": [
+   "en",
+   "en-US"
+  ],
+  "tags": [
+   "open-access",
+   "community"
+  ],
+  "posting_policy": ""
+ },
+ "footprint": {
+  "rss_mb": 253.1,
+  "disk_mb": 3189.2
+ },
+ "nip11_default": {
+  "name": "\ud83c\udf3e GRAIN Relay",
+  "description": "Go Relay Architecture for Implementing Nostr",
+  "banner": "",
+  "icon": "",
+  "pubkey": "",
+  "contact": "",
+  "supported_nips": [
+   1,
+   9,
+   11,
+   40,
+   42,
+   45,
+   50,
+   70,
+   86
+  ],
+  "software": "https://github.com/0ceanslim/grain",
+  "version": "v0.8.3",
+  "privacy_policy": "",
+  "terms_of_service": "",
+  "limitation": {
+   "max_message_length": 524288,
+   "max_subscriptions": 10,
+   "max_limit": 500,
+   "auth_required": false,
+   "payment_required": false,
+   "restricted_writes": false,
+   "created_at_lower_limit": 1577836800,
+   "created_at_upper_limit": 1795937547
+  },
+  "relay_countries": null,
+  "language_tags": [
+   "en",
+   "en-US"
+  ],
+  "tags": [
+   "open-access",
+   "community"
+  ],
+  "posting_policy": ""
+ },
+ "minutes": 13.6
+}
