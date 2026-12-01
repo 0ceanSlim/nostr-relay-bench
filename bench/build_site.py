@@ -35,7 +35,7 @@ def main():
     for d in sorted((ROOT / "relays").iterdir()):
         if (d / "relay.toml").exists():
             m = load(d / "relay.toml")
-            relays[d.name] = {k: m.get(k) for k in ("name", "repo", "track", "heavy", "disabled", "notes", "private_giftwraps", "maintainers")}
+            relays[d.name] = {k: m.get(k) for k in ("name", "repo", "track", "heavy", "disabled", "notes", "private_giftwraps", "maintainers", "durable_commit", "durability_note")}
     out = {"capability": cap, "catalog": load(ROOT / "catalog.toml")["relay"], "benched": relays}
     (OUT / "meta.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("site/data written")
