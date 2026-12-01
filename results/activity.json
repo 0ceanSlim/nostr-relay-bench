@@ -1,10 +1,10 @@
 {
- "date": "2026-11-29",
+ "date": "2026-12-01",
  "relays": {
   "vespa-relay": {
    "name": "vespa-relay",
-   "commits_90d": 977,
-   "last_commit": "2026-11-27"
+   "commits_90d": 944,
+   "last_commit": "2026-11-30"
   },
   "morp": {
    "name": "MORP",
@@ -18,7 +18,7 @@
   },
   "nostream": {
    "name": "nostream",
-   "commits_90d": 517,
+   "commits_90d": 535,
    "last_commit": "2026-11-29"
   },
   "ditto-relay": {
@@ -38,8 +38,8 @@
   },
   "grain": {
    "name": "grain",
-   "commits_90d": 82,
-   "last_commit": "2026-11-27"
+   "commits_90d": 91,
+   "last_commit": "2026-11-29"
   },
   "mattn-nostr-relay": {
    "name": "nostr-relay (mattn)",
@@ -108,7 +108,7 @@
   },
   "chronicle": {
    "name": "chronicle",
-   "commits_90d": 9,
+   "commits_90d": 8,
    "last_commit": "2026-10-16"
   },
   "superconductor": {
@@ -193,8 +193,9 @@
   },
   "nostr-rs-relay": {
    "name": "nostr-rs-relay",
-   "commits_90d": 3,
-   "last_commit": "2026-11-20"
+   "commits_90d": null,
+   "last_commit": null,
+   "error": "exit 128: git clone -q --bare --filter=blob:none --depth=1 https://git.sr.ht/~gheartsfield/nostr-rs-relay /home/oceanslim/nostr-relay-bench/.cache/git/act-nostr-rs-relay\nfatal: unable to access 'https"
   },
   "rely": {
    "name": "rely",
@@ -283,8 +284,9 @@
   },
   "netstr": {
    "name": "netstr",
-   "commits_90d": 0,
-   "last_commit": "2024-12-04"
+   "commits_90d": null,
+   "last_commit": null,
+   "error": "exit 128: git clone -q --bare --filter=blob:none --depth=1 https://github.com/bezysoftware/netstr /home/oceanslim/nostr-relay-bench/.cache/git/act-netstr\nfatal: could not read Username for 'https://gi"
   },
   "jingle": {
    "name": "jingle",
@@ -378,8 +380,8 @@
   },
   "Ditto (server)": {
    "name": "Ditto (server)",
-   "commits_90d": 592,
-   "last_commit": "2026-11-28"
+   "commits_90d": 602,
+   "last_commit": "2026-11-29"
   },
   "lisp-nostr-relay": {
    "name": "lisp-nostr-relay",
@@ -393,8 +395,8 @@
   },
   "nostr-relay-builder": {
    "name": "nostr-relay-builder",
-   "commits_90d": 96,
-   "last_commit": "2026-11-29"
+   "commits_90d": 102,
+   "last_commit": "2026-11-30"
   },
   "nak serve": {
    "name": "nak serve",

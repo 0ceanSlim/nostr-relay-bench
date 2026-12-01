@@ -1,0 +1,47 @@
+{
+ "relay": "nosfry",
+ "name": "nosfry",
+ "version": "v0.4.0",
+ "commit": "d7893c832f106dc941334ba8b91819243a3ba373",
+ "started": "2026-12-01T00:02:29+00:00",
+ "activity": {
+  "commits_90d": 214,
+  "last_commit": "2026-11-28"
+ },
+ "steps": {
+  "relay_tester": {
+   "rc": 0
+  }
+ },
+ "error": "nosfry (perf) never answered NIP-11\nrelay-1  | \u001b[2m2026-12-01T00:02:36.188665Z\u001b[0m \u001b[31mERROR\u001b[0m \u001b[2mnosfry\u001b[0m\u001b[2m:\u001b[0m fatal \u001b[3merr\u001b[0m\u001b[2m=\u001b[0mconfig: TOML parse error at line 24, column 8\nrelay-1  |    |\nrelay-1  | 24 | [relay.auth]\nrelay-1  |    |        ^^^^\nrelay-1  | unknown field `auth`, expected one of `listen`, `profiles`, `service_url`, `service_url_aliases`, `onion`, `iroh`, `nofiles`, `max_websocket_payload_size`, `auto_ping_seconds`, `tcp_keepalive`, `max_pending_outbound_bytes`, `max_pending_outbound_bytes_total`, `max_sync_memory_bytes`, `max_subscription_bytes_total`, `max_connections`, `metrics`, `query_timeslice_budget_microseconds`, `limits`, `filter_validation`, `threads`, `compression`, `write_policy`, `access`, `management`, `info`\nrelay-1  | \n",
+ "nip11_default": {
+  "limitation": {
+   "auth_required": false,
+   "created_at_lower_limit": 94608000,
+   "created_at_upper_limit": 900,
+   "default_limit": 500,
+   "max_event_tags": 2000,
+   "max_limit": 500,
+   "max_message_length": 65546,
+   "max_subid_length": 64,
+   "max_subscriptions": 200,
+   "payment_required": false,
+   "restricted_writes": false
+  },
+  "name": "nosfry",
+  "software": "https://github.com/qntx/nosfry",
+  "supported_nips": [
+   1,
+   9,
+   11,
+   40,
+   45,
+   62,
+   67,
+   70,
+   77
+  ],
+  "version": "0.4.0"
+ },
+ "minutes": 3.1
+}

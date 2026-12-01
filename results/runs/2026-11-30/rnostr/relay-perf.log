@@ -1,0 +1,18 @@
+relay-1  | 2026-12-01T04:15:13.122213Z  INFO rnostr::relay: Start relay server
+relay-1  | 2026-12-01T04:15:13.122452Z  INFO nostr_relay::app: Watch config file "./config/rnostr.toml", config will be overrided by ENV seting with prefix `RNOSTR_`
+relay-1  | 2026-12-01T04:15:13.138544Z  INFO nostr_relay::app: Setting { information: Information { name: "rnostr", description: "A high-performance and scalable nostr relay written in Rust.", pubkey: None, contact: None, software: "https://github.com/rnostr/rnostr", version: "0.5.1", supported_nips: [1, 2, 4, 9, 11, 12, 15, 16, 20, 22, 25, 26, 28, 33, 40, 70] }, data: Data { path: "./data", db_query_timeout: Some(NonZeroDuration(100ms)) }, thread: Thread { http: 0, reader: 0 }, network: Network { host: "0.0.0.0", port: 8080, heartbeat_timeout: NonZeroDuration(120s), heartbeat_interval: NonZeroDuration(60s), real_ip_header: None, index_redirect_to: None }, limitation: Limitation { max_message_length: 524288, max_subscriptions: 200, max_filters: 10, max_limit: 5000, max_subid_length: 100, min_prefix: 10, max_event_tags: 5000, max_event_time_older_than_now: 94608000, max_event_time_newer_than_now: 900 }, extra: {"metrics": Object {"auth": String("auth_key"), "enabled": Bool(true)}, "count": Object {"enabled": Bool(false)}, "rate_limiter": Object {"enabled": Bool(false)}, "search": Object {"enabled": Bool(false)}, "auth": Object {"enabled": Bool(false)}}, extensions: {}, ext_information: {}, ext_limitation: {}, write_restrictions: {} }
+relay-1  | 2026-12-01T04:15:13.167289Z  INFO nostr_relay::server: starting 2 reader workers
+relay-1  | 2026-12-01T04:15:13.170606Z  INFO nostr_relay::app: Add extension metrics
+relay-1  | 2026-12-01T04:15:13.171067Z  INFO nostr_relay::app: Add extension auth
+relay-1  | 2026-12-01T04:15:13.171387Z  INFO nostr_relay::app: Add extension rate_limiter
+relay-1  | 2026-12-01T04:15:13.171426Z  INFO nostr_relay::app: Add extension count
+relay-1  | 2026-12-01T04:15:13.171443Z  INFO nostr_relay::app: Add extension event_policy
+relay-1  | 2026-12-01T04:15:13.171457Z  INFO nostr_extensions::event_policy: Loaded event write policy enabled=false allowed_kinds={}
+relay-1  | 2026-12-01T04:15:13.171471Z  INFO nostr_relay::app: Add extension search
+relay-1  | 2026-12-01T04:15:13.171920Z  INFO nostr_relay::app: Add extension negentropy
+relay-1  | 2026-12-01T04:15:13.171961Z  INFO nostr_relay::app: Start http server 0.0.0.0:8080
+relay-1  | 2026-12-01T04:15:13.174472Z  INFO actix_server::builder: starting 2 workers
+relay-1  | 2026-12-01T04:15:13.174526Z  INFO actix_server::server: Actix runtime found; starting in Actix runtime
+relay-1  | 2026-12-01T04:15:13.174560Z  INFO actix_server::server: starting service: "actix-web-service-0.0.0.0:8080", workers: 2, listening on: 0.0.0.0:8080
+relay-1  | 2026-12-01T04:15:13.181456Z  INFO nostr_relay::writer: Actor writer started
+relay-1  | 2026-12-01T04:15:13.181919Z  INFO nostr_relay::server: Actor server started

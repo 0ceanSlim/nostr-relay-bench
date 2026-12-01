@@ -1,0 +1,6 @@
+relay-1  | [2m2026-12-01T00:02:36.188665Z[0m [31mERROR[0m [2mnosfry[0m[2m:[0m fatal [3merr[0m[2m=[0mconfig: TOML parse error at line 24, column 8
+relay-1  |    |
+relay-1  | 24 | [relay.auth]
+relay-1  |    |        ^^^^
+relay-1  | unknown field `auth`, expected one of `listen`, `profiles`, `service_url`, `service_url_aliases`, `onion`, `iroh`, `nofiles`, `max_websocket_payload_size`, `auto_ping_seconds`, `tcp_keepalive`, `max_pending_outbound_bytes`, `max_pending_outbound_bytes_total`, `max_sync_memory_bytes`, `max_subscription_bytes_total`, `max_connections`, `metrics`, `query_timeslice_budget_microseconds`, `limits`, `filter_validation`, `threads`, `compression`, `write_policy`, `access`, `management`, `info`
+relay-1  | 
