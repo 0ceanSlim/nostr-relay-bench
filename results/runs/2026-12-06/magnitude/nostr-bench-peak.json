@@ -1,0 +1,21 @@
+{
+  "relay_url": "ws://relay:7777/",
+  "relay_name": "magnitude",
+  "workers": 8,
+  "num_events": 20000,
+  "async_mode": false,
+  "results": [
+    {
+      "test": "Peak Throughput",
+      "events_per_second": 8858.65,
+      "avg_latency_ms": 0.899,
+      "p50_latency_ms": 0.824,
+      "p90_latency_ms": 1.079,
+      "p95_latency_ms": 1.197,
+      "p99_latency_ms": 1.801,
+      "success_rate": 100.0,
+      "total_events": 20000,
+      "errors": 0
+    }
+  ]
+}

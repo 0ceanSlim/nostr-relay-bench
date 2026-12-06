@@ -1,0 +1,8 @@
+relay-1  | [2m2026-12-06T07:01:09.214001Z[0m [32m INFO[0m [2mditto_relay::rank[0m[2m:[0m rebuilding scores for ranked sorts
+relay-1  | [2m2026-12-06T07:01:09.216124Z[0m [32m INFO[0m [2mditto_relay[0m[2m:[0m opened LMDB at /data/db
+relay-1  | [2m2026-12-06T07:01:09.233329Z[0m [32m INFO[0m [2mditto_relay[0m[2m:[0m opened the search index at /data/search
+relay-1  | [2m2026-12-06T07:01:09.233665Z[0m [32m INFO[0m [2mditto_relay[0m[2m:[0m listening on ws://0.0.0.0:13131
+relay-1  | [2m2026-12-06T07:01:09.233697Z[0m [32m INFO[0m [2mditto_relay[0m[2m:[0m serving metrics on http://127.0.0.1:13133/metrics
+relay-1  | [2m2026-12-06T07:01:09.241065Z[0m [32m INFO[0m [2mditto_relay::key[0m[2m:[0m made a new secret key in /data/secret.key
+relay-1  | [2m2026-12-06T07:01:09.241491Z[0m [32m INFO[0m [2mditto_relay[0m[2m:[0m the relay's pubkey is 472cbf1ef95c1147a45a0e6da4121154deffa65ad1de71b6ca4ef5a459d1fda1
+relay-1  | [2m2026-12-06T07:01:09.242901Z[0m [32m INFO[0m [2mditto_relay::search[0m[2m:[0m search index caught up to 1

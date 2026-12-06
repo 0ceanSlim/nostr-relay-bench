@@ -1,0 +1,133 @@
+{
+ "relay": "ditto-relay",
+ "name": "ditto-relay",
+ "version": "v2.5.2",
+ "commit": "8d0dff52a644dfedd8ca503fa101d38ba87ed7ff",
+ "started": "2026-12-06T07:00:58+00:00",
+ "activity": {
+  "commits_90d": 176,
+  "last_commit": "2026-12-01"
+ },
+ "steps": {
+  "ingest_public": {
+   "rc": 0,
+   "tail": ""
+  },
+  "ingest_dup": {
+   "rc": 0,
+   "tail": ""
+  },
+  "query_classic": {
+   "rc": 2,
+   "tail": ""
+  },
+  "ingest_wraps": {
+   "rc": 0,
+   "tail": ""
+  },
+  "query_vector": {
+   "rc": 0,
+   "tail": ""
+  },
+  "query_count": {
+   "rc": 0,
+   "tail": ""
+  },
+  "neg_light": {
+   "rc": 0,
+   "tail": ""
+  },
+  "neg_heavy": {
+   "rc": 0,
+   "tail": ""
+  },
+  "fanout": {
+   "rc": 0,
+   "tail": ""
+  },
+  "idle": {
+   "rc": 0,
+   "tail": ""
+  },
+  "write_roundtrip": {
+   "rc": 0,
+   "tail": ""
+  },
+  "relay_tester": {
+   "rc": 0
+  }
+ },
+ "nip11": {
+  "name": "Ditto Relay",
+  "description": "",
+  "supported_nips": [
+   1,
+   9,
+   11,
+   40,
+   42,
+   45,
+   50,
+   62,
+   70,
+   77
+  ],
+  "version": "2.5.2",
+  "limitation": {
+   "max_message_length": 4000000,
+   "max_subscriptions": 200,
+   "max_filters": 100,
+   "max_subid_length": 100,
+   "max_limit": 5000,
+   "default_limit": 100,
+   "created_at_upper_limit": 900,
+   "min_pow_difficulty": 0,
+   "auth_required": false,
+   "payment_required": false,
+   "max_filter_values": 20000
+  },
+  "software": "https://gitworkshop.dev/soapbox.pub/ditto-relay",
+  "icon": "http://relay:13131/icon.png",
+  "banner": "http://relay:13131/banner.jpg",
+  "self": "472cbf1ef95c1147a45a0e6da4121154deffa65ad1de71b6ca4ef5a459d1fda1"
+ },
+ "footprint": {
+  "rss_mb": 639.1,
+  "disk_mb": 1917.4
+ },
+ "nip11_default": {
+  "name": "Ditto Relay",
+  "description": "",
+  "supported_nips": [
+   1,
+   9,
+   11,
+   40,
+   42,
+   45,
+   50,
+   62,
+   70,
+   77
+  ],
+  "version": "2.5.2",
+  "limitation": {
+   "max_message_length": 4000000,
+   "max_subscriptions": 20,
+   "max_filters": 100,
+   "max_subid_length": 100,
+   "max_limit": 1000,
+   "default_limit": 100,
+   "created_at_upper_limit": 900,
+   "min_pow_difficulty": 0,
+   "auth_required": false,
+   "payment_required": false,
+   "max_filter_values": 20000
+  },
+  "software": "https://gitworkshop.dev/soapbox.pub/ditto-relay",
+  "icon": "http://relay:13131/icon.png",
+  "banner": "http://relay:13131/banner.jpg",
+  "self": "e8ea0d2e094a7e2919f9d4266247379c3c19d702caa11341fd059d7a36be79ee"
+ },
+ "minutes": 4.7
+}

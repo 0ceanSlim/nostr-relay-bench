@@ -1,55 +1,55 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-06",
  "relays": {
   "vespa-relay": {
    "name": "vespa-relay",
-   "commits_90d": 944,
-   "last_commit": "2026-11-30"
+   "commits_90d": 847,
+   "last_commit": "2026-12-05"
   },
   "morp": {
    "name": "MORP",
-   "commits_90d": 205,
-   "last_commit": "2026-11-27"
+   "commits_90d": 206,
+   "last_commit": "2026-12-06"
   },
   "nostrfy": {
    "name": "nostrfy",
-   "commits_90d": 410,
+   "commits_90d": 373,
    "last_commit": "2026-11-10"
   },
   "nostream": {
    "name": "nostream",
-   "commits_90d": 535,
-   "last_commit": "2026-11-29"
+   "commits_90d": 580,
+   "last_commit": "2026-12-06"
   },
   "ditto-relay": {
    "name": "ditto-relay",
-   "commits_90d": 167,
-   "last_commit": "2026-11-26"
+   "commits_90d": 176,
+   "last_commit": "2026-12-01"
   },
   "newlay": {
    "name": "newlay",
-   "commits_90d": 84,
-   "last_commit": "2026-11-27"
+   "commits_90d": 97,
+   "last_commit": "2026-12-04"
   },
   "zapstore-relay": {
    "name": "zapstore relay",
-   "commits_90d": 103,
+   "commits_90d": 102,
    "last_commit": "2026-11-17"
   },
   "grain": {
    "name": "grain",
-   "commits_90d": 91,
-   "last_commit": "2026-11-29"
+   "commits_90d": 86,
+   "last_commit": "2026-12-02"
   },
   "mattn-nostr-relay": {
    "name": "nostr-relay (mattn)",
-   "commits_90d": 63,
+   "commits_90d": 42,
    "last_commit": "2026-11-25"
   },
   "citrine": {
    "name": "Citrine",
-   "commits_90d": 132,
-   "last_commit": "2026-11-28"
+   "commits_90d": 164,
+   "last_commit": "2026-12-04"
   },
   "swarm": {
    "name": "swarm",
@@ -58,13 +58,13 @@
   },
   "pyramid": {
    "name": "pyramid",
-   "commits_90d": 46,
+   "commits_90d": 45,
    "last_commit": "2026-11-27"
   },
   "rnostr": {
    "name": "rnostr",
-   "commits_90d": 12,
-   "last_commit": "2026-11-29"
+   "commits_90d": 14,
+   "last_commit": "2026-12-04"
   },
   "wisp": {
    "name": "wisp",
@@ -73,8 +73,8 @@
   },
   "orly": {
    "name": "ORLY",
-   "commits_90d": 17,
-   "last_commit": "2026-11-23"
+   "commits_90d": 28,
+   "last_commit": "2026-12-04"
   },
   "wot-relay": {
    "name": "wot-relay",
@@ -103,22 +103,22 @@
   },
   "cagliostr": {
    "name": "cagliostr",
-   "commits_90d": 30,
-   "last_commit": "2026-10-17"
+   "commits_90d": 9,
+   "last_commit": "2026-12-02"
   },
   "chronicle": {
    "name": "chronicle",
-   "commits_90d": 8,
+   "commits_90d": 7,
    "last_commit": "2026-10-16"
   },
   "superconductor": {
    "name": "SuperConductor",
-   "commits_90d": 46,
+   "commits_90d": 44,
    "last_commit": "2026-11-18"
   },
   "bcr-relay": {
    "name": "bcr-relay",
-   "commits_90d": 2,
+   "commits_90d": 1,
    "last_commit": "2026-09-24"
   },
   "cfrelay": {
@@ -128,7 +128,7 @@
   },
   "Nostra (Notra)": {
    "name": "Nostra (Notra)",
-   "commits_90d": 22,
+   "commits_90d": 19,
    "last_commit": "2026-09-20"
   },
   "Relayer Basic": {
@@ -138,12 +138,12 @@
   },
   "nostrdb-rs": {
    "name": "nostrdb-rs",
-   "commits_90d": 7,
+   "commits_90d": 5,
    "last_commit": "2026-09-07"
   },
   "strfry": {
    "name": "strfry",
-   "commits_90d": 2,
+   "commits_90d": 0,
    "last_commit": "2026-09-04"
   },
   "Transpher": {
@@ -163,8 +163,8 @@
   },
   "LNbits nostrrelay": {
    "name": "LNbits nostrrelay",
-   "commits_90d": 3,
-   "last_commit": "2026-11-09"
+   "commits_90d": 5,
+   "last_commit": "2026-12-02"
   },
   "NNostr": {
    "name": "NNostr",
@@ -193,9 +193,8 @@
   },
   "nostr-rs-relay": {
    "name": "nostr-rs-relay",
-   "commits_90d": null,
-   "last_commit": null,
-   "error": "exit 128: git clone -q --bare --filter=blob:none --depth=1 https://git.sr.ht/~gheartsfield/nostr-rs-relay /home/oceanslim/nostr-relay-bench/.cache/git/act-nostr-rs-relay\nfatal: unable to access 'https"
+   "commits_90d": 3,
+   "last_commit": "2026-11-20"
   },
   "rely": {
    "name": "rely",
@@ -330,8 +329,9 @@
   },
   "Nex": {
    "name": "Nex",
-   "commits_90d": 0,
-   "last_commit": "2023-02-14"
+   "commits_90d": null,
+   "last_commit": null,
+   "error": "exit 128: git clone -q --bare --filter=blob:none --depth=1 https://github.com/aaronrussell/nex /home/oceanslim/nostr-relay-bench/.cache/git/act-Nex\nfatal: could not read Username for 'https://github.c"
   },
   "me.untethr.nostr-relay": {
    "name": "me.untethr.nostr-relay",
@@ -365,7 +365,7 @@
   },
   "zooid": {
    "name": "zooid",
-   "commits_90d": 40,
+   "commits_90d": 30,
    "last_commit": "2026-11-11"
   },
   "Parrhesia": {
@@ -380,12 +380,12 @@
   },
   "Ditto (server)": {
    "name": "Ditto (server)",
-   "commits_90d": 602,
+   "commits_90d": 578,
    "last_commit": "2026-11-29"
   },
   "lisp-nostr-relay": {
    "name": "lisp-nostr-relay",
-   "commits_90d": 26,
+   "commits_90d": 14,
    "last_commit": "2026-11-25"
   },
   "SW2": {
@@ -395,18 +395,18 @@
   },
   "nostr-relay-builder": {
    "name": "nostr-relay-builder",
-   "commits_90d": 102,
-   "last_commit": "2026-11-30"
+   "commits_90d": 118,
+   "last_commit": "2026-12-06"
   },
   "nak serve": {
    "name": "nak serve",
-   "commits_90d": 88,
+   "commits_90d": 75,
    "last_commit": "2026-11-28"
   },
   "smartflowsocial-blastr": {
    "name": "smartflowsocial-blastr",
-   "commits_90d": 36,
-   "last_commit": "2026-11-25"
+   "commits_90d": 38,
+   "last_commit": "2026-12-06"
   },
   "relaycreator": {
    "name": "relaycreator",
@@ -420,12 +420,12 @@
   },
   "Bucket": {
    "name": "Bucket",
-   "commits_90d": 3,
-   "last_commit": "2026-10-23"
+   "commits_90d": 5,
+   "last_commit": "2026-12-01"
   },
   "Snowflare": {
    "name": "Snowflare",
-   "commits_90d": 33,
+   "commits_90d": 3,
    "last_commit": "2026-10-03"
   },
   "nostr-relay (CodyTseng)": {
