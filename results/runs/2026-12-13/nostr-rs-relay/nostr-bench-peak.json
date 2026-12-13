@@ -1,0 +1,21 @@
+{
+  "relay_url": "ws://relay:8080/",
+  "relay_name": "nostr-rs-relay",
+  "workers": 8,
+  "num_events": 20000,
+  "async_mode": false,
+  "results": [
+    {
+      "test": "Peak Throughput",
+      "events_per_second": 1158.22,
+      "avg_latency_ms": 6.905,
+      "p50_latency_ms": 3.314,
+      "p90_latency_ms": 29.666,
+      "p95_latency_ms": 31.621,
+      "p99_latency_ms": 33.695,
+      "success_rate": 100.0,
+      "total_events": 20000,
+      "errors": 0
+    }
+  ]
+}
