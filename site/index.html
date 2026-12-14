@@ -22,7 +22,7 @@
 <main>
   <header class="head">
     <h1>Nostr relay bench</h1>
-    <p>Every actively developed Nostr relay, built from its latest release, loaded with the same million events on the same machine every week, checked against the protocol, and scored on what operators and clients need. Pick yours above to see where it stands and what would move it most.</p>
+    <p>Every Nostr relay built from its latest release, loaded with an 80% public / 20% NIP-17 workload on the same hardware, audited for crypto &amp; crash durability, checked against NIP-01, and scored on capability. Pick yours above to see where it stands.</p>
     <div class="statline" id="statline"></div>
   </header>
 
@@ -46,7 +46,7 @@
   <nav class="tabs" role="tablist" id="tabs"></nav>
 
   <section class="panel-tab" data-tab="board" role="tabpanel">
-    <p class="lede">Performance is each relay against strfry in the same run (strfry = 100) across writing, reading, live delivery and connections. Correctness is the share of relay-tester's required checks passed by the relay as shipped. Capability is the weighted score out of 100. Click a column to sort and a row for the details.</p>
+    <p class="lede">Performance is each relay against strfry in the same run (strfry = 100), weighted 30% writing, 35% reading (pure REQ→EOSE), 20% live delivery (p50 + p99), and 15% connections. Correctness is relay-tester required checks passed; Strict Durable filters to relays passing SIGKILL crash recovery with synchronous commits. Click a column to sort and a row for details.</p>
     <div><div class="seg" role="group" aria-label="Which relays" id="scope"></div></div>
     <div class="card scroll" style="padding:0"><table class="board" id="board"></table></div>
   </section>

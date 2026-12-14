@@ -10,14 +10,15 @@ ROOT = Path(__file__).resolve().parent.parent
 # relay-bench step -> metric family. "private" covers gift-wrap mailboxes (NIP-17 inboxes and
 # Vector's community planes), which a relay may keep to the recipient by design.
 FAMILY = {
-    "ingest": "write", "ingest_dup": "write",
-    "latest_1": "read", "latest_100": "read", "latest_500": "read", "author": "read", "kind": "read",
-    "author_kind": "read", "tag": "read", "time_window": "read", "exact_id": "read", "exact_ids_100": "read",
-    "miss": "read", "multi_filter": "read",
-    "dm_inbox": "private", "dm_catchup": "private", "concord_page": "private", "concord_paging": "private",
-    "dm_ids": "private", "count": "private",
+    "ingest": "write", "ingest_burst": "write", "ingest_dup": "write", "forged_dup": "write",
+    "latest_1": "read", "latest_100": "read", "latest_500": "read", "home_feed": "read", "mentions": "read",
+    "author": "read", "kind": "read", "author_kind": "read", "tag": "read", "time_window": "read",
+    "exact_id": "read", "exact_ids_100": "read", "miss": "read", "multi_filter": "read",
+    "ingest_wraps": "private", "dm_inbox": "private", "dm_catchup": "private",
+    "concord_page": "private", "concord_paging": "private", "dm_ids": "private", "count": "private",
     "neg_light_90": "sync", "neg_heavy_90": "sync",
-    "fanout": "live", "idle": "connections",
+    "fanout": "live", "fanout_p99": "live", "idle": "connections",
+    "crash_probe": "integrity",
 }
 
 
@@ -25,7 +26,18 @@ def status(r):
     if not r.get("supported", True):
         return "unsupported"
     d = r.get("detail", {})
+    w = r.get("workload")
+    if w == "forged_dup":
+        if d.get("accepted_forged", 0) > 0:
+            return "unverified"
+        if d.get("unacked"):
+            return "refused"
+        if d.get("ok_false_refused", 0) > 0.01 * max(1, d.get("sent", 0)):
+            return "refused"
+        return "ok" if d.get("acked", 0) > 0 and r.get("errors", 0) == 0 else "wrong"
     if r["command"] == "load":
+        if d.get("acked", 0) == 0:
+            return "refused"
         # A handful of refusals (an odd reply prefix for a superseded replaceable, say) doesn't
         # make a throughput number meaningless; past 1% the relay isn't storing the load.
         refused = d.get("ok_false_refused", 0)
@@ -57,33 +69,75 @@ def relay_bench(path, private=False):
             loads.append(r)
             continue
         lat = r.get("lat_us") or {}
-        m = {"v": r.get("ops_per_s"), "p50_us": lat.get("p50"), "p99_us": lat.get("p99"),
-             "status": status(r), "errors": r.get("errors", 0), "mismatches": r.get("mismatches", 0)}
         d = r.get("detail", {})
+        val = (d.get("server_ops_per_s") or r.get("ops_per_s")) if r["command"] == "query" else r.get("ops_per_s")
+        m = {"v": val, "p50_us": lat.get("p50"), "p99_us": lat.get("p99"),
+             "status": status(r), "errors": r.get("errors", 0), "mismatches": r.get("mismatches", 0)}
+        if r["command"] == "query":
+            m["loop_v"] = r.get("ops_per_s")
         if w == "fanout":
             m.update(missed=d.get("missed"), deliveries=d.get("deliveries"))
+            p99 = lat.get("p99")
+            out["fanout_p99"] = {
+                "v": (p99 / 1000.0) if p99 else None,
+                "p99_us": p99,
+                "status": m["status"],
+                "errors": m["errors"],
+                "mismatches": m["mismatches"],
+                "missed": d.get("missed"),
+                "deliveries": d.get("deliveries"),
+            }
         if w == "ingest_dup":
             m.update(refused=d.get("ok_false_refused"))
+        if w == "forged_dup":
+            m.update(accepted_forged=d.get("accepted_forged", 0), rejected=d.get("ok_false_duplicate_or_replaced", 0))
         if "auth_accepted" in d:
             m["auth"] = {k: d.get(f"auth_{k}", 0) for k in ("accepted", "unasked", "refused")}
         out[w] = m
     if loads:
-        # Public events then gift wraps, two loads on one database: report both and the total.
-        ops = sum(r["ops"] for r in loads)
-        secs = sum(r["duration_s"] for r in loads)
-        sts = [status(r) for r in loads]
-        out["ingest"] = {"v": ops / secs if secs else None, "status": "ok" if all(s == "ok" for s in sts) else
-                         next(s for s in sts if s != "ok"),
-                         "parts": [{"ops": r["ops"], "v": r["ops_per_s"], "status": status(r),
-                                    "refused": r.get("detail", {}).get("ok_false_refused", 0)} for r in loads]}
+        # First load is public bulk ingest; second (if present) is gift-wrap ingest.
+        def load_entry(r):
+            lat = r.get("lat_us") or {}
+            return {"v": r.get("ops_per_s"), "p50_us": lat.get("p50"), "p99_us": lat.get("p99"),
+                    "status": status(r), "errors": r.get("errors", 0), "mismatches": 0,
+                    "ops": r.get("ops", 0), "refused": r.get("detail", {}).get("ok_false_refused", 0)}
+        out["ingest"] = load_entry(loads[0])
+        if len(loads) > 1:
+            out["ingest_wraps"] = load_entry(loads[1])
     for w, m in out.items():
         m["family"] = FAMILY.get(w, "other")
         # Inbox reads and COUNT AUTH as the recipient; Concord reads can't (their p tags are random
         # keys). A relay that keeps gift wraps to their recipient refuses a read that wasn't AUTHed:
         # that's NIP-17 working, not a wrong answer. One that fails after AUTH really failed.
-        if private and m["family"] == "private" and m["status"] != "ok" and not (m.get("auth") or {}).get("accepted"):
+        if private and m["family"] == "private" and w != "ingest_wraps" and m["status"] != "ok" and not (m.get("auth") or {}).get("accepted"):
             m["raw_status"], m["status"] = m["status"], "private"
     return out
+
+
+def crash_probe_metric(rd_relay):
+    lf, qf, mf = rd_relay / "crash-load.jsonl", rd_relay / "crash-query.jsonl", rd_relay / "crash-meta.json"
+    if not lf.exists() and not mf.exists():
+        return None
+    load_rows = [json.loads(l) for l in lf.read_text(encoding="utf-8").splitlines() if l.startswith("{")] if lf.exists() else []
+    query_rows = [json.loads(l) for l in qf.read_text(encoding="utf-8").splitlines() if l.startswith("{")] if qf.exists() else []
+    meta = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else {}
+    lr = load_rows[-1] if load_rows else None
+    qr = query_rows[-1] if query_rows else None
+    sent_ok = (lr or {}).get("detail", {}).get("ok_true", 0)
+    if sent_ok == 0:
+        return {"v": None, "status": "refused", "family": "integrity", "sent": 0, "survived": 0}
+    if not qr or qr.get("errors", 0) > 0:
+        return {"v": None, "status": "failed", "family": "integrity", "sent": sent_ok, "survived": 0}
+    survived = qr.get("detail", {}).get("events_returned", 0)
+    set_mis = qr.get("detail", {}).get("set_mismatch", 0)
+    if set_mis > 0 or survived < sent_ok:
+        return {"v": None, "status": "data_loss", "family": "integrity", "sent": sent_ok, "survived": survived,
+                "lost": max(0, sent_ok - survived), "recovery_ms": meta.get("recovery_ms")}
+    if qr.get("mismatches", 0) > 0:
+        return {"v": meta.get("recovery_ms"), "status": "wrong", "family": "integrity", "sent": sent_ok,
+                "survived": survived, "lost": 0, "order_mismatch": qr["mismatches"], "recovery_ms": meta.get("recovery_ms")}
+    return {"v": meta.get("recovery_ms"), "status": "ok", "family": "integrity",
+            "sent": sent_ok, "survived": survived, "recovery_ms": meta.get("recovery_ms")}
 
 
 def tester(path):
@@ -135,6 +189,9 @@ def main():
             rt = roundtrip(rd / rid / "nostr-bench-peak.json")
             if rt:
                 metrics["write_roundtrip"] = rt
+            cp = crash_probe_metric(rd / rid)
+            if cp:
+                metrics["crash_probe"] = cp
             relays[rid] = {"name": res.get("name", rid), "version": res.get("version"), "commit": res.get("commit"),
                            "activity": res.get("activity"), "nip11": nip11(res.get("nip11_default") or res.get("nip11")),
                            "footprint": res.get("footprint"), "metrics": metrics, "perf_skipped": res.get("perf_skipped", False),

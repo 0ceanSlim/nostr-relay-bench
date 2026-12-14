@@ -12,25 +12,47 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "strfry"
 # area -> [(test, higher_is_better)]; mirrors AREAS in site/app.js
 AREAS = {
-    "Writing": [("ingest", 1), ("ingest_dup", 1), ("write_roundtrip", 1)],
-    "Reading": [(t, 1) for t in ("latest_1", "latest_100", "latest_500", "author", "kind", "author_kind", "tag",
-                                 "time_window", "exact_id", "exact_ids_100", "miss", "multi_filter")],
-    "Live delivery": [("fanout", 0)],
+    "Writing": [("ingest", 1), ("ingest_burst", 1), ("write_roundtrip", 1), ("ingest_dup", 1), ("forged_dup", 1)],
+    "Reading": [(t, 1) for t in ("latest_1", "latest_100", "latest_500", "home_feed", "mentions", "author", "kind",
+                                 "author_kind", "tag", "time_window", "exact_id", "exact_ids_100", "miss", "multi_filter")],
+    "Live delivery": [("fanout", 0), ("fanout_p99", 0)],
     "Connections": [("idle", 1)],
 }
-NAMES = {"ingest": "bulk ingest", "ingest_dup": "duplicate resends", "write_roundtrip": "one-at-a-time writes",
-         "latest_1": "newest event", "latest_100": "newest 100", "latest_500": "newest 500", "author": "by-author reads",
-         "kind": "by-kind reads", "author_kind": "author+kind reads", "tag": "tag reads", "time_window": "time-window reads",
-         "exact_id": "by-id reads", "exact_ids_100": "100-id reads", "miss": "no-match reads", "multi_filter": "multi-filter REQs",
-         "fanout": "live fan-out", "idle": "idle connections", "dm_inbox": "gift-wrap inbox", "dm_catchup": "inbox catch-up",
-         "dm_ids": "gift wraps by id", "concord_page": "community page", "concord_paging": "community paging", "count": "COUNT",
+WEIGHTS = {
+    "Writing": 0.30,
+    "Reading": 0.35,
+    "Live delivery": 0.20,
+    "Connections": 0.15,
+}
+NAMES = {"ingest": "public bulk ingest", "ingest_burst": "burst ingest (lock-step)", "ingest_dup": "duplicate resends",
+         "forged_dup": "forged-sig duplicate reject", "write_roundtrip": "one-at-a-time writes",
+         "latest_1": "newest event", "latest_100": "newest 100", "latest_500": "newest 500",
+         "home_feed": "home timeline (50 authors)", "mentions": "mentions & replies (#p)",
+         "author": "by-author reads", "kind": "by-kind reads", "author_kind": "author+kind reads",
+         "tag": "tag reads", "time_window": "time-window reads", "exact_id": "by-id reads",
+         "exact_ids_100": "100-id reads", "miss": "no-match reads", "multi_filter": "multi-filter REQs",
+         "fanout": "live fan-out (p50)", "fanout_p99": "live fan-out (p99)", "idle": "idle connections",
+         "crash_probe": "SIGKILL crash recovery", "ingest_wraps": "gift-wrap ingest",
+         "dm_inbox": "gift-wrap inbox", "dm_catchup": "inbox catch-up", "dm_ids": "gift wraps by id",
+         "concord_page": "community page", "concord_paging": "community paging", "count": "COUNT",
          "neg_light_90": "negentropy (small)", "neg_heavy_90": "negentropy (large)"}
 MOVE = 0.10        # a relay's overall index moving more than this is a headline
 TEST_MOVE = 0.50   # so is a single test moving more than this
+BAD_STATUS = ("wrong", "refused", "unverified", "data_loss")
+LOWER_BETTER = {"fanout", "fanout_p99", "crash_probe"}
 
 
 def value(r, tid):
-    m = (r.get("metrics") or {}).get(tid)
+    metrics = r.get("metrics") or {}
+    if tid == "fanout_p99":
+        m = metrics.get("fanout_p99")
+        if m and m.get("v") is not None:
+            return m.get("v"), m.get("status", "missing")
+        fm = metrics.get("fanout")
+        if fm and fm.get("p99_us"):
+            return fm["p99_us"] / 1000.0, fm.get("status", "missing")
+        return None, (m or fm or {}).get("status", "missing")
+    m = metrics.get(tid)
     if not m:
         return None, "missing"
     if tid == "fanout":
@@ -56,8 +78,10 @@ def index(r, base):
     areas = {}
     for name, tests in AREAS.items():
         areas[name] = geo([x for t, up in tests if (x := ratio(r, base, t, up)) is not None])
-    parts = [v for v in areas.values() if v]
-    return {"overall": 100 * geo(parts) if parts else None, **{k: v and 100 * v for k, v in areas.items()}}
+    parts = [(WEIGHTS[k], v) for k, v in areas.items() if v]
+    wsum = sum(w for w, _ in parts)
+    overall = 100 * math.exp(sum(w * math.log(v) for w, v in parts) / wsum) if parts and wsum else None
+    return {"overall": overall, **{k: v and 100 * v for k, v in areas.items()}}
 
 
 def cap_scores():
@@ -113,12 +137,12 @@ def diff(prev, cur, caps_prev, caps_cur):
         for tid, label in NAMES.items():
             va, sa = value(a, tid)
             vb, sb = value(b, tid)
-            if sa == "ok" and sb in ("wrong", "refused"):
+            if sa == "ok" and sb in BAD_STATUS:
                 broke.append(label)
-            elif sa in ("wrong", "refused") and sb == "ok":
+            elif sa in BAD_STATUS and sb == "ok":
                 fixed.append(label)
-            elif sa == sb == "ok" and va and vb and tid != "fanout" and abs(vb / va - 1) >= TEST_MOVE and not (ia and ib and ia["overall"] and ib["overall"] and abs(ib["overall"] / ia["overall"] - 1) >= MOVE):
-                items.append({"relay": rid, "kind": "test", "good": vb > va, "weight": 30, "text": f"{name}: {label} {n(va)} → {n(vb)} ({pct(va, vb)})"})
+            elif sa == sb == "ok" and va and vb and tid not in ("fanout", "fanout_p99") and abs(vb / va - 1) >= TEST_MOVE and not (ia and ib and ia["overall"] and ib["overall"] and abs(ib["overall"] / ia["overall"] - 1) >= MOVE):
+                items.append({"relay": rid, "kind": "test", "good": (vb < va) if tid in LOWER_BETTER else (vb > va), "weight": 30, "text": f"{name}: {label} {n(va)} → {n(vb)} ({pct(va, vb)})"})
         if broke:
             items.append({"relay": rid, "kind": "test", "good": False, "weight": 80,
                           "text": f"{name} now fails or refuses {len(broke)} test{'s' if len(broke) > 1 else ''}: {', '.join(broke)}"})

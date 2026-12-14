@@ -9,40 +9,50 @@ const REPO = "https://github.com/0ceanSlim/nostr-relay-bench";
 // the value from a relay's result; the default is the test's throughput. c: the area's colour;
 // areas without one are reported but left out of the overall index.
 const AREAS = [
-  { id: "write", name: "Writing", overall: true, c: "--a-write", tests: [
-    ["ingest", "Bulk ingest", "up", "ev/s"],
+  { id: "write", name: "Writing", overall: true, w: 0.30, c: "--a-write", tests: [
+    ["ingest", "Public bulk ingest", "up", "ev/s"],
+    ["ingest_burst", "Burst ingest (lock-step)", "up", "ev/s"],
+    ["write_roundtrip", "One event at a time", "up", "ev/s"],
     ["ingest_dup", "Duplicate resends", "up", "ev/s"],
-    ["write_roundtrip", "One event at a time", "up", "ev/s"] ] },
-  { id: "read", name: "Reading", overall: true, c: "--a-read", tests: [
+    ["forged_dup", "Forged-sig duplicate reject", "up", "ev/s"] ] },
+  { id: "read", name: "Reading", overall: true, w: 0.35, c: "--a-read", tests: [
     ["latest_1", "Newest event", "up", "q/s"], ["latest_100", "Newest 100", "up", "q/s"],
-    ["latest_500", "Newest 500", "up", "q/s"], ["author", "By author", "up", "q/s"], ["kind", "By kind", "up", "q/s"],
-    ["author_kind", "By author and kind", "up", "q/s"], ["tag", "By hashtag", "up", "q/s"],
-    ["time_window", "Time window", "up", "q/s"], ["exact_id", "By id", "up", "q/s"],
-    ["exact_ids_100", "100 ids at once", "up", "q/s"], ["miss", "No match", "up", "q/s"],
-    ["multi_filter", "Three filters in one REQ", "up", "q/s"] ] },
-  { id: "live", name: "Live delivery", overall: true, c: "--a-live", tests: [
-    ["fanout", "Fan-out to subscribers", "down", "ms", m => m.p50_us / 1000] ] },
-  { id: "connections", name: "Connections", overall: true, c: "--a-connections", tests: [
+    ["latest_500", "Newest 500", "up", "q/s"], ["home_feed", "Home timeline (50 authors)", "up", "q/s"],
+    ["mentions", "Mentions & replies (#p)", "up", "q/s"], ["author", "By author", "up", "q/s"],
+    ["kind", "By kind", "up", "q/s"], ["author_kind", "By author and kind", "up", "q/s"],
+    ["tag", "By hashtag", "up", "q/s"], ["time_window", "Time window", "up", "q/s"],
+    ["exact_id", "By id", "up", "q/s"], ["exact_ids_100", "100 ids at once", "up", "q/s"],
+    ["miss", "No match", "up", "q/s"], ["multi_filter", "Three filters in one REQ", "up", "q/s"] ] },
+  { id: "live", name: "Live delivery", overall: true, w: 0.20, c: "--a-live", tests: [
+    ["fanout", "Fan-out median (p50)", "down", "ms", m => m.p50_us ? m.p50_us / 1000 : null],
+    ["fanout_p99", "Fan-out tail (p99)", "down", "ms", (m, r) => (r.metrics?.fanout?.p99_us ? r.metrics.fanout.p99_us / 1000 : m.v)] ] },
+  { id: "connections", name: "Connections", overall: true, w: 0.15, c: "--a-connections", tests: [
     ["idle", "Idle connections", "up", "conn/s"] ] },
+  { id: "integrity", name: "Durability & crash recovery", overall: false, tests: [
+    ["crash_probe", "SIGKILL crash recovery", "down", "ms"] ] },
   { id: "footprint", name: "Footprint", overall: false, tests: [
     ["rss", "Memory after the load", "down", "MB", (m, r) => r.footprint?.rss_mb],
     ["disk", "Disk after the load", "down", "MB", (m, r) => r.footprint?.disk_mb] ] },
   { id: "private", name: "Private messaging", overall: false, tests: [
+    ["ingest_wraps", "Gift-wrap ingest", "up", "ev/s"],
     ["dm_inbox", "Gift-wrap inbox", "up", "q/s"], ["dm_catchup", "Inbox catch-up", "up", "q/s"],
     ["dm_ids", "Gift wraps by id", "up", "q/s"], ["concord_page", "Community page", "up", "q/s"],
     ["concord_paging", "Community paging", "up", "walks/s"], ["count", "COUNT", "up", "q/s"] ] },
   { id: "sync", name: "Negentropy sync", overall: false, tests: [
     ["neg_light_90", "Small mailboxes", "up", "sessions/s"], ["neg_heavy_90", "Large mailboxes", "up", "sessions/s"] ] },
 ];
-// What each test asks and which client behaviour it stands for. The filters are relay-bench's
-// (tools/relay-bench pins the commit); every query carries an explicit limit.
+// What each test asks and which client behaviour it stands for.
 const TEST_INFO = {
-  ingest: ["A busy relay taking in a backlog: the whole dataset over 8 connections, public events first, then gift wraps. Counted from the OKs.", "EVENT × every event, 8 connections"],
-  ingest_dup: ["Events the relay already has, the normal case for a relay that many clients publish the same note to.", "EVENT (already stored)"],
+  ingest: ["Public events (notes, reactions, articles, replaceables) over 8 connections with sliding window 64.", "EVENT × public stream, 8 connections"],
+  ingest_burst: ["Public events flushed in lock-step bursts (send 64, wait for all 64 OKs before sending the next 64) to expose disk sync overlap.", "EVENT batch-ack W=64, 8 connections"],
+  ingest_dup: ["Public events the relay already holds, timing the duplicate fast path.", "EVENT (already stored)"],
+  forged_dup: ["Resends known public event IDs with a corrupted Schnorr signature; relay MUST reject with OK false.", "EVENT (known ID + bad sig)"],
   write_roundtrip: ["Someone posting: publish one event, wait for its OK, publish the next.", "EVENT → OK, one at a time (nostr-bench)"],
-  latest_1: ["A client checking whether anything new arrived.", '{"kinds":[notes, reactions, articles],"limit":1}'],
-  latest_100: ["Opening a global feed.", '{"kinds":[…],"limit":100}'],
-  latest_500: ["Scrolling a global feed a long way.", '{"kinds":[…],"limit":500}'],
+  latest_1: ["A client checking whether anything new arrived (pure server REQ→EOSE rate).", '{"kinds":[notes, reactions, articles],"limit":1}'],
+  latest_100: ["Opening a global feed (pure server REQ→EOSE rate).", '{"kinds":[…],"limit":100}'],
+  latest_500: ["Scrolling a global feed a long way (pure server REQ→EOSE rate).", '{"kinds":[…],"limit":500}'],
+  home_feed: ["A real social home timeline: newest 100 events across 50 followed authors.", '{"authors":[50 keys],"kinds":[1,7,30023],"limit":100}'],
+  mentions: ["Notifications tab: public notes and reactions p-tagging a user.", '{"kinds":[1,7],"#p":[pk],"limit":100}'],
   author: ["Opening someone's profile.", '{"authors":[pk],"limit":100}'],
   kind: ["A kind-wide scan: profiles, notes, reactions, relay lists, articles, app data.", '{"kinds":[k],"limit":100}'],
   author_kind: ["A profile's notes tab, or fetching someone's relay list.", '{"authors":[pk],"kinds":[k],"limit":100}'],
@@ -52,10 +62,13 @@ const TEST_INFO = {
   exact_ids_100: ["Loading the notes a thread quotes or replies to, in one request.", '{"ids":[100 ids],"limit":100}'],
   miss: ["Asking for something the relay doesn't have; the answer is a quick EOSE.", '{"ids":[unknown id],"limit":1}'],
   multi_filter: ["A client batching three questions into one REQ.", "[{authors},{#t},{kinds}], limit 50 each"],
-  fanout: ["A live feed: 1,000 open subscriptions while 4 publishers send 2,000 events a second; the median time from publish to each delivery. Lower is better.", "REQ held × 1,000 · EVENT at 2,000/s"],
-  idle: ["Clients that connect and sit there: how fast the relay accepts 10,000 connections and holds them for 20 seconds.", "WebSocket open × 10,000"],
+  fanout: ["Median live delivery latency across 1,000 open subscriptions at 2,000 events/s. Lower is better.", "REQ held × 1,000 · EVENT at 2,000/s"],
+  fanout_p99: ["Tail (p99) live delivery latency across 1,000 open subscriptions at 2,000 events/s. Lower is better.", "REQ held × 1,000 · EVENT at 2,000/s (p99)"],
+  idle: ["Clients that connect and sit there: how fast the relay accepts connections and holds them for 20 seconds.", "WebSocket open × N"],
+  crash_probe: ["Writes 32 acknowledged events one by one, issues SIGKILL immediately, restarts the container, and verifies all 32 survive. Lower recovery ms is better.", "EVENT(OK true) → SIGKILL → restart → REQ"],
   rss: ["Memory of all the relay's containers after the load. Lower is better.", "docker stats"],
   disk: ["Size of the relay's volumes after the load. Lower is better.", "du on its Docker volumes"],
+  ingest_wraps: ["Gift-wrap stream (kind 1059) loaded after all public read tests complete.", "EVENT × wraps stream, 8 connections"],
   dm_inbox: ["Opening a NIP-17 inbox: the gift wraps addressed to one key. The bench AUTHs as the recipient first (NIP-42), so a relay that keeps these to their recipient is measured too.", '{"kinds":[1059],"#p":[pk],"limit":500}'],
   dm_catchup: ["The same inbox, only the last two days.", '{"kinds":[1059],"#p":[pk],"since":now-2d,"limit":500}'],
   dm_ids: ["Re-fetching known gift wraps by id.", '{"ids":[≤500],"kinds":[1059],"#p":[pk]}'],
@@ -66,13 +79,15 @@ const TEST_INFO = {
   neg_heavy_90: ["The same for large mailboxes.", "NEG-OPEN, large sets"],
 };
 const AREA_NOTE = {
-  live: "Relays that deliver before the event is fsynced show far lower latency than ones that wait for the commit.",
+  live: "Relays that deliver before the event is fsynced show far lower latency; see the Durability & Strict Durable scope.",
+  integrity: "Writes 32 events with W=1, kills with SIGKILL, and verifies 100% survive restart.",
   footprint: "Memory and disk trade against speed.",
-  private: "Inbox reads and COUNT AUTH as the recipient (NIP-42). Community reads can't: those gift wraps p-tag random keys, so a relay that keeps gift wraps to their recipient shows “private by design” there.",
+  private: "Gift-wrap ingest and reads sit outside the public performance index. Community reads cannot AUTH (random #p).",
   sync: "NIP-77 is a feature; it's scored under capability.",
 };
 const WHY = { unsupported: "not supported", refused: "refused by policy", wrong: "wrong answers",
-              failed: "failed", missing: "not run", private: "private by design" };
+              failed: "failed", missing: "not run", private: "private by design",
+              unverified: "accepts forged sigs", data_loss: "lost writes on SIGKILL" };
 const GROUPS = [["protocol", "Protocol"], ["policy", "Policy & moderation"], ["operations", "Operations"], ["ecosystem", "Ecosystem"]];
 const TIERS = [["all", "All"], ["active", "Active"], ["slowing", "Slowing"], ["dormant", "Dormant"], ["missed", "Missed by the survey"], ["gap", "Committing, not benchmarked"]];
 // Language families on the field chart and scoreboard, in the validated palette order.
@@ -99,7 +114,7 @@ function testValue(r, t) {
   const m = r.metrics?.[id];
   if (get) {
     const v = get(m || {}, r);
-    return { v, status: v == null ? "missing" : (id === "fanout" ? m?.status : "ok") ?? "missing" };
+    return { v, status: v == null ? "missing" : ((id === "fanout" || id === "fanout_p99") ? (m?.status ?? r.metrics?.fanout?.status) : "ok") ?? "missing" };
   }
   if (!m) return { v: null, status: "missing" };
   // "private": the relay keeps gift wraps to their recipient and the bench couldn't AUTH for this read.
@@ -136,8 +151,25 @@ function perf(r, run) {
   const base = baseline(run);
   if (!base || r.perf_skipped) return null;
   const areas = Object.fromEntries(AREAS.map(a => [a.id, areaIndex(r, base, a)]));
-  const parts = AREAS.filter(a => a.overall).map(a => areas[a.id].v).filter(v => v != null);
-  return { overall: parts.length ? 100 * geo(parts.map(v => v / 100)) : null, parts: parts.length, areas };
+  const weighted = AREAS.filter(a => a.overall && areas[a.id].v != null);
+  const wsum = weighted.reduce((s, a) => s + (a.w || 1), 0);
+  const overall = weighted.length && wsum > 0
+    ? 100 * Math.exp(weighted.reduce((s, a) => s + (a.w || 1) * Math.log(areas[a.id].v / 100), 0) / wsum)
+    : null;
+  return { overall, parts: weighted.length, areas };
+}
+
+function isStrictDurable(id) {
+  const L = LATEST[id];
+  if (!L || L.r.perf_skipped) return false;
+  if (META.benched[id]?.durable_commit === false) return false;
+  const cp = L.r.metrics?.crash_probe;
+  return cp ? cp.status === "ok" : true;
+}
+
+function isFullSpec(id) {
+  const t = LATEST[id] ? tester(LATEST[id].r) : null;
+  return !!(t && t.required_total > 0 && t.required_pass === t.required_total);
 }
 
 const PERF = {};
@@ -286,9 +318,9 @@ function drawHead() {
   const ev = s.events || 1000000;
   const steps = [
     ["Build", `Each relay from its newest release (or main), in Docker, pinned to ${esc(host.relay_cpus ? "CPUs " + host.relay_cpus : "its own CPUs")}.`],
-    ["Load", `${fmt(ev)} generated events: 30% public notes, reactions and articles, 70% NIP-17 gift wraps.`],
-    ["Measure", `${TESTS.length} tests in ${AREAS.length} areas, each against strfry in the same run.`, "tests"],
-    ["Check", "relay-tester's protocol checks on the relay as shipped, plus 18 scored capabilities.", "method"]];
+    ["Load", `${fmt(ev)} generated events: 80% repeat-author public notes/reactions/articles/replaceables, 20% NIP-17 wraps.`],
+    ["Measure", `${TESTS.length} tests in ${AREAS.length} areas: pure REQ→EOSE read throughput, p50+p99 fanout, forged-sig & SIGKILL probes.`, "tests"],
+    ["Check", "relay-tester conformance on the relay as shipped, plus 18 capability criteria.", "method"]];
   $("#steps").innerHTML = steps.map(([t, d, tab], i) => `<div class="step"><span class="n">${i + 1} /</span><b>${t}</b><span>${d}${tab ? ` <a href="#" data-tab="${tab}">more</a>` : ""}</span></div>`).join("");
   $("#steps").querySelectorAll("a[data-tab]").forEach(a => a.onclick = e => { e.preventDefault(); setTab(a.dataset.tab, true); });
 }
@@ -558,7 +590,14 @@ function fixCorrect(L, t) {
 let scope = store.get("scope", "bench"), sortK = store.get("sortK", "perf"), sortDir = -1;
 
 function rows() {
-  const ids = new Set([...Object.keys(LATEST), ...(scope === "all" || !Object.keys(LATEST).length ? Object.keys(CAP.relays) : []), ...(ME ? [ME] : [])]);
+  let ids;
+  if (scope === "spec") {
+    ids = new Set(Object.keys(LATEST).filter(isFullSpec));
+  } else if (scope === "durable") {
+    ids = new Set(Object.keys(LATEST).filter(isStrictDurable));
+  } else {
+    ids = new Set([...Object.keys(LATEST), ...(scope === "all" || !Object.keys(LATEST).length ? Object.keys(CAP.relays) : []), ...(ME ? [ME] : [])]);
+  }
   return [...ids].map(id => {
     const L = LATEST[id], p = perfOf(id), t = L ? tester(L.r) : null;
     return { id, name: nm(id), L, perf: p?.overall ?? null, perfParts: p?.parts ?? 0,
@@ -645,7 +684,8 @@ function drawTests() {
   const list = Object.keys(LATEST).filter(id => !LATEST[id].r.perf_skipped).map(id => ({ id, ...testValue(LATEST[id].r, t) }));
   const ok = list.filter(x => x.status === "ok" && x.v > 0).sort((x, y) => t[2] === "up" ? y.v - x.v : x.v - y.v);
   const rest = list.filter(x => !(x.status === "ok" && x.v > 0)).sort((x, y) => nm(x.id).localeCompare(nm(y.id)));
-  const lo = Math.log10(Math.min(...ok.map(x => x.v))), hi = Math.log10(Math.max(...ok.map(x => x.v)));
+  const lo = ok.length ? Math.log10(Math.min(...ok.map(x => x.v))) : 0;
+  const hi = ok.length ? Math.log10(Math.max(...ok.map(x => x.v))) : 1;
   const span = Math.max(hi - lo, 0.5), from = lo - span * 0.15;
   const w = v => 100 * (Math.log10(v) - from) / (hi - from);
   const base = ok.find(x => x.id === BASE);
@@ -745,6 +785,12 @@ function openDetail(id) {
       <dt>activity</dt><dd>${act?.commits_90d ?? "–"} commits in 90 days, last ${esc(act?.last_commit || "–")}</dd>
       <dt>NIP-11</dt><dd>${esc(r.nip11?.software || "")} ${esc(r.nip11?.version || "")}<br>supported_nips: ${esc(JSON.stringify(r.nip11?.supported_nips ?? null))}</dd>`;
     if (META.benched[id]?.notes) h += `<dt>setup</dt><dd>${esc(META.benched[id].notes)} <a href="${REPO}/tree/main/relays/${esc(id)}" target="_blank" rel="noopener">config</a></dd>`;
+    const cp = r.metrics?.crash_probe, fd = r.metrics?.forged_dup, dnote = META.benched[id]?.durability_note;
+    if (cp || dnote) {
+      const cpHtml = cp ? (cp.status === "ok" ? `SIGKILL passed (${fmt(cp.recovery_ms, 1)} ms recovery)` : `<span class="badge bad">${WHY[cp.status] || cp.status}</span>`) : "";
+      h += `<dt>durability</dt><dd>${cpHtml}${cpHtml && dnote ? "<br>" : ""}${dnote ? `<span class="muted">${esc(dnote)}</span>` : ""}</dd>`;
+    }
+    if (fd) h += `<dt>forged sigs</dt><dd>${fd.status === "ok" ? `rejected all (${fmt(fd.v)} ev/s)` : `<span class="badge bad">${WHY[fd.status] || fd.status}</span> (${fd.accepted_forged ?? "?"} accepted)`}</dd>`;
     if (r.footprint) h += `<dt>footprint</dt><dd>${fmt(r.footprint.rss_mb)} MB memory, ${fmt(r.footprint.disk_mb)} MB disk after the load</dd>`;
     if (r.error) h += `<dt>perf run</dt><dd><span class="badge bad">failed</span> ${esc(r.error)}</dd>`;
     if (r.error_default) h += `<dt>default run</dt><dd><span class="badge bad">failed</span> ${esc(r.error_default)}</dd>`;
@@ -788,21 +834,13 @@ function drawMethod() {
   const run = RUNS.at(-1), s = run?.settings || {}, host = run?.host || {}, tools = run?.tools || {};
   $("#method-body").innerHTML = `
     <h3>What runs</h3>
-    <p>Each relay is built from its newest release tag, or from the head of its default branch when it doesn't tag releases, with the Docker definition in <code>relays/&lt;id&gt;/</code>. It runs twice, each time on a fresh volume. The <b>perf profile</b> raises every per-client limit so the load generator, not a rate limiter, is what gets measured, and opens gift-wrap reads where the relay allows it. The <b>default profile</b> is the relay as shipped, and that is what relay-tester checks. Where a relay needs a change to accept load at all (a membership gate, say), its notes say so.</p>
-    <h3>Load</h3>
-    <p>${fmt(s.events || 1000000)} events from relay-bench's generator (seed ${s.seed ?? 1}): about 30% public events (kinds 0, 1, 7, 10050, 30023, 30078, replaceables, community traffic) and 70% NIP-17 gift wraps. Public events go in first and every public query runs before any gift wrap is loaded, so a relay that keeps gift wraps private is judged on everything else as normal. Each query workload is a pool of distinct queries drawn from the dataset with a fixed seed, so every relay faces the identical request stream and every answer is checked against what the dataset says it must be. The Tests tab lists each one.</p>
-    <h3>Tools</h3>
-    <p>relay-bench (VectorPrivacy/magnitude-relay) for load, queries, COUNT, negentropy, live fan-out and idle connections; nostr-bench (privkeyio) for one-event-at-a-time writes; relay-tester (mikedilger) for protocol conformance. Each is pinned to a commit in <code>tools/</code>${Object.keys(tools).length ? ` (images ${Object.entries(tools).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(", ")})` : ""}. relay-bench's live tests are patched to subscribe to public kinds instead of gift wraps, so a relay that keeps gift wraps private isn't marked as failing delivery; its Dockerfile says exactly what changed.</p>
-    <h3>Machine</h3>
-    <p>${esc(host.cpu || "–")}, ${host.threads ?? "–"} threads, kernel ${esc(host.kernel || "–")}, Docker ${esc(host.docker || "–")}. Every container of a relay's stack (its database too) is pinned to CPUs ${esc(host.relay_cpus || "–")}; the load tools run on ${esc(host.load_cpus || "–")}. One relay runs at a time. The machine is shared with other light work, so expect a few percent of noise from week to week; headlines only report moves over 10%.</p>
-    <h3>Indexes</h3>
-    <p>Each test's result is divided by strfry's on the same run (inverted where lower is better). An area is the geometric mean of its tests, and the performance index is the geometric mean of Writing, Reading, Live delivery and Connections. A test with wrong answers, refused events or no support is left out instead of counted, and the area says so. Capability is Σ weight × score over 3 × Σ weight, from <code>capability/</code>. Correctness is relay-tester's required checks passed.</p>
-    <h3>Headlines</h3>
-    <p>After each run, <code>bench/changes.py</code> compares it with the one before: new versions, relays added or missing, performance index moves over 10%, single tests moving over 50%, tests that flipped between right and wrong, required checks gained or lost, capability re-scores, and a change at the top. When strfry itself moves more than 10%, that comes first, since every index is relative to it. The same list goes out as a Nostr note, tagging the maintainers of the relays it names.</p>
-    <h3>What would help most</h3>
-    <p>Speed lists the tests where a relay is furthest below the median of every load-tested relay (each measured against strfry in its own run), after any test it answered wrongly or refused. Capability lists the criteria not yet at 3, heaviest first, with the points one step up is worth out of 100. Correctness lists the required relay-tester checks that fail.</p>
-    <h3>Known limits</h3>
-    <p>The dataset follows relay-bench's mix, which leans on gift wraps; that's why private messaging and negentropy sit outside the overall index. A relay that sends live events before they are fsynced will show lower fan-out latency than one that waits for the commit. For inbox reads and COUNT the bench AUTHs as the mailbox's recipient (NIP-42), with one connection per mailbox opened before the clock starts; other reads go out without AUTH, so AUTH-gated ones show as private or refused. Capability scores are judgement calls made from code and docs, with the evidence beside each one.</p>`;
+    <p>Each relay is built from its newest release tag (or default branch head), pinned to CPUs ${esc(host.relay_cpus || "–")} in Docker. The <b>perf profile</b> raises per-IP rate limits and opens gift wraps where configurable; the <b>default profile</b> runs as shipped for <code>relay-tester</code>.</p>
+    <h3>Load &amp; Dataset (80% Public / 20% Wraps)</h3>
+    <p>${fmt(s.events || 50000)} seeded events (seed ${s.seed ?? 1}): <b>75% public notes/reactions/articles</b> (repeat authors with <code>#t</code> and <code>#p</code> mentions), <b>5% replaceables</b>, <b>15% NIP-17 wraps</b>, and <b>5% community wraps</b>. Public ingest is split into sliding pipelined (87.5%) and lock-step burst-ack (<code>W=64</code>, 12.5%), followed by duplicate resends and <b>forged-sig duplicate probing</b> (<code>forged_dup</code>).</p>
+    <h3>Reads, Fan-out &amp; Durability Probes</h3>
+    <p><b>Pure server read throughput:</b> all 14 public workloads (including <code>home_feed</code> and <code>mentions</code>) measure pure <code>REQ → EOSE</code> time across 8 connections without client validation inflating/compressing margins, while still validating 100% of answers. <b>Live delivery</b> scores both median (<code>p50</code>) and tail (<code>p99</code>). After load, <code>crash_probe</code> commits 32 single-event writes, sends <code>SIGKILL</code>, restarts, and verifies zero lost events.</p>
+    <h3>Weighted Performance Index</h3>
+    <p>Each test is normalized to <code>strfry = 100</code> in the same run, aggregated by geometric mean per area, and combined with neutral weights: <b>Writing 30%</b>, <b>Reading 35%</b>, <b>Live delivery 20%</b>, and <b>Connections 15%</b>. Gift-wrap ingest, Private messaging, Negentropy sync, Footprint, and SIGKILL crash recovery sit outside the headline performance index.</p>`;
 }
 
 // --- boot ------------------------------------------------------------------------------------
@@ -823,7 +861,14 @@ async function main() {
   }
   buildField(); setScale();
   drawHead(); drawPicker(); drawMethod();
-  seg($("#scope"), [["bench", "Benchmarked"], ["all", "All scored"]], scope, k => { scope = k; store.set("scope", k); drawBoard(); });
+  const benchIds = Object.keys(LATEST);
+  const scopeCounts = {
+    bench: benchIds.length,
+    spec: benchIds.filter(isFullSpec).length,
+    durable: benchIds.filter(isStrictDurable).length,
+    all: new Set([...benchIds, ...Object.keys(CAP.relays)]).size,
+  };
+  seg($("#scope"), [["bench", "Benchmarked"], ["spec", "43/43 Spec"], ["durable", "Strict Durable"], ["all", "All scored"]], scope, k => { scope = k; store.set("scope", k); drawBoard(); }, scopeCounts);
   const h = readHash();
   if (h.t) TAB = h.t;
   addEventListener("hashchange", () => { const x = readHash(); if (x.t) TAB = x.t; setMe(x.r); });

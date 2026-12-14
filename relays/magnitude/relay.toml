@@ -2,3 +2,5 @@ name = "magnitude"
 repo = "https://github.com/VectorPrivacy/magnitude-relay"
 track = "branch"            # default branch head; magnitude tags no releases
 port = 7777
+durable_commit = false
+durability_note = "Pre-fsync live fan-out: LiveBatch broadcasts to subscribers before WAL fdatasync completes; duplicate IDs skip signature check."

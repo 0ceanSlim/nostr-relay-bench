@@ -5,3 +5,5 @@ track = "tag"
 tag_pattern = '^v\d+\.\d+\.\d+$'
 port = 13131
 notes = "No upstream Dockerfile and release binaries are only published as NIP-82 events, so it's built from source here (cargo build --release on the pinned toolchain). url is required to start: set to the fixed test value ws://relay:13131/. Gift wraps are public by default (auth_kinds = []). history = true (default) keeps the versions a replaceable/addressable event replaces, and relay-tester sees them returned. No AUTH challenge on connect."
+durable_commit = false
+durability_note = "In-memory 1s write batcher: OK and live fan-out precede SQLite flush."

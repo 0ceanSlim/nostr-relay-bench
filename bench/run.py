@@ -128,18 +128,36 @@ def dataset(s):
     still gets judged fairly on everything else."""
     # The generator's image id is part of the name, so a change to the tool makes a fresh dataset.
     gen_id = sh(["docker", "image", "inspect", "-f", "{{.Id}}", "rb-relay-bench"], capture=True).stdout.strip()[7:15]
-    tag = f"{s['events']}-seed{s['seed']}-{gen_id}"
-    full, pub, wraps = (DATA / f"{n}-{tag}.jsonl" for n in ("full", "public", "wraps"))
+    tag = f"{s['events']}-seed{s['seed']}-r{s['recipients']}-p{s['planes']}-a{s['authors']}-{gen_id}"
+    full, pub, wraps, probe = (DATA / f"{n}-{tag}.jsonl" for n in ("full", "public", "wraps", "probe"))
     if not full.exists():
         DATA.mkdir(exist_ok=True)
         log("generating dataset", full.name)
         sh(["docker", "run", "--rm", "-v", f"{DATA}:/data", "rb-relay-bench", "gen", "--events", str(s["events"]),
-            "--seed", str(s["seed"]), "--nip44", "--out", f"/data/{full.name}"])
-    if not pub.exists():
+            "--seed", str(s["seed"]), "--recipients", str(s["recipients"]), "--planes", str(s["planes"]),
+            "--authors", str(s["authors"]), "--nip44", "--out", f"/data/{full.name}"])
+    if not pub.exists() or not wraps.exists():
         with full.open(encoding="utf-8") as f, pub.open("w", encoding="utf-8") as p, wraps.open("w", encoding="utf-8") as w:
             for line in f:
                 (w if json.loads(line)["kind"] == 1059 else p).write(line)
-    return full.name, pub.name, wraps.name
+    if not probe.exists():
+        probe_raw = DATA / f"probe-raw-{tag}.jsonl"
+        if not probe_raw.exists():
+            sh(["docker", "run", "--rm", "-v", f"{DATA}:/data", "rb-relay-bench", "gen", "--events", "200",
+                "--seed", "999999", "--recipients", "20", "--planes", "8", "--authors", "30", "--nip44",
+                "--out", f"/data/{probe_raw.name}"])
+        n_probe = int(s.get("crash_events", 32))
+        picked = []
+        with probe_raw.open(encoding="utf-8") as f:
+            for line in f:
+                if json.loads(line)["kind"] == 1:
+                    picked.append(line)
+                    if len(picked) >= n_probe:
+                        break
+        probe.write_text("".join(picked), encoding="utf-8")
+        probe_raw.unlink(missing_ok=True)
+    pub_lines = sum(1 for _ in pub.open(encoding="utf-8"))
+    return full.name, pub.name, wraps.name, probe.name, pub_lines
 
 
 # --- one relay ----------------------------------------------------------------------------------
@@ -162,7 +180,7 @@ class Relay:
         files = ["-f", str(self.dir / "compose.yaml")]
         if (self.dir / f"compose.{mode}.yaml").exists():
             files += ["-f", str(self.dir / f"compose.{mode}.yaml")]
-        env = {**os.environ, "REF": self.ref, "MODE": mode, "RELAY_CPUS": self.s["relay_cpus"], "RB_NET": NET}
+        env = {**os.environ, "REF": self.ref, "MODE": mode, "RELAY_CPUS": self.s["relay_cpus"], "RB_NET": NET, "COMPOSE_BAKE": "false"}
         return sh(["docker", "compose", "-p", self.project, "--project-directory", str(self.dir), *files, *args],
                   timeout=timeout, check=check, env=env, capture=True)
 
@@ -188,6 +206,22 @@ class Relay:
 
     def down(self, mode="perf"):
         self.compose(mode, "down", "-v", "--remove-orphans", timeout=300, check=False)
+
+    def restart_after_kill(self, mode="perf"):
+        self.compose(mode, "kill", "-s", "KILL", "relay", check=False, timeout=60)
+        t0 = time.perf_counter()
+        self.compose(mode, "up", "-d", "relay", timeout=120)
+        script = ("for i in $(seq 1 10); do "
+                  f"curl -sf -H 'Accept: application/nostr+json' http://relay:{self.port}{self.path} >/dev/null && exit 0; sleep 0.2; done; exit 1")
+        deadline = time.time() + 60
+        while time.time() < deadline:
+            r = sh(["docker", "run", "--rm", "--network", NET, "curlimages/curl:8.10.1", "sh", "-c", script],
+                   check=False, capture=True, timeout=30)
+            if r.returncode == 0:
+                return (time.perf_counter() - t0) * 1000.0
+            if self.compose(mode, "ps", "-a", "--status", "exited", "-q", check=False).stdout.strip():
+                break
+        raise RuntimeError(f"{self.id} ({mode}) did not recover after SIGKILL")
 
     def tool(self, image, args, timeout, name=None):
         name = name or f"{self.project}-load"
@@ -228,7 +262,7 @@ class Relay:
         return {"rss_mb": round(mem, 1), "disk_mb": round(disk / 1024, 1)}
 
     def run(self, files):
-        s, full, pub, wraps = self.s, *files
+        s, full, pub, wraps, probe, pub_total = self.s, *files
         try:
             self.ref, version, commit = resolve(self.meta)
         except Exception as e:
@@ -245,13 +279,20 @@ class Relay:
                 raise SkipPerf
             res["nip11"] = self.up("perf")
             q = ["--conns", "8", "--queries", str(s["queries"])]
-            self.rb("ingest_public", "load", "--file", f"/data/{pub}", "--conns", "8", timeout=s["load_timeout"])
-            self.rb("ingest_dup", "load", "--file", f"/data/{pub}", "--conns", "8", "--duplicates", "--count", str(s["dup_count"]),
+            burst_n = min(pub_total - 1, max(500, round(pub_total * 0.125)))
+            bulk_n = pub_total - burst_n
+            self.rb("ingest_public", "load", "--file", f"/data/{pub}", "--conns", "8", "--count", str(bulk_n),
                     timeout=s["load_timeout"])
+            self.rb("ingest_burst", "load", "--file", f"/data/{pub}", "--conns", "8", "--skip", str(bulk_n),
+                    "--batch-ack", timeout=s["load_timeout"])
+            self.rb("ingest_dup", "load", "--file", f"/data/{pub}", "--conns", "8", "--duplicates",
+                    "--count", str(s["dup_count"]), timeout=s["load_timeout"])
+            self.rb("forged_dup", "load", "--file", f"/data/{pub}", "--conns", "4", "--window", "1",
+                    "--forged", "--count", str(s["forged_count"]), timeout=s["load_timeout"])
             self.rb("query_classic", "query", "--file", f"/data/{pub}", "--workload", "classic", *q, timeout=s["query_timeout"])
             self.rb("ingest_wraps", "load", "--file", f"/data/{wraps}", "--conns", "8", timeout=s["load_timeout"])
             # Inbox reads and COUNT AUTH as the mailbox's recipient (tools/relay-bench/auth.patch).
-            auth = ["--auth-seed", str(s["seed"])]
+            auth = ["--auth-seed", str(s["seed"]), "--auth-recipients", str(s["recipients"])]
             self.rb("query_vector", "query", "--file", f"/data/{full}", "--workload", "vector", *q, *auth, timeout=s["query_timeout"])
             self.rb("query_count", "query", "--file", f"/data/{full}", "--workload", "count", *q, *auth, timeout=s["query_timeout"])
             self.rb("neg_light", "neg", "--file", f"/data/{full}", "--recipient-mode", "light", "--have", "90",
@@ -268,6 +309,30 @@ class Relay:
                                                     "--report-file", "/out/nostr-bench-peak.json"], s["load_timeout"])
             self.steps["write_roundtrip"] = {"rc": rc, "tail": txt[-600:] if rc != 0 else ""}
             log(f"  write_roundtrip: rc={rc}")
+            try:
+                rc_l, txt_l = self.tool("rb-relay-bench", [
+                    "load", "--file", f"/data/{probe}", "--conns", "1", "--window", "1", "--batch-ack",
+                    "--url", self.url, "--label", self.id, "--json", "/out/crash-load.jsonl"
+                ], 60)
+                t_crash = time.perf_counter()
+                rec_ms = self.restart_after_kill("perf")
+                rc_q, txt_q = self.tool("rb-relay-bench", [
+                    "query", "--file", f"/data/{probe}", "--workload", "exact_ids_100", "--conns", "1",
+                    "--queries", "1", "--warmup", "0", "--url", self.url, "--label", self.id,
+                    "--json", "/out/crash-query.jsonl"
+                ], 60)
+                total_ms = (time.perf_counter() - t_crash) * 1000.0
+                (self.out / "crash-meta.json").write_text(json.dumps({
+                    "recovery_ms": round(rec_ms, 1),
+                    "total_ms": round(total_ms, 1),
+                    "load_rc": rc_l,
+                    "query_rc": rc_q,
+                }), encoding="utf-8")
+                self.steps["crash_probe"] = {"rc": rc_q, "recovery_ms": round(rec_ms, 1), "tail": txt_q[-400:] if rc_q != 0 else ""}
+                log(f"  crash_probe: rc={rc_q} rec={rec_ms:.0f}ms")
+            except Exception as ce:
+                self.steps["crash_probe"] = {"rc": -1, "error": str(ce)[-400:]}
+                log(f"  crash_probe failed: {str(ce).splitlines()[0]}")
         except SkipPerf:
             res["perf_skipped"] = True
             log("  perf skipped (perf = false): correctness only")
@@ -315,6 +380,7 @@ def main():
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--publish", action="store_true")
     ap.add_argument("--heavy", action="store_true", help="include relays marked heavy (big memory)")
+    ap.add_argument("--date", default=datetime.date.today().isoformat(), help="override result date directory (YYYY-MM-DD)")
     a = ap.parse_args()
     s = settings(a.quick)
 
@@ -331,7 +397,7 @@ def main():
     sh(["docker", "network", "create", NET], check=False, capture=True)
     files = dataset(s)
 
-    date = datetime.date.today().isoformat()
+    date = a.date
     base = ROOT / "results" / ("quick" if a.quick else "runs") / date
     run_meta = base / "run.json"
     base.mkdir(parents=True, exist_ok=True)
