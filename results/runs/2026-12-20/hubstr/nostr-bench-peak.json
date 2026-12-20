@@ -1,0 +1,21 @@
+{
+  "relay_url": "ws://relay:8080/",
+  "relay_name": "hubstr",
+  "workers": 8,
+  "num_events": 20000,
+  "async_mode": false,
+  "results": [
+    {
+      "test": "Peak Throughput",
+      "events_per_second": 175.24,
+      "avg_latency_ms": 11.486,
+      "p50_latency_ms": 7.058,
+      "p90_latency_ms": 23.789,
+      "p95_latency_ms": 27.209,
+      "p99_latency_ms": 39.264,
+      "success_rate": 99.7,
+      "total_events": 19944,
+      "errors": 56
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-20",
  "relays": {
   "vespa-relay": {
    "name": "vespa-relay",
-   "commits_90d": 809,
+   "commits_90d": 804,
    "last_commit": "2026-12-10"
   },
   "morp": {
@@ -13,13 +13,13 @@
   },
   "nostrfy": {
    "name": "nostrfy",
-   "commits_90d": 275,
+   "commits_90d": 242,
    "last_commit": "2026-11-10"
   },
   "nostream": {
    "name": "nostream",
-   "commits_90d": 646,
-   "last_commit": "2026-12-10"
+   "commits_90d": 692,
+   "last_commit": "2026-12-20"
   },
   "ditto-relay": {
    "name": "ditto-relay",
@@ -28,8 +28,8 @@
   },
   "newlay": {
    "name": "newlay",
-   "commits_90d": 103,
-   "last_commit": "2026-12-09"
+   "commits_90d": 95,
+   "last_commit": "2026-12-14"
   },
   "zapstore-relay": {
    "name": "zapstore relay",
@@ -38,18 +38,18 @@
   },
   "grain": {
    "name": "grain",
-   "commits_90d": 83,
+   "commits_90d": 71,
    "last_commit": "2026-12-02"
   },
   "mattn-nostr-relay": {
    "name": "nostr-relay (mattn)",
-   "commits_90d": 20,
-   "last_commit": "2026-11-25"
+   "commits_90d": 17,
+   "last_commit": "2026-12-17"
   },
   "citrine": {
    "name": "Citrine",
    "commits_90d": 160,
-   "last_commit": "2026-12-09"
+   "last_commit": "2026-12-17"
   },
   "swarm": {
    "name": "swarm",
@@ -58,8 +58,8 @@
   },
   "pyramid": {
    "name": "pyramid",
-   "commits_90d": 39,
-   "last_commit": "2026-11-27"
+   "commits_90d": 33,
+   "last_commit": "2026-12-17"
   },
   "rnostr": {
    "name": "rnostr",
@@ -68,13 +68,13 @@
   },
   "wisp": {
    "name": "wisp",
-   "commits_90d": 35,
+   "commits_90d": 34,
    "last_commit": "2026-11-22"
   },
   "orly": {
    "name": "ORLY",
-   "commits_90d": 28,
-   "last_commit": "2026-12-04"
+   "commits_90d": 129,
+   "last_commit": "2026-12-19"
   },
   "wot-relay": {
    "name": "wot-relay",
@@ -103,8 +103,8 @@
   },
   "cagliostr": {
    "name": "cagliostr",
-   "commits_90d": 9,
-   "last_commit": "2026-12-02"
+   "commits_90d": 22,
+   "last_commit": "2026-12-17"
   },
   "chronicle": {
    "name": "chronicle",
@@ -113,28 +113,28 @@
   },
   "superconductor": {
    "name": "SuperConductor",
-   "commits_90d": 31,
-   "last_commit": "2026-12-10"
+   "commits_90d": 19,
+   "last_commit": "2026-12-19"
   },
   "bcr-relay": {
    "name": "bcr-relay",
-   "commits_90d": 1,
-   "last_commit": "2026-09-24"
+   "commits_90d": 3,
+   "last_commit": "2026-12-16"
   },
   "cfrelay": {
    "name": "cfrelay",
-   "commits_90d": 4,
+   "commits_90d": 1,
    "last_commit": "2026-09-22"
   },
   "Nostra (Notra)": {
    "name": "Nostra (Notra)",
-   "commits_90d": 12,
+   "commits_90d": 5,
    "last_commit": "2026-12-10"
   },
   "Relayer Basic": {
    "name": "Relayer Basic",
-   "commits_90d": 5,
-   "last_commit": "2026-11-25"
+   "commits_90d": 3,
+   "last_commit": "2026-12-17"
   },
   "nostrdb-rs": {
    "name": "nostrdb-rs",
@@ -183,8 +183,8 @@
   },
   "nostrcheck": {
    "name": "nostrcheck-server",
-   "commits_90d": 0,
-   "last_commit": "2026-07-16"
+   "commits_90d": 220,
+   "last_commit": "2026-12-17"
   },
   "Nosflare": {
    "name": "Nosflare",
@@ -360,12 +360,12 @@
   },
   "magnitude": {
    "name": "magnitude-relay",
-   "commits_90d": 204,
-   "last_commit": "2026-11-25"
+   "commits_90d": 215,
+   "last_commit": "2026-12-19"
   },
   "zooid": {
    "name": "zooid",
-   "commits_90d": 25,
+   "commits_90d": 21,
    "last_commit": "2026-11-11"
   },
   "Parrhesia": {
@@ -375,18 +375,18 @@
   },
   "nosfry": {
    "name": "nosfry",
-   "commits_90d": 216,
-   "last_commit": "2026-12-07"
+   "commits_90d": 221,
+   "last_commit": "2026-12-18"
   },
   "Ditto (server)": {
    "name": "Ditto (server)",
-   "commits_90d": 577,
-   "last_commit": "2026-11-29"
+   "commits_90d": 566,
+   "last_commit": "2026-12-19"
   },
   "lisp-nostr-relay": {
    "name": "lisp-nostr-relay",
-   "commits_90d": 12,
-   "last_commit": "2026-11-25"
+   "commits_90d": 17,
+   "last_commit": "2026-12-15"
   },
   "SW2": {
    "name": "SW2",
@@ -395,18 +395,18 @@
   },
   "nostr-relay-builder": {
    "name": "nostr-relay-builder",
-   "commits_90d": 127,
-   "last_commit": "2026-12-09"
+   "commits_90d": 118,
+   "last_commit": "2026-12-17"
   },
   "nak serve": {
    "name": "nak serve",
    "commits_90d": 107,
-   "last_commit": "2026-12-07"
+   "last_commit": "2026-12-15"
   },
   "smartflowsocial-blastr": {
    "name": "smartflowsocial-blastr",
-   "commits_90d": 41,
-   "last_commit": "2026-12-13"
+   "commits_90d": 42,
+   "last_commit": "2026-12-20"
   },
   "relaycreator": {
    "name": "relaycreator",

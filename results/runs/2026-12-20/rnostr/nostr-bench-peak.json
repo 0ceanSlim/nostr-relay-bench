@@ -1,0 +1,21 @@
+{
+  "relay_url": "ws://relay:8080/",
+  "relay_name": "rnostr",
+  "workers": 8,
+  "num_events": 20000,
+  "async_mode": false,
+  "results": [
+    {
+      "test": "Peak Throughput",
+      "events_per_second": 70.00,
+      "avg_latency_ms": 114.225,
+      "p50_latency_ms": 100.431,
+      "p90_latency_ms": 199.171,
+      "p95_latency_ms": 200.419,
+      "p99_latency_ms": 203.070,
+      "success_rate": 100.0,
+      "total_events": 20000,
+      "errors": 0
+    }
+  ]
+}
