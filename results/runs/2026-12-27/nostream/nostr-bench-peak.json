@@ -1,0 +1,21 @@
+{
+  "relay_url": "ws://relay:8008/",
+  "relay_name": "nostream",
+  "workers": 8,
+  "num_events": 20000,
+  "async_mode": false,
+  "results": [
+    {
+      "test": "Peak Throughput",
+      "events_per_second": 210.66,
+      "avg_latency_ms": 34.332,
+      "p50_latency_ms": 31.140,
+      "p90_latency_ms": 53.335,
+      "p95_latency_ms": 63.353,
+      "p99_latency_ms": 90.244,
+      "success_rate": 100.0,
+      "total_events": 20000,
+      "errors": 0
+    }
+  ]
+}

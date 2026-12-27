@@ -1,0 +1,21 @@
+{
+  "relay_url": "ws://relay:8181/",
+  "relay_name": "grain",
+  "workers": 8,
+  "num_events": 20000,
+  "async_mode": false,
+  "results": [
+    {
+      "test": "Peak Throughput",
+      "events_per_second": 1414.16,
+      "avg_latency_ms": 5.648,
+      "p50_latency_ms": 4.703,
+      "p90_latency_ms": 6.252,
+      "p95_latency_ms": 9.939,
+      "p99_latency_ms": 23.028,
+      "success_rate": 100.0,
+      "total_events": 20000,
+      "errors": 0
+    }
+  ]
+}

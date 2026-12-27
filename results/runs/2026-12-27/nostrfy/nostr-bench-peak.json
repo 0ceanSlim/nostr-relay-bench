@@ -1,0 +1,21 @@
+{
+  "relay_url": "ws://relay:8080/",
+  "relay_name": "nostrfy",
+  "workers": 8,
+  "num_events": 20000,
+  "async_mode": false,
+  "results": [
+    {
+      "test": "Peak Throughput",
+      "events_per_second": 648.49,
+      "avg_latency_ms": 12.330,
+      "p50_latency_ms": 12.053,
+      "p90_latency_ms": 13.971,
+      "p95_latency_ms": 15.575,
+      "p99_latency_ms": 19.829,
+      "success_rate": 100.0,
+      "total_events": 20000,
+      "errors": 0
+    }
+  ]
+}

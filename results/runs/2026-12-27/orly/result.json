@@ -1,0 +1,163 @@
+{
+ "relay": "orly",
+ "name": "ORLY",
+ "version": "v0.66.11",
+ "commit": "8a5e0eb889286fa3a8389c232f52501c7a120943",
+ "started": "2026-12-27T13:37:47+00:00",
+ "activity": {
+  "commits_90d": 129,
+  "last_commit": "2026-12-19"
+ },
+ "steps": {
+  "ingest_public": {
+   "rc": 2,
+   "tail": ""
+  },
+  "ingest_dup": {
+   "rc": 2,
+   "tail": ""
+  },
+  "query_classic": {
+   "rc": 2,
+   "tail": ""
+  },
+  "ingest_wraps": {
+   "rc": 2,
+   "tail": ""
+  },
+  "query_vector": {
+   "rc": 2,
+   "tail": ""
+  },
+  "query_count": {
+   "rc": 2,
+   "tail": ""
+  },
+  "neg_light": {
+   "rc": 2,
+   "tail": ""
+  },
+  "neg_heavy": {
+   "rc": 2,
+   "tail": ""
+  },
+  "fanout": {
+   "rc": 2,
+   "tail": ""
+  },
+  "idle": {
+   "rc": 2,
+   "tail": ""
+  },
+  "write_roundtrip": {
+   "rc": 0,
+   "tail": ""
+  },
+  "relay_tester": {
+   "rc": 0
+  }
+ },
+ "nip11": {
+  "name": "ORLY",
+  "description": "relay powered by the orly framework https://git.smesh.lol/orly dashboard: http://relay:3334/",
+  "pubkey": "471689126a7befa9e172bd6a0598a52771ffbb5cbb4cb40a6863dc8f71d3c383",
+  "supported_nips": [
+   1,
+   4,
+   9,
+   11,
+   12,
+   16,
+   20,
+   33,
+   40,
+   42,
+   45,
+   50,
+   65,
+   70
+  ],
+  "software": "https://git.smesh.lol/orly",
+  "version": "0.66.11\n",
+  "limitation": {
+   "auth_required": false,
+   "payment_required": false,
+   "restricted_writes": false
+  },
+  "icon": "https://i.nostr.build/6wGXAn7Zaw9mHxFg.png",
+  "addresses": [
+   "ws://0.0.0.0:3334/"
+  ],
+  "graph_query": {
+   "enabled": true,
+   "max_depth": 3,
+   "max_results": 10000,
+   "methods": [
+    "follows",
+    "followers",
+    "mentions",
+    "thread"
+   ]
+  },
+  "proxy_query": {
+   "enabled": true,
+   "max_relays": 16
+  },
+  "theme": "auto",
+  "db_type": "badger"
+ },
+ "footprint": {
+  "rss_mb": 888.6,
+  "disk_mb": 75.0
+ },
+ "nip11_default": {
+  "name": "ORLY",
+  "description": "relay powered by the orly framework https://git.smesh.lol/orly dashboard: http://relay:3334/",
+  "pubkey": "1db04684dc9e1e899283d69834ca6d5e56b10f24fc8e0927167c5a1f2ead0184",
+  "supported_nips": [
+   1,
+   4,
+   9,
+   11,
+   12,
+   16,
+   20,
+   33,
+   40,
+   42,
+   45,
+   50,
+   65,
+   70
+  ],
+  "software": "https://git.smesh.lol/orly",
+  "version": "0.66.11\n",
+  "limitation": {
+   "auth_required": false,
+   "payment_required": false,
+   "restricted_writes": false
+  },
+  "icon": "https://i.nostr.build/6wGXAn7Zaw9mHxFg.png",
+  "addresses": [
+   "ws://0.0.0.0:3334/"
+  ],
+  "graph_query": {
+   "enabled": true,
+   "max_depth": 3,
+   "max_results": 10000,
+   "methods": [
+    "follows",
+    "followers",
+    "mentions",
+    "thread"
+   ]
+  },
+  "proxy_query": {
+   "enabled": true,
+   "max_relays": 16
+  },
+  "theme": "auto",
+  "db_type": "badger"
+ },
+ "minutes": 21.5
+}

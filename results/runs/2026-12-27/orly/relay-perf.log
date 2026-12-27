@@ -1,0 +1,200 @@
+relay-1  | 1798379839727957⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839727964⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728018⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728072⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728127⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728187⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728243⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728387⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728477⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728541⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728599⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728655⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728712⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728768⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728794⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728824⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728869⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728879⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728892⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728901⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728949⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839728961⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839729005⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839729021⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839729098⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839729145⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839727940⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839732417⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839732466⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839732638⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839732665⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839732783⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839732801⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839732906⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839732926⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839733034⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839733054⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839733157⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839733176⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839733298⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839735351⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839733386⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839735452⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839733445⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839735541⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839733553⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839735580⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839733609⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839735614⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839733663⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839735685⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839735694⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839734047⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839734052⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839734105⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839734112⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839734165⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839734185⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839734227⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839734235⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839734299⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839734294⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839734347⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839734353⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839734404⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839734405⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839734462⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839734473⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839734516⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839734523⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839734569⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839734570⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839734625⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839734633⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839734669⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839734676⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839734724⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839734766⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839734796⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839734812⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839734866⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839734906⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839734963⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839735000⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839735035⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839735047⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839735090⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839735092⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839735136⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839735139⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839735187⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839735190⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839735236⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839735241⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839735303⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839733828⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839733871⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839733930⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839736047⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839733497⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839736083⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839733717⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839736157⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839736186⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839733772⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839736235⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839736361⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839736427⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839736510⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839736514⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839736568⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839736607⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839736680⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839736689⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839736698⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839736707⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839736789⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839736878⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839736984⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839737009⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839737019⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839737055⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839737170⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839737195⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839737290⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839737380⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839737418⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839737436⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839737454⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839737480⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839737557⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839737576⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839737583⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839737604⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839737682⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839737705⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839737718⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839737744⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839737812⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839737828⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839737841⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839737867⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839737938⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839737962⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839737971⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839737988⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839738066⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839738083⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839738186⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839738206⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839737357⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839738391⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839738804⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839738851⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839738903⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839738931⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839733972⚠️ connection limit exceeded for IP 172.25.0.3: 10/10 connections /build/app/handle-websocket.go:77
+relay-1  | 1798379839739560⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839739589⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839739681⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839739697⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839739803⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839739820⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839739959⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839739983⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839740084⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839740179⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839740187⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839740245⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839740379⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839748808⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839748864⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839748954⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839748970⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839749038⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839749053⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839749130⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839749145⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839749251⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839749282⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839750446⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839750503⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379839750615⚠️ refusing connection: goroutine count 12249 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379839750633⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379843746681⚠️ refusing connection: goroutine count 11831 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379843746738⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379843746878⚠️ refusing connection: goroutine count 11831 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379843746901⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379843747553⚠️ refusing connection: goroutine count 11831 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379843747582⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379843747693⚠️ refusing connection: goroutine count 11831 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379843747715⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379843747890⚠️ refusing connection: goroutine count 11831 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379843747912⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379843748057⚠️ refusing connection: goroutine count 11831 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379843748078⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379843748542⚠️ refusing connection: goroutine count 11831 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379843748583⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798379843750941⚠️ refusing connection: goroutine count 11831 >= max 10000 /build/pkg/ratelimit/limiter.go:757
+relay-1  | 1798379843750972⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103

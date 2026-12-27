@@ -1,0 +1,48 @@
+relay-1  | [2m2026-12-27T07:13:28.455004Z[0m [32m INFO[0m [2mditto_relay::rank[0m[2m:[0m rebuilding scores for ranked sorts
+relay-1  | [2m2026-12-27T07:13:28.455072Z[0m [32m INFO[0m [2mditto_relay[0m[2m:[0m opened LMDB at /data/db
+relay-1  | [2m2026-12-27T07:13:28.461400Z[0m [32m INFO[0m [2mditto_relay[0m[2m:[0m opened the search index at /data/search
+relay-1  | [2m2026-12-27T07:13:28.461491Z[0m [32m INFO[0m [2mditto_relay[0m[2m:[0m listening on ws://0.0.0.0:13131
+relay-1  | [2m2026-12-27T07:13:28.461518Z[0m [32m INFO[0m [2mditto_relay[0m[2m:[0m serving metrics on http://127.0.0.1:13133/metrics
+relay-1  | [2m2026-12-27T07:13:28.464284Z[0m [32m INFO[0m [2mditto_relay::key[0m[2m:[0m made a new secret key in /data/secret.key
+relay-1  | [2m2026-12-27T07:13:28.464306Z[0m [32m INFO[0m [2mditto_relay[0m[2m:[0m the relay's pubkey is 25f899f92fd65fd00ba5a6ee8eede49e0865bc336e07344cbec01d039387fe16
+relay-1  | [2m2026-12-27T07:13:28.465606Z[0m [32m INFO[0m [2mditto_relay::search[0m[2m:[0m search index caught up to 1
+relay-1  | [2m2026-12-27T07:13:41.734021Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.0 MB past its allowance, so its REQs wait 0s
+relay-1  | [2m2026-12-27T07:14:41.784992Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.4 MB past its allowance, so its REQs wait 1s
+relay-1  | [2m2026-12-27T07:15:41.862509Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.4 MB past its allowance, so its REQs wait 1s
+relay-1  | [2m2026-12-27T07:16:41.939732Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.4 MB past its allowance, so its REQs wait 1s
+relay-1  | [2m2026-12-27T07:17:42.186259Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.4 MB past its allowance, so its REQs wait 1s
+relay-1  | [2m2026-12-27T07:18:42.261529Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.4 MB past its allowance, so its REQs wait 1s
+relay-1  | [2m2026-12-27T07:19:42.339055Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.4 MB past its allowance, so its REQs wait 1s
+relay-1  | [2m2026-12-27T07:20:42.586355Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.4 MB past its allowance, so its REQs wait 1s
+relay-1  | [2m2026-12-27T07:21:43.597419Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 1.8 MB past its allowance, so its REQs wait 7s
+relay-1  | [2m2026-12-27T07:22:44.868495Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 1.8 MB past its allowance, so its REQs wait 7s
+relay-1  | [2m2026-12-27T07:23:46.164210Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 1.8 MB past its allowance, so its REQs wait 7s
+relay-1  | [2m2026-12-27T07:24:47.460356Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 1.8 MB past its allowance, so its REQs wait 7s
+relay-1  | [2m2026-12-27T07:25:48.758037Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 1.8 MB past its allowance, so its REQs wait 7s
+relay-1  | [2m2026-12-27T07:26:50.051120Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 1.8 MB past its allowance, so its REQs wait 7s
+relay-1  | [2m2026-12-27T07:27:51.346690Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 1.8 MB past its allowance, so its REQs wait 7s
+relay-1  | [2m2026-12-27T07:28:52.647164Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 1.8 MB past its allowance, so its REQs wait 7s
+relay-1  | [2m2026-12-27T07:29:53.942821Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 1.8 MB past its allowance, so its REQs wait 7s
+relay-1  | [2m2026-12-27T07:30:55.238571Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 1.8 MB past its allowance, so its REQs wait 7s
+relay-1  | [2m2026-12-27T07:31:56.534450Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 1.8 MB past its allowance, so its REQs wait 7s
+relay-1  | [2m2026-12-27T07:32:57.943074Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 1.8 MB past its allowance, so its REQs wait 7s
+relay-1  | [2m2026-12-27T07:34:22.135148Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.1 MB past its allowance, so its REQs wait 0s
+relay-1  | [2m2026-12-27T07:35:28.850165Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.8 MB past its allowance, so its REQs wait 3s
+relay-1  | [2m2026-12-27T07:36:29.050400Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.0 MB past its allowance, so its REQs wait 0s
+relay-1  | [2m2026-12-27T07:37:29.459553Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.1 MB past its allowance, so its REQs wait 0s
+relay-1  | [2m2026-12-27T07:38:29.502201Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.1 MB past its allowance, so its REQs wait 0s
+relay-1  | [2m2026-12-27T07:39:29.808717Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 1.0 MB past its allowance, so its REQs wait 4s
+relay-1  | [2m2026-12-27T07:40:30.851212Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.3 MB past its allowance, so its REQs wait 1s
+relay-1  | [2m2026-12-27T07:41:31.537196Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.1 MB past its allowance, so its REQs wait 0s
+relay-1  | [2m2026-12-27T07:42:35.144248Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.0 MB past its allowance, so its REQs wait 0s
+relay-1  | [2m2026-12-27T07:43:36.175371Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.1 MB past its allowance, so its REQs wait 1s
+relay-1  | [2m2026-12-27T07:44:36.854491Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 1.1 MB past its allowance, so its REQs wait 4s
+relay-1  | [2m2026-12-27T07:45:37.357021Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.1 MB past its allowance, so its REQs wait 0s
+relay-1  | [2m2026-12-27T07:46:37.485353Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.0 MB past its allowance, so its REQs wait 0s
+relay-1  | [2m2026-12-27T07:47:38.408582Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.0 MB past its allowance, so its REQs wait 0s
+relay-1  | [2m2026-12-27T07:48:38.458041Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.0 MB past its allowance, so its REQs wait 0s
+relay-1  | [2m2026-12-27T07:49:38.492008Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.0 MB past its allowance, so its REQs wait 0s
+relay-1  | [2m2026-12-27T07:50:42.225417Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.0 MB past its allowance, so its REQs wait 0s
+relay-1  | [2m2026-12-27T07:51:42.255973Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.0 MB past its allowance, so its REQs wait 0s
+relay-1  | [2m2026-12-27T07:52:43.723388Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.1 MB past its allowance, so its REQs wait 0s
+relay-1  | [2m2026-12-27T07:53:46.460221Z[0m [32m INFO[0m [2mditto_relay::relay[0m[2m:[0m holding back 172.25.0.3 (User-Agent: "none"): 0.1 MB past its allowance, so its REQs wait 0s
