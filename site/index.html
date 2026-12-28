@@ -28,6 +28,22 @@
 
   <div class="steps" id="steps"></div>
 
+  <section class="card hist" id="hist" hidden>
+    <header>
+      <h2>Development over time</h2>
+      <div class="axes">
+        <label>measure <select id="hist-m"></select></label>
+        <div class="seg" role="group" aria-label="Score or change" id="hist-v"></div>
+        <div class="seg" role="group" aria-label="How far back" id="hist-r"></div>
+      </div>
+    </header>
+    <div class="hist-b">
+      <div id="hist-c"></div>
+      <div class="moves"><h3 id="hist-lt">Moves</h3><ol id="hist-l"></ol></div>
+    </div>
+    <div class="legend" id="hist-k"></div>
+  </section>
+
   <div class="hero">
     <section class="card field">
       <header>
@@ -46,7 +62,7 @@
   <nav class="tabs" role="tablist" id="tabs"></nav>
 
   <section class="panel-tab" data-tab="board" role="tabpanel">
-    <p class="lede">Performance is each relay against strfry in the same run (strfry = 100) across writing, reading, live delivery and connections. Correctness is the share of relay-tester's required checks passed by the relay as shipped. Capability is the weighted score out of 100. Click a column to sort and a row for the details.</p>
+    <p class="lede">Performance is each relay against strfry in the same run (strfry = 100) across writing, reading, live delivery and connections. An index from fewer than four areas is marked partial and listed after the complete ones. Correctness is the share of relay-tester's required checks passed, out of those that could be made. Capability is the weighted score out of 100. Click a column to sort and a row for the details.</p>
     <div><div class="seg" role="group" aria-label="Which relays" id="scope"></div></div>
     <div class="card scroll" style="padding:0"><table class="board" id="board"></table></div>
   </section>
@@ -57,7 +73,7 @@
   </section>
 
   <section class="panel-tab" data-tab="perf" role="tabpanel" hidden>
-    <p class="lede">Each panel is the geometric mean of that area's tests, strfry = 100, on a log scale. The coloured areas make up the performance index; the grey ones are reported but left out of it. A missing bar says why: not supported, refused by the relay's policy, or wrong answers (a fast wrong answer isn't counted). The Tests tab has every number behind these.</p>
+    <p class="lede">Each panel is the geometric mean of that area's tests, strfry = 100, on a log scale. The coloured areas make up the performance index; the grey ones are reported but left out of it. A missing bar says why: not supported, refused by the relay's policy, timed out, or wrong answers (a fast wrong answer isn't counted). The Tests tab has every number behind these.</p>
     <div class="legend" id="perf-legend"></div>
     <div class="multiples" id="perf"></div>
   </section>
@@ -75,12 +91,8 @@
       <span><span class="sw sq" style="background:var(--h1)"></span>1 partial</span>
       <span><span class="sw sq" style="background:var(--h2)"></span>2 good</span>
       <span><span class="sw sq" style="background:var(--h3)"></span>3 best in class</span>
+      <span id="cap-due"></span>
     </div>
-  </section>
-
-  <section class="panel-tab" data-tab="trend" role="tabpanel" hidden>
-    <p class="lede" id="trend-note"></p>
-    <div class="trends" id="trend"></div>
   </section>
 
   <section class="panel-tab" data-tab="catalog" role="tabpanel" hidden>

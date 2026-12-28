@@ -69,10 +69,11 @@ const AREA_NOTE = {
   live: "Relays that deliver before the event is fsynced show far lower latency than ones that wait for the commit.",
   footprint: "Memory and disk trade against speed.",
   private: "Inbox reads and COUNT AUTH as the recipient (NIP-42). Community reads can't: those gift wraps p-tag random keys, so a relay that keeps gift wraps to their recipient shows “private by design” there.",
-  sync: "NIP-77 is a feature; it's scored under capability.",
+  sync: "Each mailbox is synced AUTHed as its recipient (NIP-42). Until 28 December 2026 it wasn't, so relays that keep gift wraps to their recipient show “private by design” in those runs.",
 };
 const WHY = { unsupported: "not supported", refused: "refused by policy", wrong: "wrong answers",
-              failed: "failed", missing: "not run", private: "private by design" };
+              failed: "failed to run", missing: "not run", private: "private by design", timeout: "timed out",
+              noanswer: "no answers", dropped: "dropped requests", unloaded: "gift wraps never finished loading" };
 const GROUPS = [["protocol", "Protocol"], ["policy", "Policy & moderation"], ["operations", "Operations"], ["ecosystem", "Ecosystem"]];
 const TIERS = [["all", "All"], ["active", "Active"], ["slowing", "Slowing"], ["dormant", "Dormant"], ["missed", "Missed by the survey"], ["gap", "Committing, not benchmarked"]];
 // Language families on the field chart and scoreboard, in the validated palette order.
@@ -105,7 +106,7 @@ function testValue(r, t) {
   // "private": the relay keeps gift wraps to their recipient and the bench couldn't AUTH for this read.
   // bench/summarize.py decides that from relays/<id>/relay.toml.
   if (m.status === "private") return { v: null, status: "private" };
-  return { v: m.v, status: m.status };
+  return { v: m.v, status: m.status, why: m.why };
 }
 
 function baseline(run) {
@@ -127,7 +128,8 @@ function areaIndex(r, base, area) {
     if (x != null) ratios.push(x);
     else { const s = testValue(r, t).status; why[s] = (why[s] || 0) + 1; }
   }
-  const v = geo(ratios);
+  // An area counts once at least half its tests gave a valid result (as in bench/changes.py).
+  const v = 2 * ratios.length >= area.tests.length ? geo(ratios) : null;
   const reason = Object.entries(why).sort((x, y) => y[1] - x[1])[0]?.[0];
   return { v: v == null ? null : 100 * v, n: ratios.length, of: area.tests.length, why: v == null ? reason : null };
 }
@@ -153,8 +155,15 @@ function capScore(id, group, scores) {
 
 function tester(r) {
   const t = r?.tester;
-  return t && t.required_total ? { pct: 100 * t.required_pass / t.required_total, ...t } : null;
+  if (!t || !t.required_total) return null;
+  // Checks relay-tester couldn't make (AUTH on a relay that never asks for it, say) count neither way.
+  // tester_best also has the run against the opened profile: see "Correctness" in the method.
+  const b = r.tester_best || t, made = b.required_total - (b.required_untested || 0);
+  return made ? { ...b, made, pct: 100 * b.required_pass / made, shipped: t, opened: !!r.tester_best } : null;
 }
+// Performance ranks compare like with like: only relays with all four areas are placed.
+const fullPerf = id => { const p = perfOf(id); return p?.parts === 4 ? p.overall : null; };
+const partsNote = p => p && p.parts < 4 ? `${p.parts} of 4 areas` : "";
 
 function langOf(id) {
   const l = (META.catalog.find(c => c.id === id)?.language || "").split(/[ /,]/)[0];
@@ -256,7 +265,7 @@ function drawPicker() {
 
 function tabList() {
   return [["board", "Scoreboard"], ["relay", ME ? nm(ME) : "Your relay"], ["perf", "Performance"], ["tests", "Tests", TESTS.length],
-    ["cap", "Capability", CRIT.length], ...(RUNS.length > 1 ? [["trend", "Over time", RUNS.length]] : []),
+    ["cap", "Capability", CRIT.length],
     ["catalog", "Catalog", META.catalog.length], ["method", "Method"]];
 }
 function drawTabs() {
@@ -288,7 +297,7 @@ function drawHead() {
     ["Build", `Each relay from its newest release (or main), in Docker, pinned to ${esc(host.relay_cpus ? "CPUs " + host.relay_cpus : "its own CPUs")}.`],
     ["Load", `${fmt(ev)} generated events: 30% public notes, reactions and articles, 70% NIP-17 gift wraps.`],
     ["Measure", `${TESTS.length} tests in ${AREAS.length} areas, each against strfry in the same run.`, "tests"],
-    ["Check", "relay-tester's protocol checks on the relay as shipped, plus 18 scored capabilities.", "method"]];
+    ["Check", "relay-tester's protocol checks, as shipped and opened up, plus 18 scored capabilities.", "method"]];
   $("#steps").innerHTML = steps.map(([t, d, tab], i) => `<div class="step"><span class="n">${i + 1} /</span><b>${t}</b><span>${d}${tab ? ` <a href="#" data-tab="${tab}">more</a>` : ""}</span></div>`).join("");
   $("#steps").querySelectorAll("a[data-tab]").forEach(a => a.onclick = e => { e.preventDefault(); setTab(a.dataset.tab, true); });
 }
@@ -338,7 +347,7 @@ function drawField() {
   const ids = [...new Set([...Object.keys(LATEST), ...Object.keys(CAP.relays)])];
   const pts = ids.map(id => ({ id, x: mx[3](id), y: my[3](id) })).filter(p => p.x != null && p.y != null && (mx[2] === "lin" || p.x > 0 || mx[2] === "log1") && (my[2] === "lin" || p.y > 0 || my[2] === "log1"));
   $("#field-title").textContent = `${my[1].replace(/,.*/, "")} against ${mx[1].replace(/,.*/, "").toLowerCase()}`;
-  const W = 760, H = 470, L = 56, R = 16, T = 14, B = 40;
+  const W = Math.max(300, $("#field").clientWidth || 760), H = W < 560 ? 400 : 470, L = 56, R = 16, T = 14, B = 40;
   if (!pts.length) { $("#field").innerHTML = `<p class="muted">No relay has both of these yet.</p>`; return; }
   const sx = scaleFor(mx[2], pts.map(p => p.x)), sy = scaleFor(my[2], pts.map(p => p.y));
   const X = v => L + (sx.f(v) - sx.lo) / (sx.hi - sx.lo) * (W - L - R), Y = v => T + (1 - (sy.f(v) - sy.lo) / (sy.hi - sy.lo)) * (H - T - B);
@@ -362,12 +371,13 @@ function drawField() {
     const c = `var(--l-${langOf(p.id)})`;
     trails += `<line class="trail" x1="${X(px)}" y1="${Y(py)}" x2="${X(p.x)}" y2="${Y(p.y)}" stroke="${c}"/><circle class="ghost" cx="${X(px)}" cy="${Y(py)}" r="3.5" stroke="${c}"/>`;
   }
+  const partial = id => (AX.x === "perf" || AX.y === "perf") && perfOf(id)?.parts < 4;
   // dots, then labels where they fit (the chosen relay always gets one)
   const order = [...pts].sort((a, b) => (a.id === ME) - (b.id === ME));
   let dots = "";
   for (const p of order) {
     const me = p.id === ME;
-    dots += `<g data-id="${esc(p.id)}"><circle class="hit" cx="${X(p.x)}" cy="${Y(p.y)}" r="13"/><circle class="pt${me ? " me" : ""}" cx="${X(p.x)}" cy="${Y(p.y)}" r="${me ? 8 : 5.5}" fill="var(--l-${langOf(p.id)})"/></g>`;
+    dots += `<g data-id="${esc(p.id)}"><circle class="hit" cx="${X(p.x)}" cy="${Y(p.y)}" r="13"/><circle class="pt${me ? " me" : ""}" cx="${X(p.x)}" cy="${Y(p.y)}" r="${me ? 8 : 5.5}" ${partial(p.id) ? `style="fill:var(--surface);stroke:var(--l-${langOf(p.id)})"` : `fill="var(--l-${langOf(p.id)})"`}/></g>`;
   }
   const boxes = [], lab = [];
   for (const p of [...pts].sort((a, b) => (b.id === ME) - (a.id === ME) || Y(a.y) - Y(b.y))) {
@@ -387,13 +397,226 @@ function drawField() {
   $("#field").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(my[1])} against ${esc(mx[1])}, one dot per relay">${g}${trails}${dots}${lab.join("")}</svg>`;
   $("#field").querySelectorAll("g[data-id]").forEach(el => {
     const id = el.dataset.id, p = pts.find(q => q.id === id);
-    el.addEventListener("mousemove", e => showTip(e, `<b>${esc(nm(id))}</b><br>${esc(my[1])}: ${fmt(p.y)}<br>${esc(mx[1])}: ${fmt(p.x)}<br><span class="muted">click to compare as it</span>`));
+    el.addEventListener("mousemove", e => showTip(e, `<b>${esc(nm(id))}</b><br>${esc(my[1])}: ${fmt(p.y)}<br>${esc(mx[1])}: ${fmt(p.x)}${partial(id) ? `<br><span class="muted">partial index: ${partsNote(perfOf(id))}</span>` : ""}<br><span class="muted">click to compare as it</span>`));
     el.addEventListener("mouseleave", () => { tip.hidden = true; });
     el.onclick = () => setMe(id === ME ? null : id);
   });
   const counts = Object.fromEntries(LANGS.map(([k]) => [k, pts.filter(p => langOf(p.id) === k).length]));
   $("#field-legend").innerHTML = LANGS.filter(([k]) => counts[k]).map(([k, l]) => `<span><span class="sw" style="background:var(--l-${k})"></span>${l}</span>`).join("") +
+    (pts.some(p => partial(p.id)) ? `<span><span class="sw" style="background:none;border:1.5px solid var(--fg-2)"></span>partial, under 4 areas</span>` : "") +
     (prev ? `<span class="muted">lines trail from ${esc(prev.date)}</span>` : "") + `<span class="muted">${pts.length} relays · click a dot to compare</span>`;
+}
+
+// --- development over time -------------------------------------------------------------------
+// Every relay's line for one measure over a chosen stretch, as values or as change since the
+// stretch began, with each relay's move listed beside it.
+
+const RANGES = [["7", "Last week"], ["31", "Month"], ["92", "3 months"], ["366", "Year"], ["all", "All time"]];
+const VIEWS = [["value", "Score"], ["change", "Change"]];
+// Dates the bench itself changed in a way that moves results; marked on the chart.
+const BENCH_CHANGES = [["2026-12-28", "Bench changed: negentropy now AUTHs, limits that held back ditto-relay, ORLY and pyramid are lifted, and correctness also counts checks that pass once a closed relay is opened."]];
+let HM = store.get("hm", "perf"), HR = store.get("hr", "all"), HV = store.get("hv", "change"), hot = null;
+const DAY = 864e5, ts = d => Date.parse(d + "T00:00:00Z");
+const dShort = d => new Date(ts(d)).toLocaleDateString("en", { day: "numeric", month: "short", timeZone: "UTC" });
+
+// Groups for the measure menu. Each test's raw result can be followed as well as the scores.
+const HIST_METRICS = () => [
+  ["Scores", METRICS.filter(m => ["perf", "cap", "correct"].includes(m[0]))],
+  ["Areas of the index", METRICS.filter(m => AREAS.some(a => a.overall && m[0] === `area:${a.id}`))],
+  ["Outside the index", METRICS.filter(m => AREAS.some(a => !a.overall && m[0] === `area:${a.id}`))],
+  ["Single tests", TESTS.map(({ t }) => [`test:${t[0]}`, `${t[1]}, ${t[3]}`, "log", null,
+    (id, run) => { const r = run.relays[id], v = r && testValue(r, t); return v?.status === "ok" ? v.v : null; }, t[2]])]];
+const areasOf = p => p ? AREAS.filter(a => a.overall && p.areas[a.id].v != null).map(a => a.id) : [];
+
+// How much faster b is than a on what both runs measured, so an area that drops out of the index
+// or comes back doesn't pass for a change of speed. Mirrors moved() in bench/changes.py.
+function likeForLike(id, ra, rb, ids) {
+  const pa = perfAt(id, ra), pb = perfAt(id, rb), out = [];
+  if (!pa || !pb) return null;
+  for (const a of AREAS.filter(x => ids.includes(x.id))) {
+    if (pa.areas[a.id].v == null || pb.areas[a.id].v == null) continue;
+    const xs = [];
+    for (const t of a.tests) {
+      const x = ratio(ra.relays[id], baseline(ra), t), y = ratio(rb.relays[id], baseline(rb), t);
+      if (x != null && y != null) xs.push(y / x);
+    }
+    if (xs.length) out.push(geo(xs));
+  }
+  return geo(out);
+}
+
+function histSeries(m) {
+  const end = ts(RUNS.at(-1).date), from = HR === "all" ? -Infinity : end - HR * DAY;
+  const runs = RUNS.filter(r => ts(r.date) >= from), idx = m[0] === "perf" || m[0].startsWith("area:");
+  const ids = new Set(runs.flatMap(r => [...Object.keys(r.relays), ...(m[0] === "cap" ? Object.keys(r.capability || {}) : [])]));
+  const out = [];
+  for (const id of ids) {
+    const pts = [];
+    for (const run of runs) {
+      const v = m[0] === "cap" ? run.capability?.[id] : m[4](id, run);
+      if (v == null || (m[2] === "log" && v <= 0)) continue;
+      const p = { t: ts(run.date), date: run.date, v, run, ver: run.relays[id]?.version, k: runs.indexOf(run) };
+      if (m[0] === "perf") { p.areas = areasOf(perfAt(id, run)); p.partial = p.areas.length < 4; }
+      pts.push(p);
+    }
+    // Capability is scored between runs, so today's scores are a point of their own.
+    const c = CAP.relays[id];
+    if (m[0] === "cap" && c && ts(c.scored) > (pts.at(-1)?.t ?? 0) && capScore(id) !== pts.at(-1)?.v)
+      pts.push({ t: ts(c.scored), date: c.scored, v: capScore(id), ver: c.version, k: runs.length, scored: true });
+    if (!pts.length) continue;
+    // cumulative change from the first point: a factor on log measures, points on 0-100 ones
+    pts[0].ch = m[2] === "log" ? 1 : 0;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      b.step = m[2] !== "log" ? b.v - a.v : idx ? likeForLike(id, a.run, b.run, m[0] === "perf" ? AREAS.filter(x => x.overall).map(x => x.id) : [m[0].slice(5)]) ?? 1 : b.v / a.v;
+      b.ch = m[2] === "log" ? a.ch * b.step : a.ch + b.step;
+      b.release = !!(a.ver && b.ver && a.ver !== b.ver);
+    }
+    out.push({ id, pts, first: pts[0], last: pts.at(-1), move: pts.length > 1 ? pts.at(-1).ch : null });
+  }
+  return { runs, series: out };
+}
+
+const chText = (m, c) => c == null ? "" : m[2] === "log"
+  ? (Math.abs(c - 1) < 0.005 ? "0%" : c >= 3 ? `×${fmt(c)}` : c < 1 / 3 ? `÷${fmt(1 / c)}` : `${c > 1 ? "+" : "−"}${Math.abs(100 * (c - 1)).toFixed(0)}%`)
+  : (Math.abs(c) < 0.5 ? "0" : `${c > 0 ? "+" : "−"}${Math.abs(Math.round(c))}`);
+// "up" is better except on tests where lower is
+const better = (m, c) => { const d = m[2] === "log" ? Math.log(c) : c; return Math.abs(d) < (m[2] === "log" ? 0.03 : 0.5) ? 0 : (d > 0) === (m[5] !== "down") ? 1 : -1; };
+
+function histTip(m, s, p) {
+  const news = p.run && NEWS.runs?.find(r => r.date === p.date)?.items.filter(i => i.relay === s.id && i.kind !== "version").slice(0, 3) || [];
+  return `<b>${esc(nm(s.id))}</b> · ${esc(p.date)}<br>${esc(m[1].replace(/,.*/, ""))}: <b>${fmt(p.v)}</b>` +
+    (p.step != null ? ` <span class="muted">${chText(m, p.step)} on the run before</span>` : "") +
+    (p.ver ? `<br>${p.release ? "new release " : ""}${esc(p.ver)}` : "") +
+    (p.partial ? `<br><span class="muted">partial: counts ${p.areas.map(a => AREAS.find(x => x.id === a).name.toLowerCase()).join(", ") || "nothing"}</span>` : "") +
+    (p.scored ? `<br><span class="muted">re-scored between runs</span>` : "") +
+    news.map(i => `<br><span class="muted">· ${esc(i.text)}</span>`).join("");
+}
+
+function drawHist() {
+  const card = $("#hist");
+  card.hidden = RUNS.length < 2;
+  if (card.hidden) return;
+  const groups = HIST_METRICS(), all = groups.flatMap(g => g[1]);
+  if (!all.some(m => m[0] === HM)) HM = "perf";
+  const m = all.find(x => x[0] === HM);
+  $("#hist-m").innerHTML = groups.map(([g, ms]) => `<optgroup label="${g}">${ms.map(([k, l]) => `<option value="${k}" ${k === HM ? "selected" : ""}>${esc(l)}</option>`).join("")}</optgroup>`).join("");
+  $("#hist-m").onchange = e => { HM = e.target.value; store.set("hm", HM); drawHist(); };
+  seg($("#hist-r"), RANGES, HR, k => { HR = k; store.set("hr", k); drawHist(); });
+  seg($("#hist-v"), VIEWS, HV, k => { HV = k; store.set("hv", k); drawHist(); });
+
+  const { runs, series } = histSeries(m), change = HV === "change", log = m[2] === "log";
+  const el = $("#hist-c");
+  if (!series.length) { el.innerHTML = `<p class="muted">No results for this measure in this stretch.</p>`; $("#hist-l").innerHTML = ""; return; }
+  const get = p => change ? p.ch : p.v, f = v => log ? Math.log10(v) : v;
+  const W = Math.max(300, el.clientWidth), small = W < 560, H = small ? 380 : 460, T = 12, B = 26, L = 46;
+  const R = Math.min(small ? 104 : 136, 16 + 6.4 * Math.max(...series.map(s => nm(s.id).length)));
+  const vals = series.flatMap(s => s.pts.map(p => f(get(p))));
+  if (change || (log && !m[0].startsWith("test:"))) vals.push(change ? (log ? 0 : 0) : 2);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = Math.max((hi - lo) * 0.05, log ? 0.04 : 2);
+  lo -= pad; hi += pad;
+  if (!log && !change) { lo = Math.max(0, lo); hi = Math.min(100, hi); }
+  let t0 = Math.min(...series.map(s => s.first.t)), t1 = Math.max(...series.map(s => s.last.t));
+  if (t1 === t0) { t0 -= DAY; t1 += DAY; }
+  const X = t => L + 8 + (t - t0) / (t1 - t0) * (W - L - R - 16), Y = v => T + (hi - f(v)) / (hi - lo) * (H - T - B);
+
+  // y ticks: 1-2-5 steps on log axes, whole decades when there are many
+  let ticks = [];
+  if (log) {
+    const steps = hi - lo > 2.2 ? [1] : hi - lo > 1 ? [1, 2, 5] : [1, 1.2, 1.5, 2, 3, 5, 7];
+    for (let e = Math.floor(lo); e <= Math.ceil(hi); e++) for (const s of steps) if (f(s * 10 ** e) >= lo && f(s * 10 ** e) <= hi) ticks.push(s * 10 ** e);
+  } else {
+    const st = [1, 2, 5, 10, 20, 25].find(x => (hi - lo) / x <= 7) || 25;
+    for (let v = Math.ceil(lo / st) * st; v <= hi; v += st) ticks.push(v);
+  }
+  const yl = v => change ? (log ? (v === 1 ? "start" : v >= 2 ? `×${+v.toPrecision(3)}` : v <= 0.5 ? `÷${+(1 / v).toPrecision(3)}` : `${v > 1 ? "+" : "−"}${Math.round(Math.abs(v - 1) * 100)}%`) : v === 0 ? "start" : `${v > 0 ? "+" : "−"}${Math.abs(v)}`) : fmt(v);
+  let g = `<g class="grid">`, lastY = Infinity;
+  for (const t of ticks) if (lastY - Y(t) > 13) { lastY = Y(t); g += `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L - 7}" y="${Y(t) + 4}" text-anchor="end">${yl(t)}</text>`; }
+  // x ticks sit on runs, newest first, as many as fit
+  let lastX = Infinity;
+  for (const d of [...new Set(series.flatMap(s => s.pts.map(p => p.date)))].sort().reverse())
+    if (lastX - X(ts(d)) > 62) { lastX = X(ts(d)); g += `<line x1="${lastX}" x2="${lastX}" y1="${T}" y2="${H - B}"/><text x="${lastX}" y="${H - 8}" text-anchor="middle">${dShort(d)}</text>`; }
+  g += `</g>`;
+  if (change) g += `<line class="ref" x1="${L}" x2="${W - R}" y1="${Y(log ? 1 : 0)}" y2="${Y(log ? 1 : 0)}"/>`;
+  else if (log && !m[0].startsWith("test:")) g += `<line class="ref" x1="${L}" x2="${W - R}" y1="${Y(100)}" y2="${Y(100)}"/>`;
+  for (const [d, text] of BENCH_CHANGES) if (ts(d) > t0 && ts(d) < t1) g += `<g class="bc" data-tip="${esc(text)}"><rect x="${X(ts(d)) - 6}" y="${T}" width="12" height="${H - T - B}"/><line x1="${X(ts(d))}" x2="${X(ts(d))}" y1="${T}" y2="${H - B}"/></g>`;
+
+  // The chosen relay and the biggest movers stand out; the rest stay readable behind them.
+  const size = s => s.move == null ? 0 : Math.abs(log ? Math.log(s.move) : s.move);
+  const order = [...series].sort((a, b) => size(b) - size(a));
+  const lead = new Set(ME && series.some(s => s.id === ME) ? [ME] : order.filter(s => better(m, s.move ?? (log ? 1 : 0))).slice(0, 5).map(s => s.id));
+  const col = id => id === ME ? "var(--sel)" : `var(--l-${langOf(id)})`;
+  let marks = "";
+  for (const s of [...order].reverse().sort((a, b) => (a.id === ME) - (b.id === ME))) {
+    let d = "", gap = "";
+    s.pts.forEach((p, i) => {
+      const x = X(p.t).toFixed(1), y = Y(get(p)).toFixed(1), q = s.pts[i - 1];
+      if (q && p.k - q.k > 1) { gap += `M${X(q.t).toFixed(1)},${Y(get(q)).toFixed(1)}L${x},${y}`; d += `M${x},${y}`; }
+      else d += `${i ? "L" : "M"}${x},${y}`;
+    });
+    const dots = s.pts.map(p => p.release ? `<path class="rel" d="M0,-5L5,0L0,5L-5,0Z" transform="translate(${X(p.t).toFixed(1)} ${Y(get(p)).toFixed(1)})"/>`
+      : `<circle class="${p.partial ? "part" : ""}" cx="${X(p.t).toFixed(1)}" cy="${Y(get(p)).toFixed(1)}" r="${p.partial ? 3 : 2.5}"/>`).join("");
+    marks += `<g class="ln${lead.has(s.id) ? " lead" : ""}${s.id === ME ? " me" : ""}" data-id="${esc(s.id)}" style="--c:${col(s.id)}"><path d="${d}"/>${gap ? `<path class="gap" d="${gap}"/>` : ""}${dots}</g>`;
+  }
+  // Every line is named at its right end, nudged apart so none overlap.
+  // One whose results stop early is named where they stop.
+  const end = s => s.last.t >= t1 - (t1 - t0) * 0.02 || s.last.run === runs.at(-1);
+  const lab = series.filter(end).map(s => ({ s, y: Y(get(s.last)) })).sort((a, b) => a.y - b.y), step = small ? 12 : 13;
+  if (lab.length && lab.length * step <= H - T - B + 10) {
+    for (let k = 0; k < 60; k++) for (let i = 1; i < lab.length; i++) { const o = step - ((lab[i].ly ?? lab[i].y) - (lab[i - 1].ly ?? lab[i - 1].y)); if (o > 0) { lab[i].ly = (lab[i].ly ?? lab[i].y) + o / 2; lab[i - 1].ly = (lab[i - 1].ly ?? lab[i - 1].y) - o / 2; } }
+    const over = Math.max(0, (lab.at(-1).ly ?? lab.at(-1).y) - (H - B + 4)), under = Math.max(0, T - (lab[0].ly ?? lab[0].y));
+    for (const l of lab) l.ly = (l.ly ?? l.y) - over + under;
+  }
+  const shown = lab.length * step <= H - T - B + 10 ? lab : lab.filter(l => lead.has(l.s.id));
+  const cut = s => { const n = nm(s), k = Math.floor((R - 16) / 6.3); return n.length > k ? n.slice(0, k - 1) + "…" : n; };
+  const names = shown.map(({ s, y, ly }) => `<g class="nl${lead.has(s.id) ? " lead" : ""}${s.id === ME ? " me" : ""}" data-id="${esc(s.id)}"><path d="M${X(s.last.t) + 5},${y}L${W - R + 6},${ly ?? y}" style="--c:${col(s.id)}"/><text x="${W - R + 10}" y="${(ly ?? y) + 3.5}">${esc(cut(s.id))}</text></g>`).join("");
+  const early = series.filter(s => !end(s) && (!change || s.id === ME)).map(s => `<g class="nl${lead.has(s.id) ? " lead" : ""}${s.id === ME ? " me" : ""}" data-id="${esc(s.id)}"><text x="${X(s.last.t) + 8}" y="${Y(get(s.last)) - 7}">${esc(nm(s.id))}: no result since</text></g>`).join("");
+  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m[1])} of every relay from ${esc(dShort(runs[0].date))} to ${esc(dShort(runs.at(-1).date))}; the list beside it has the numbers">${g}${marks}${names}${early}<circle class="cur" r="6" hidden/></svg>`;
+
+  const svg = el.firstElementChild, cur = svg.querySelector(".cur");
+  const light = id => { svg.classList.toggle("hot", !!id); svg.querySelectorAll("[data-id]").forEach(x => x.classList.toggle("on", x.dataset.id === id)); $("#hist-l").querySelectorAll("[data-id]").forEach(x => x.classList.toggle("on", x.dataset.id === id)); };
+  // Hover: the nearest point of any line within reach.
+  svg.onmousemove = e => {
+    const b = svg.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+    const over = e.target.closest?.(".nl"), bc = e.target.closest?.(".bc");
+    let best = null;
+    for (const s of series) if (!over || over.dataset.id === s.id) for (const p of s.pts) {
+      const d = over ? -p.t : Math.hypot((X(p.t) - x) * 1.2, Y(get(p)) - y);
+      if (!best || d < best.d) best = { d, s, p };
+    }
+    if (!best || (!over && best.d > 46)) { hot = null; light(null); cur.setAttribute("hidden", ""); if (bc) showTip(e, esc(bc.dataset.tip)); else tip.hidden = true; return; }
+    hot = best.s.id; light(hot);
+    cur.removeAttribute("hidden"); cur.setAttribute("cx", X(best.p.t)); cur.setAttribute("cy", Y(get(best.p)));
+    showTip(e, histTip(m, best.s, best.p));
+  };
+  svg.onmouseleave = () => { hot = null; light(null); cur.setAttribute("hidden", ""); tip.hidden = true; };
+  svg.onclick = () => { if (hot) setMe(hot === ME ? null : hot); };
+
+  // Every relay's move over the stretch, biggest first.
+  $("#hist-lt").textContent = runs.length > 1 ? `Moves, ${dShort(runs[0].date)} to ${dShort(runs.at(-1).date)}` : "Moves";
+  $("#hist-l").innerHTML = order.map(s => {
+    const b = s.move == null ? 0 : better(m, s.move), va = s.first.ver, vb = s.last.ver;
+    const gained = m[0] === "perf" ? s.last.areas.filter(a => !s.first.areas.includes(a)) : [], lost = m[0] === "perf" ? s.first.areas.filter(a => !s.last.areas.includes(a)) : [];
+    const names = xs => xs.map(a => AREAS.find(x => x.id === a).name.toLowerCase()).join(", ");
+    const note = [va && vb && va !== vb ? `${va.split("@").at(-1)} → ${vb.split("@").at(-1)}` : vb ? vb.split("@").at(-1) : "",
+      gained.length ? `now counts ${names(gained)}` : "", lost.length ? `no longer counts ${names(lost)}` : "",
+      s.last.run && s.last.run !== runs.at(-1) ? `last result ${dShort(s.last.date)}` : ""].filter(Boolean).join(" · ");
+    return `<li><button type="button" data-id="${esc(s.id)}" class="${s.id === ME ? "me" : ""}" style="--c:${col(s.id)}"><i></i><span class="n">${esc(nm(s.id))}</span><span class="v">${s.move == null ? fmt(s.last.v) : `${fmt(s.first.v)} → ${fmt(s.last.v)}`}</span><span class="c ${b > 0 ? "up" : b < 0 ? "down" : ""}">${s.move == null ? "–" : `${b > 0 ? "▲ " : b < 0 ? "▼ " : ""}${chText(m, s.move)}`}</span><span class="w">${esc(note)}</span></button></li>`;
+  }).join("");
+  $("#hist-l").querySelectorAll("button").forEach(b => {
+    b.onmouseenter = b.onfocus = () => light(b.dataset.id);
+    b.onmouseleave = b.onblur = () => light(null);
+    b.onclick = () => setMe(b.dataset.id === ME ? null : b.dataset.id);
+  });
+  const lk = LANGS.filter(([k]) => series.some(s => langOf(s.id) === k));
+  $("#hist-k").innerHTML = lk.map(([k, l]) => `<span><span class="sw" style="background:var(--l-${k})"></span>${l}</span>`).join("") +
+    `<span><svg width="12" height="12" viewBox="-6 -6 12 12"><path d="M0,-5L5,0L0,5L-5,0Z" fill="var(--fg-2)"/></svg> new release</span>` +
+    (m[0] === "perf" ? `<span><svg width="12" height="12" viewBox="-6 -6 12 12"><circle r="3.5" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/></svg> partial, under 4 areas</span>` : "") +
+    (change ? "" : log && !m[0].startsWith("test:") ? `<span><span class="dash"></span>strfry = 100</span>` : "") +
+    (log ? `<span class="muted">log scale</span>` : "") +
+    (m[0] === "perf" || m[0].startsWith("area:") ? `<span class="muted">% compares only tests both runs measured</span>` : "") +
+    (HR !== "all" && ts(RUNS.at(-1).date) - ts(RUNS[0].date) < (HR - 7) * DAY ? `<span class="muted">runs began ${dShort(RUNS[0].date)}</span>` : "");
 }
 
 // --- headlines -------------------------------------------------------------------------------
@@ -442,14 +665,14 @@ function drawYou() {
     return;
   }
   const L = LATEST[ME], p = perfOf(ME), t = L && tester(L.r), cap = capScore(ME);
-  const pr = p?.overall != null ? rankOf(ME, Object.keys(LATEST), id => perfOf(id)?.overall) : null;
+  const pr = p?.overall != null ? rankOf(ME, Object.keys(LATEST), fullPerf) : null;
   const cr = cap != null ? rankOf(ME, Object.keys(CAP.relays), id => capScore(id)) : null;
   const act = L?.r.activity?.commits_90d != null ? L.r.activity : ACT[ME];
   const tile = (n, l) => `<div class="stat"><span class="n">${n}</span><span class="l">${l}</span></div>`;
   let h = `<div class="stats">` +
-    (p?.overall != null ? tile(`${fmt(p.overall)}<small>${ord(pr.k)} of ${pr.n}</small>`, "performance index, strfry = 100")
+    (p?.overall != null ? tile(`${fmt(p.overall)}<small>${pr ? `${ord(pr.k)} of ${pr.n}` : "partial"}</small>`, pr ? "performance index, strfry = 100" : `performance index from ${partsNote(p)}, so not ranked; the panel below says what's missing`)
       : tile("–", L ? (L.r.perf_skipped ? "not load-tested: throughput is capped in code" : "no performance result this run") : inRun(ME) ? "performance: waiting for its first weekly run" : "not benchmarked yet")) +
-    (t ? tile(`${t.required_pass}<small>of ${t.required_total}</small>`, "required relay-tester checks pass with the relay as shipped") : tile("–", "correctness not checked")) +
+    (t ? tile(`${t.required_pass}<small>of ${t.made}</small>`, `required relay-tester checks pass${t.opened ? "" : " with the relay as shipped"}${t.required_untested ? `; ${t.required_untested} couldn't be made` : ""}`) : tile("–", "correctness not checked")) +
     (cap != null ? tile(`${cap}<small>${ord(cr.k)} of ${cr.n}</small>`, "capability out of 100") : tile("–", "capability not scored")) +
     tile(act?.commits_90d ?? "–", `commits in the last 90 days${act?.last_commit ? `, last ${esc(act.last_commit)}` : ""}`) + `</div>`;
 
@@ -477,7 +700,7 @@ function drawYou() {
     <div class="card"><h3>Performance against the field</h3><div class="sub">each dot a relay · strfry = 100 · log scale</div><div class="strips">${perfCard}</div></div>
     <div class="card"><h3>Capability against the field</h3><div class="sub">each dot a scored relay · out of 100</div><div class="strips">${capCard}</div></div></div>`;
   const W = CRIT.reduce((a, c) => a + c.weight, 0);
-  h += `<div class="two">${rivals("Closest on performance", Object.keys(LATEST), id => perfOf(id)?.overall, logBar, v => fmt(v), (above, mine) => {
+  h += `<div class="two">${rivals("Closest on performance", Object.keys(LATEST), fullPerf, logBar, v => fmt(v), (above, mine) => {
       const r = above[1] / mine, n = p?.parts || 4;
       return `To pass ${esc(nm(above[0]))}: ×${fmt(r, 2)} on the overall index, which is every area ${Math.max(1, Math.round(100 * (r - 1)))}% faster, or one area alone ×${fmt(r ** n, 2)}.`;
     })}${rivals("Closest on capability", Object.keys(CAP.relays), id => capScore(id), linBar, v => v, (above, mine) => {
@@ -512,6 +735,9 @@ function fixList(title, key, items, none) {
     : `<div class="none">${none}</div>`}</div>`;
 }
 
+const BROKEN = { wrong: "Answers didn't match the dataset, so this test isn't counted.", refused: "The relay's policy turned away part of this test, even in the perf profile.",
+  dropped: "More than 1% of requests got no answer, or the relay closed the connection.",
+  timeout: "It didn't finish in the time every relay gets, so there's no result.", noanswer: "Not one request got an answer.", failed: "The tool gave up on this test." };
 function fixPerf(L) {
   if (!L || L.r.perf_skipped) return fixList("Speed", "vs field median", [], L ? "Not load-tested." : inRun(ME) ? "Waiting for its first weekly run." : "Not benchmarked yet.");
   if (L.r.error) return fixList("Speed", "", [{ t: "The perf run failed", g: "failed", cls: "bad", why: esc(L.r.error) }], "");
@@ -519,8 +745,8 @@ function fixPerf(L) {
   for (const { t, a } of TESTS) {
     if (a.id === "sync") continue;
     const v = testValue(L.r, t), F = FIELD[t[0]];
-    if (v.status === "wrong" || v.status === "refused")
-      issues.push({ t: esc(t[1]), g: WHY[v.status], cls: "bad", why: `${a.name}. ${v.status === "wrong" ? "Answers didn't match the dataset, so this test isn't counted." : "The relay refused part of the load in the perf profile."}` });
+    if (BROKEN[v.status])
+      issues.push({ t: esc(t[1]), g: WHY[v.status], cls: "bad", why: `${a.name}. ${BROKEN[v.status]}${v.why ? ` The tool said: ${esc(v.why)}` : ""}` });
     const me = F?.rows.find(r => r.id === ME);
     if (me && F.rows.length > 2 && me.x / F.medX < 0.8) {
       const rel = me.x / F.medX;
@@ -549,8 +775,8 @@ function fixCap() {
 
 function fixCorrect(L, t) {
   if (!t) return fixList("Correctness", "relay-tester", [], L ? "relay-tester didn't produce a result this run." : inRun(ME) ? "Waiting for its first weekly run." : "Not benchmarked yet.");
-  return fixList("Correctness", "required checks", t.failed.map(f => ({ t: esc(f), g: "fails", cls: "bad", why: "Required by relay-tester, run against the relay as shipped." })),
-    `All ${t.required_total} required checks pass. ${t.optional_pass} of ${t.optional_total} optional ones do too.`);
+  return fixList("Correctness", "required checks", t.failed.map(f => ({ t: esc(f), g: "fails", cls: "bad", why: t.opened ? "Required by relay-tester; fails with the relay as shipped and opened up." : "Required by relay-tester, run against the relay as shipped." })),
+    `All ${t.made} required checks that could be made pass. ${t.optional_pass} of ${t.optional_total} optional ones do too.`);
 }
 
 // --- scoreboard ------------------------------------------------------------------------------
@@ -561,7 +787,7 @@ function rows() {
   const ids = new Set([...Object.keys(LATEST), ...(scope === "all" || !Object.keys(LATEST).length ? Object.keys(CAP.relays) : []), ...(ME ? [ME] : [])]);
   return [...ids].map(id => {
     const L = LATEST[id], p = perfOf(id), t = L ? tester(L.r) : null;
-    return { id, name: nm(id), L, perf: p?.overall ?? null, perfParts: p?.parts ?? 0,
+    return { id, name: nm(id), L, perf: p?.overall ?? null, perfParts: p?.parts ?? 0, p,
              correct: t?.pct ?? null, t, cap: capScore(id), act: L?.r.activity?.commits_90d ?? ACT[id]?.commits_90d ?? null,
              version: L?.r.version, date: L?.run.date };
   });
@@ -573,14 +799,15 @@ function drawBoard() {
     const x = a[sortK], y = b[sortK];
     if (x == null && y == null) return a.name.localeCompare(b.name);
     if (x == null) return 1; if (y == null) return -1;
+    if (sortK === "perf" && (a.perfParts < 4) !== (b.perfParts < 4)) return a.perfParts < 4 ? 1 : -1;
     return (typeof x === "string" ? x.localeCompare(y) : x - y) * (sortK === "name" ? 1 : sortDir);
   });
   const t = $("#board");
   t.innerHTML = `<thead><tr>${cols.map(([k, l]) => `<th data-k="${k}" ${k === sortK ? `aria-sort="${sortK === "name" ? "ascending" : sortDir < 0 ? "descending" : "ascending"}"` : ""} ${["correct", "act", "date"].includes(k) ? 'class="num"' : ""}>${l}</th>`).join("")}</tr></thead>` +
     `<tbody>${list.map(r => `<tr data-id="${esc(r.id)}" tabindex="0" class="${r.id === ME ? "me" : ""}" style="--c:var(--l-${langOf(r.id)})">
       <td><span class="rname"><span class="lang" style="background:var(--l-${langOf(r.id)})"></span>${esc(r.name)}</span><span class="rver">${esc(r.version || (r.L ? "" : inRun(r.id) ? "waiting for its first run" : "scored only, not benchmarked"))}</span></td>
-      <td>${r.perf != null ? `<span class="cell-bar"><span class="v">${fmt(r.perf)}</span>${logBar(r.perf)}</span>` : `<span class="na">${r.L ? (r.L.r.perf_skipped ? "correctness only" : r.L.r.error ? "did not run" : "no data") : "–"}</span>`}</td>
-      <td class="num">${r.correct != null ? `${Math.round(r.correct)}% <span class="muted">${r.t.required_pass}/${r.t.required_total}</span>` : `<span class="na">–</span>`}</td>
+      <td>${r.perf != null ? `<span class="cell-bar"><span class="v">${fmt(r.perf)}</span>${logBar(r.perf)}</span>${r.perfParts < 4 ? `<span class="rver">partial: no ${AREAS.filter(a => a.overall && r.p.areas[a.id].v == null).map(a => `${a.name.toLowerCase()} (${WHY[r.p.areas[a.id].why] || "no data"})`).join(", ")}</span>` : ""}` : `<span class="na">${r.L ? (r.L.r.perf_skipped ? "correctness only" : r.L.r.error ? "did not run" : "no data") : "–"}</span>`}</td>
+      <td class="num">${r.correct != null ? `${Math.round(r.correct)}% <span class="muted">${r.t.required_pass}/${r.t.made}</span>` : `<span class="na">–</span>`}</td>
       <td>${r.cap != null ? `<span class="cell-bar"><span class="v">${r.cap}</span>${linBar(r.cap)}</span>` : `<span class="na">not scored</span>`}</td>
       <td class="num">${r.act ?? "–"}</td>
       <td class="num muted">${esc(r.date || "")}</td></tr>`).join("")}</tbody>`;
@@ -593,6 +820,8 @@ function drawBoard() {
     tr.onkeydown = e => { if (e.key === "Enter") openDetail(tr.dataset.id); };
     const r = list[i];
     if (r.perf != null) bindTip(tr.children[1], `<b>${esc(r.name)}</b>: ${fmt(r.perf)} (strfry = 100), from ${r.perfParts} of 4 areas`);
+    if (r.t) bindTip(tr.children[2], `<b>${esc(r.name)}</b>: ${r.t.required_pass} of ${r.t.made} required checks pass` + (r.t.required_untested ? `<br>${r.t.required_untested} couldn't be made` : "") +
+      (r.t.opened ? `<br>as shipped: ${r.t.shipped.required_pass}${r.t.policy?.length ? `; ${r.t.policy.length} pass only once its policy is opened` : ""}` : `<br><span class="muted">as shipped; a relay closed to strangers fails here for its policy</span>`));
   });
 }
 
@@ -629,7 +858,7 @@ function areaTip(id, a) {
   const L = LATEST[id], base = baseline(L.run);
   return `<b>${esc(nm(id))}</b> · ${a.name}<br>` + a.tests.map(t => {
     const v = testValue(L.r, t), x = base ? ratio(L.r, base, t) : null;
-    return `${esc(t[1])}: ${v.status === "ok" ? `${fmt(v.v)} ${t[3]}${x ? ` <span class="muted">(${fmt(100 * x)})</span>` : ""}` : `<span class="muted">${WHY[v.status] || v.status}</span>`}`;
+    return `${esc(t[1])}: ${v.status === "ok" ? `${fmt(v.v)} ${t[3]}${x ? ` <span class="muted">(${fmt(100 * x)})</span>` : ""}` : `<span class="muted">${WHY[v.status] || v.status}${v.why ? `: ${esc(v.why)}` : ""}</span>`}`;
   }).join("<br>");
 }
 
@@ -656,7 +885,7 @@ function drawTests() {
   if (!list.length) h += `<p class="muted">No results yet.</p>`;
   else h += `<div class="bars${ME && ok.some(x => x.id === ME) ? " picked" : ""}" style="--c:var(${a.c || "--dot"})">` +
     ok.map(x => `<div class="hrow${x.id === ME ? " me" : ""}" data-id="${esc(x.id)}"><span class="l">${esc(nm(x.id))}</span><span class="track">${base ? `<span class="mark" style="left:${w(base.v)}%"></span>` : ""}<span class="fill" style="width:${w(x.v)}%"></span></span><span class="v">${fmt(x.v)}</span></div>`).join("") +
-    rest.map(x => `<div class="hrow${x.id === ME ? " me" : ""}" data-id="${esc(x.id)}"><span class="l">${esc(nm(x.id))}</span><span class="why">${WHY[x.status] || x.status}</span></div>`).join("") + `</div>
+    rest.map(x => `<div class="hrow${x.id === ME ? " me" : ""}" data-id="${esc(x.id)}"><span class="l">${esc(nm(x.id))}</span><span class="why"${x.why ? ` title="${esc(x.why)}"` : ""}>${WHY[x.status] || x.status}</span></div>`).join("") + `</div>
     <div class="sub">log scale${base ? " · dashed line is strfry" : ""} · ${esc(t[3])}</div>`;
   $("#tcard").innerHTML = h;
   $("#tcard").querySelectorAll(".hrow[data-id]").forEach(r => r.onclick = () => openDetail(r.dataset.id));
@@ -667,43 +896,25 @@ function drawTests() {
 function drawCap() {
   const ids = Object.keys(CAP.relays).sort((a, b) => capScore(b) - capScore(a)), h = $("#heat");
   const me = id => id === ME ? "me" : "";
-  h.innerHTML = `<thead><tr><th></th>${ids.map(id => `<th scope="col" class="${me(id)}" data-id="${esc(id)}"><span>${esc(nm(id))}</span></th>`).join("")}</tr></thead>` +
+  h.innerHTML = `<thead><tr><th></th>${ids.map(id => `<th scope="col" class="${me(id)}" data-id="${esc(id)}"><span>${esc(nm(id))}${CAP.relays[id].review?.length ? " *" : ""}</span></th>`).join("")}</tr></thead>` +
     GROUPS.map(([g, name]) => `<tbody><tr class="grp"><th colspan="${ids.length + 1}">${name}</th></tr>${CRIT.filter(c => c.group === g).map(c =>
       `<tr><th scope="row">${esc(c.name)}<span class="w">×${c.weight}</span></th>${ids.map(id => {
         const s = CAP.relays[id].scores[c.id] ?? 0;
-        return `<td class="s${s} ${me(id)}" data-id="${esc(id)}" data-c="${c.id}">${s}</td>`;
+        return `<td class="s${s} ${me(id)}${CAP.relays[id].detected?.includes(c.id) ? " det" : ""}" data-id="${esc(id)}" data-c="${c.id}">${s}</td>`;
       }).join("")}</tr>`).join("")}</tbody>`).join("") +
     `<tfoot><tr><th>Score / 100</th>${ids.map(id => `<td class="${me(id)}">${capScore(id)}</td>`).join("")}</tr></tfoot>`;
+  h.querySelectorAll("thead th[data-id]").forEach(th => {
+    const r = CAP.relays[th.dataset.id];
+    bindTip(th, `<b>${esc(r.name)}</b><br>scored ${esc(r.scored)}${r.version ? ` at ${esc(r.version)}` : ""}${(r.review || []).map(x => `<br><span class="muted">due for review: ${esc(x)}</span>`).join("")}`);
+  });
+  const due = ids.filter(id => CAP.relays[id].review?.length).length;
+  $("#cap-due").innerHTML = due ? `<span>* ${due} due for another look: a new version, or a feature it advertises, since it was scored</span>` : "";
   h.querySelectorAll("thead th[data-id]").forEach(th => th.onclick = () => setMe(th.dataset.id === ME ? null : th.dataset.id));
   h.querySelectorAll("td[data-c]").forEach(td => {
     const r = CAP.relays[td.dataset.id], c = CRIT.find(x => x.id === td.dataset.c);
     bindTip(td, `<b>${esc(r.name)}</b> · ${esc(c.name)}: ${td.textContent}/3` +
       (r.evidence?.[c.id] ? `<br><span class="muted">${esc(r.evidence[c.id])}</span>` : `<br><span class="muted">${esc(c.why)}</span>`));
   });
-}
-
-// --- trend -----------------------------------------------------------------------------------
-
-function drawTrend() {
-  if (RUNS.length < 2) return;
-  $("#trend-note").textContent = `${RUNS.length} weekly runs, ${RUNS[0].date} to ${RUNS.at(-1).date}. Each line is a relay's performance index; the dashed line is strfry.`;
-  const el = $("#trend"); el.innerHTML = "";
-  for (const id of Object.keys(LATEST).sort((a, b) => (b === ME) - (a === ME) || nm(a).localeCompare(nm(b)))) {
-    const pts = RUNS.map((run, i) => run.relays[id] ? [i, perfAt(id, run)?.overall] : null).filter(p => p && p[1] != null);
-    if (!pts.length) continue;
-    const W = 220, H = 32, ys = pts.map(p => Math.log10(p[1]));
-    const lo = Math.min(...ys, 2) - 0.05, hi = Math.max(...ys, 2) + 0.05;
-    const X = i => (i / (RUNS.length - 1)) * W, Y = y => H - ((y - lo) / (hi - lo)) * H;
-    const d = pts.map((p, k) => `${k ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(Math.log10(p[1])).toFixed(1)}`).join("");
-    const card = document.createElement("div"); card.className = "trend" + (id === ME ? " me" : "");
-    card.innerHTML = `<div class="t"><span>${esc(nm(id))}</span><span>${fmt(pts.at(-1)[1])}</span></div>
-      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Performance index over ${pts.length} runs">
-        <line x1="0" x2="${W}" y1="${Y(2)}" y2="${Y(2)}" stroke="var(--base)" stroke-dasharray="3 3" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <path d="${d}" fill="none" stroke="var(${id === ME ? "--sel" : `--l-${langOf(id)}`})" stroke-width="2" vector-effect="non-scaling-stroke"/>
-      </svg>`;
-    card.onclick = () => openDetail(id);
-    el.append(card);
-  }
 }
 
 // --- catalog ---------------------------------------------------------------------------------
@@ -761,7 +972,7 @@ function openDetail(id) {
       h += `<tr><td colspan="4" style="color:var(--fg)">${a.name}</td></tr>`;
       for (const t of a.tests) {
         const v = testValue(L.r, t), b = base ? testValue(base, t) : {}, x = base ? ratio(L.r, base, t) : null;
-        const badge = v.status === "ok" ? "" : `<span class="badge ${v.status === "private" ? "good" : v.status === "unsupported" || v.status === "missing" ? "dim" : "bad"}">${WHY[v.status] || v.status}</span>`;
+        const badge = v.status === "ok" ? "" : `<span class="badge ${v.status === "private" ? "good" : ["unsupported", "missing", "unloaded"].includes(v.status) ? "dim" : "bad"}"${v.why ? ` title="${esc(v.why)}"` : ""}>${WHY[v.status] || v.status}</span>`;
         h += `<tr><td>${esc(t[1])}</td><td class="num">${v.status === "ok" ? `${fmt(v.v)} ${t[3]}` : badge}</td>
           <td class="num muted">${b.status === "ok" ? `${fmt(b.v)} ${t[3]}` : "–"}</td><td class="num">${x ? fmt(100 * x) : "–"}</td></tr>`;
       }
@@ -769,12 +980,14 @@ function openDetail(id) {
     h += `</tbody></table></div>`;
   }
   const t = L && tester(L.r);
-  if (t) h += `<h3>Correctness</h3><p>${t.required_pass} of ${t.required_total} required relay-tester checks and ${t.optional_pass} of ${t.optional_total} optional ones pass with the relay as shipped.` +
-    (t.failed.length ? ` Failed: ${t.failed.map(esc).join("; ")}.` : "") + `</p>`;
+  if (t) h += `<h3>Correctness</h3><p>${t.required_pass} of ${t.made} required relay-tester checks and ${t.optional_pass} of ${t.optional_total} optional ones pass${t.opened ? "" : " with the relay as shipped"}.` +
+    (t.failed.length ? ` Failed: ${t.failed.map(esc).join("; ")}.` : "") +
+    (t.policy?.length ? ` Pass only once its policy is opened: ${t.policy.map(esc).join("; ")}.` : "") +
+    (t.untested?.length ? ` Couldn't be made: ${t.untested.map(esc).join("; ")}.` : "") + `</p>`;
   if (cap) {
     h += `<h3>Capability: ${capScore(id)} / 100</h3><div class="scroll"><table><thead><tr><th>Criterion</th><th class="num">Score</th><th>Evidence</th></tr></thead><tbody>` +
       CRIT.map(c => `<tr><td>${esc(c.name)} <span class="muted">×${c.weight}</span></td><td class="num">${cap.scores[c.id] ?? 0}/3</td><td>${esc(cap.evidence?.[c.id] || "")}</td></tr>`).join("") +
-      `</tbody></table></div><p>Scored ${esc(cap.scored)}. Disagree? Edit <code>capability/relays/${esc(id)}.toml</code> and send a PR.</p>`;
+      `</tbody></table></div><p>Scored ${esc(cap.scored)}${cap.version ? ` at ${esc(cap.version)}` : ""}.${cap.review?.length ? ` Due for another look: ${cap.review.map(esc).join("; ")}.` : ""} Disagree? Edit <code>capability/relays/${esc(id)}.toml</code> and send a PR.</p>`;
   }
   $("#d-body").innerHTML = h;
   const b = $("#d-pick");
@@ -788,7 +1001,7 @@ function drawMethod() {
   const run = RUNS.at(-1), s = run?.settings || {}, host = run?.host || {}, tools = run?.tools || {};
   $("#method-body").innerHTML = `
     <h3>What runs</h3>
-    <p>Each relay is built from its newest release tag, or from the head of its default branch when it doesn't tag releases, with the Docker definition in <code>relays/&lt;id&gt;/</code>. It runs twice, each time on a fresh volume. The <b>perf profile</b> raises every per-client limit so the load generator, not a rate limiter, is what gets measured, and opens gift-wrap reads where the relay allows it. The <b>default profile</b> is the relay as shipped, and that is what relay-tester checks. Where a relay needs a change to accept load at all (a membership gate, say), its notes say so.</p>
+    <p>Each relay is built from its newest release tag, or from the head of its default branch when it doesn't tag releases, with the Docker definition in <code>relays/&lt;id&gt;/</code>. It runs three times, each on a fresh volume. The <b>perf profile</b> raises every per-client limit so the load generator, not a rate limiter, is what gets measured, and opens gift-wrap reads where the relay allows it. The <b>default profile</b> is the relay as shipped. relay-tester checks that one, then a fresh copy of the opened one. Where a relay needs a change to accept load at all (a membership gate, say), its notes say so.</p>
     <h3>Load</h3>
     <p>${fmt(s.events || 1000000)} events from relay-bench's generator (seed ${s.seed ?? 1}): about 30% public events (kinds 0, 1, 7, 10050, 30023, 30078, replaceables, community traffic) and 70% NIP-17 gift wraps. Public events go in first and every public query runs before any gift wrap is loaded, so a relay that keeps gift wraps private is judged on everything else as normal. Each query workload is a pool of distinct queries drawn from the dataset with a fixed seed, so every relay faces the identical request stream and every answer is checked against what the dataset says it must be. The Tests tab lists each one.</p>
     <h3>Tools</h3>
@@ -796,18 +1009,24 @@ function drawMethod() {
     <h3>Machine</h3>
     <p>${esc(host.cpu || "–")}, ${host.threads ?? "–"} threads, kernel ${esc(host.kernel || "–")}, Docker ${esc(host.docker || "–")}. Every container of a relay's stack (its database too) is pinned to CPUs ${esc(host.relay_cpus || "–")}; the load tools run on ${esc(host.load_cpus || "–")}. One relay runs at a time. The machine is shared with other light work, so expect a few percent of noise from week to week; headlines only report moves over 10%.</p>
     <h3>Indexes</h3>
-    <p>Each test's result is divided by strfry's on the same run (inverted where lower is better). An area is the geometric mean of its tests, and the performance index is the geometric mean of Writing, Reading, Live delivery and Connections. A test with wrong answers, refused events or no support is left out instead of counted, and the area says so. Capability is Σ weight × score over 3 × Σ weight, from <code>capability/</code>. Correctness is relay-tester's required checks passed.</p>
+    <p>Each test's result is divided by strfry's on the same run (inverted where lower is better). An area is the geometric mean of its tests, and the performance index is the geometric mean of Writing, Reading, Live delivery and Connections. A test with wrong answers, refused events, no support or no result in the time allowed is left out instead of counted, and the area says so. One wrong answer voids a test; requests that got no answer at all are allowed up to 1%. An area counts once at least half its tests gave a valid result. An index from fewer than four areas is marked partial and isn't ranked.</p>
+    <h3>Correctness</h3>
+    <p>The share of relay-tester's required checks that pass, out of those that could be made. A relay that ships closed (members only, AUTH to write, a few events a minute) turns the tester away, which says nothing about how it handles the protocol. So from the run after 28 December 2026 the tester also runs against the opened profile, a check counts as passed if it passes in either, and the page says which ones only the policy was blocking. Earlier runs have the relay as shipped only.</p>
+    <h3>Capability</h3>
+    <p>Σ weight × score over 3 × Σ weight, from <code>capability/</code>. People write the scores, with evidence, against a named version. After each run the bench flags the ones due for another look: the relay has a newer version, or advertises a NIP whose criterion is scored 0. If a test measures a feature working that is scored 0, it counts as 1 until someone reviews it.</p>
+    <h3>Development over time</h3>
+    <p>The score view shows each run's result as measured. Percentages compare only the areas and tests both runs measured, so an area that drops out of an index or comes back doesn't pass for a change of speed.</p>
     <h3>Headlines</h3>
-    <p>After each run, <code>bench/changes.py</code> compares it with the one before: new versions, relays added or missing, performance index moves over 10%, single tests moving over 50%, tests that flipped between right and wrong, required checks gained or lost, capability re-scores, and a change at the top. When strfry itself moves more than 10%, that comes first, since every index is relative to it. The same list goes out as a Nostr note, tagging the maintainers of the relays it names.</p>
+    <p>After each run, <code>bench/changes.py</code> compares it with the one before: new versions, relays added or missing, performance index moves over 10%, areas that dropped out or came back, NIPs newly advertised, single tests moving over 50%, tests that flipped between right and wrong, required checks gained or lost, capability re-scores, and a change at the top. When strfry itself moves more than 10%, that comes first, since every index is relative to it. <code>bench/post.py</code> can turn the list into a Nostr note; that's off for now.</p>
     <h3>What would help most</h3>
     <p>Speed lists the tests where a relay is furthest below the median of every load-tested relay (each measured against strfry in its own run), after any test it answered wrongly or refused. Capability lists the criteria not yet at 3, heaviest first, with the points one step up is worth out of 100. Correctness lists the required relay-tester checks that fail.</p>
     <h3>Known limits</h3>
-    <p>The dataset follows relay-bench's mix, which leans on gift wraps; that's why private messaging and negentropy sit outside the overall index. A relay that sends live events before they are fsynced will show lower fan-out latency than one that waits for the commit. For inbox reads and COUNT the bench AUTHs as the mailbox's recipient (NIP-42), with one connection per mailbox opened before the clock starts; other reads go out without AUTH, so AUTH-gated ones show as private or refused. Capability scores are judgement calls made from code and docs, with the evidence beside each one.</p>`;
+    <p>The dataset follows relay-bench's mix, which leans on gift wraps; that's why private messaging and negentropy sit outside the overall index. A relay that sends live events before they are fsynced will show lower fan-out latency than one that waits for the commit. For inbox reads, COUNT and negentropy the bench AUTHs as the mailbox's recipient (NIP-42), with one connection per mailbox opened before the clock starts; other reads go out without AUTH, so AUTH-gated ones show as private or refused. Capability scores are judgement calls made from code and docs, with the evidence beside each one.</p>`;
 }
 
 // --- boot ------------------------------------------------------------------------------------
 
-function draw() { drawTabs(); drawField(); drawNews(); drawYou(); drawBoard(); drawPerf(); drawTests(); drawCap(); drawTrend(); drawCatalog(); }
+function draw() { drawTabs(); drawField(); drawNews(); drawYou(); drawBoard(); drawPerf(); drawTests(); drawCap(); drawCatalog(); drawHist(); }
 
 async function main() {
   const get = (u, d) => fetch(u).then(r => r.ok ? r.json() : d).catch(() => d);
@@ -828,5 +1047,7 @@ async function main() {
   if (h.t) TAB = h.t;
   addEventListener("hashchange", () => { const x = readHash(); if (x.t) TAB = x.t; setMe(x.r); });
   setMe(h.r);
+  let w = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; drawHist(); drawField(); } });
 }
 main().catch(e => { $("#statline").textContent = "Could not load the data: " + e.message; console.error(e); });

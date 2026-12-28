@@ -232,12 +232,6 @@ table.heat tfoot th { text-transform: none; letter-spacing: 0; font-size: 0.76re
 table.heat tfoot td { background: transparent; color: var(--fg); padding-top: 8px; }
 table.heat tfoot td.me { color: var(--sel); box-shadow: none; }
 
-/* Trend */
-.trends { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; }
-.trend { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; display: grid; gap: 4px; cursor: pointer; }
-.trend.me { border-color: var(--sel); }
-.trend .t { display: flex; justify-content: space-between; gap: 8px; font-size: 0.8rem; }
-.trend svg { width: 100%; height: 32px; display: block; overflow: visible; }
 
 table.cat { min-width: 920px; }
 table.cat td { font-size: 0.78rem; }
@@ -261,3 +255,51 @@ dialog table { margin-top: 6px; }
 @media (prefers-reduced-motion: no-preference) { .fill { transition: width 400ms cubic-bezier(.2,.7,.2,1), opacity 150ms; } }
 #you-body { display: grid; gap: 16px; }
 main > *, .panel-tab > *, .hero > * { min-width: 0; }
+
+/* development over time */
+.hist-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 20px; align-items: start; }
+@media (max-width: 960px) { .hist-b { grid-template-columns: minmax(0, 1fr); } }
+#hist-c { min-width: 0; min-height: 380px; }
+#hist-c svg { display: block; overflow: visible; }
+.hist .grid line { stroke: var(--line); stroke-width: 1; }
+.hist .grid text { fill: var(--fg-3); font: 10.5px var(--mono); }
+.hist .ref { stroke: var(--base); stroke-dasharray: 4 4; stroke-width: 1; }
+.hist .bc line { stroke: var(--fg-3); stroke-dasharray: 1 4; }
+.hist .bc rect { fill: transparent; }
+.hist .ln { opacity: 0.38; transition: opacity 120ms; cursor: pointer; }
+.hist .ln path { fill: none; stroke: var(--c); stroke-width: 1.5; stroke-linejoin: round; }
+.hist .ln path.gap { stroke-dasharray: 2 4; }
+.hist .ln circle { fill: var(--c); stroke: var(--surface); stroke-width: 1; }
+.hist .ln circle.part { fill: var(--surface); stroke: var(--c); stroke-width: 1.5; }
+.hist .ln path.rel { fill: var(--c); stroke: var(--surface); stroke-width: 1.5; }
+.hist .ln.lead { opacity: 1; }
+.hist .ln.lead path:not(.rel) { stroke-width: 2; }
+.hist .ln.me path:not(.rel) { stroke-width: 2.75; }
+.hist .nl { cursor: pointer; }
+.hist .nl text { fill: var(--fg-3); font: 10.5px var(--mono); }
+.hist .nl path { fill: none; stroke: var(--c); stroke-width: 1; opacity: 0.35; }
+.hist .nl.lead text { fill: var(--fg); }
+.hist .nl.me text { fill: var(--sel); font-weight: 700; }
+.hist svg.hot .ln, .hist svg.hot .nl { opacity: 0.18; }
+.hist svg.hot .ln.on, .hist svg.hot .nl.on { opacity: 1; }
+.hist svg.hot .ln.on path:not(.rel) { stroke-width: 2.75; }
+.hist svg.hot .nl.on text { fill: var(--sel); }
+.hist .cur[hidden] { display: none; }
+.hist .cur { fill: none; stroke: var(--sel); stroke-width: 1.5; pointer-events: none; }
+.moves { display: grid; gap: 6px; min-width: 0; }
+.moves h3 { font-size: 0.82rem; margin: 0; color: var(--fg-2); font-weight: 400; }
+.moves ol { list-style: none; margin: 0; padding: 0; max-height: 432px; overflow-y: auto; scrollbar-width: thin; }
+.moves button { font: inherit; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); color: var(--fg-2); cursor: pointer; padding: 5px 6px 5px 0; display: grid; grid-template-columns: 10px minmax(0, 1fr) auto 5.2em; gap: 0 8px; font-size: 0.78rem; align-items: baseline; }
+.moves button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.moves button .n { color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.moves button .c { text-align: right; color: var(--fg-3); white-space: nowrap; }
+.moves button .c.up { color: var(--good); }
+.moves button .c.down { color: var(--bad); }
+.moves button .w { grid-column: 2 / -1; font-size: 0.7rem; color: var(--fg-3); }
+.moves button:hover, .moves button.on { background: var(--raised); }
+.moves button.me .n { color: var(--sel); font-weight: 700; }
+.legend svg { vertical-align: -2px; }
+table.heat td.det { outline: 1px dashed var(--fg-2); outline-offset: -2px; }
+.card { grid-template-columns: minmax(0, 1fr); }
+.axes, .axes label { min-width: 0; max-width: 100%; }
+.axes select { min-width: 0; max-width: 100%; }
