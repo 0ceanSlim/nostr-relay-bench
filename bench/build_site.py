@@ -29,8 +29,7 @@ def main():
     act = ROOT / "results" / "activity.json"
     (OUT / "activity.json").write_text(act.read_text(encoding="utf-8") if act.exists() else '{"relays":{}}', encoding="utf-8")
     cap = {"criteria": load(ROOT / "capability" / "criteria.toml")["criterion"], "relays": {}}
-    for f in sorted((ROOT / "capability" / "relays").glob("*.toml")):
-        cap["relays"][f.stem] = load(f)
+    cap["relays"] = changes.capability(json.loads((OUT / "results.json").read_text(encoding="utf-8")))
     relays = {}
     for d in sorted((ROOT / "relays").iterdir()):
         if (d / "relay.toml").exists():
@@ -39,6 +38,9 @@ def main():
     out = {"capability": cap, "catalog": load(ROOT / "catalog.toml")["relay"], "benched": relays}
     (OUT / "meta.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("site/data written")
+    due = {k: d["review"] for k, d in cap["relays"].items() if d["review"]}
+    if due:
+        print("capability scores due for review:", *(f"  {k}: {'; '.join(v)}" for k, v in due.items()), sep="\n")
 
 
 if __name__ == "__main__":

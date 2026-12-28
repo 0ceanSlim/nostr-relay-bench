@@ -1,5 +1,5 @@
 diff --git a/crates/relay-bench/src/main.rs b/crates/relay-bench/src/main.rs
-index 391eb24..3383ad5 100644
+index 391eb24..fcec4ad 100644
 --- a/crates/relay-bench/src/main.rs
 +++ b/crates/relay-bench/src/main.rs
 @@ -14,7 +14,7 @@ relay-bench: load generator and validating tester for Nostr relays
@@ -23,8 +23,20 @@ index 391eb24..3383ad5 100644
                  seed,
                  strict_ties: a.flag("strict-ties"),
                  timeout,
+@@ -123,6 +128,11 @@ fn run() -> Result<bool, String> {
+                 seed,
+                 timeout,
+                 frame_limit: a.count("frame-limit", 60_000)?,
++                // As for query: sync each mailbox AUTHed as its recipient.
++                auth: match a.opt_count("auth-seed")? {
++                    Some(s) => Some((s, a.count("auth-recipients", 10_000)? as usize)),
++                    None => None,
++                },
+                 label,
+                 src_ips,
+                 json,
 diff --git a/crates/relay-bench/src/mock.rs b/crates/relay-bench/src/mock.rs
-index c3e660b..fb754f7 100644
+index c3e660b..9a95cda 100644
 --- a/crates/relay-bench/src/mock.rs
 +++ b/crates/relay-bench/src/mock.rs
 @@ -52,6 +52,46 @@ pub enum Fault {
@@ -147,7 +159,18 @@ index c3e660b..fb754f7 100644
          "NEG-OPEN" => {
              let Some(sub) = sub(&mut c) else { return false };
              match fault {
-@@ -333,6 +399,7 @@ mod tests {
+@@ -278,6 +344,10 @@ fn respond(text: &str, answers: &Answers, fault: Fault, accept: Accept, neg: &mu
+             let rest = text.strip_prefix(&format!("[\"NEG-OPEN\",\"{sub}\",")).unwrap_or("");
+             let Some(cut) = rest.rfind(",\"") else { return false };
+             let (filter, msg) = (&rest[..cut], rest[cut + 2..].trim_end_matches(']').trim_end_matches('"'));
++            if matches!(fault, Fault::Nip17 | Fault::Nip17Lazy) && peer.authed.as_deref() != private_mailbox(filter) {
++                send(out, &format!("[\"NEG-ERR\",\"{sub}\",\"auth-required: gift wraps go to their recipient\"]"));
++                return false;
++            }
+             let mut items = answers.neg.get(filter).cloned().unwrap_or_default();
+             if fault == Fault::NegForget {
+                 items.pop();
+@@ -333,6 +403,7 @@ mod tests {
              label: "mock".into(),
              src_ips: 1,
              json: None,
@@ -155,7 +178,7 @@ index c3e660b..fb754f7 100644
          }
      }
  
-@@ -381,6 +448,33 @@ mod tests {
+@@ -381,6 +452,33 @@ mod tests {
          assert!(run_one(&ds, "exact_id", Fault::DropOne).await.failed());
      }
  
@@ -189,8 +212,284 @@ index c3e660b..fb754f7 100644
      #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
      async fn wrong_counts_fail_and_missing_features_are_reported_not_failed() {
          let ds = tests_synthetic(2500);
+@@ -468,12 +566,34 @@ mod tests {
+             seed: 9,
+             timeout: Duration::from_millis(1200),
+             frame_limit: 60_000,
++            auth: None,
+             label: "mock".into(),
+             src_ips: 1,
+             json: None,
+         }
+     }
+ 
++    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
++    async fn nip17_mailboxes_are_synced_after_auth_as_the_recipient() {
++        let ds = tests_synthetic(2500);
++        for fault in [Fault::Nip17, Fault::Nip17Lazy] {
++            let mock = Mock::start(neg_answers(&ds), fault, Accept::All).await;
++            let r = neg::run(nopts(mock.url(), 50), &ds).await.unwrap();
++            assert!(!r.supported && r.unsupported_reason.contains("auth-required"), "{fault:?}: {}", r.unsupported_reason);
++            // More sessions than mailboxes, so connections are reused.
++            for conns in [1, 2, 20] {
++                let o = NegOpts { auth: Some((11, 20)), sessions: 20, conns, ..nopts(mock.url(), 50) };
++                let r = neg::run(o, &ds).await.unwrap();
++                assert!(!r.failed() && r.supported && r.ops == 20, "{fault:?} {conns}: {:?} {}", r.notes, r.row());
++                assert!(r.notes.is_empty(), "{:?}", r.notes);
++            }
++        }
++        // A relay that never challenges is synced as before.
++        let mock = Mock::start(neg_answers(&ds), Fault::None, Accept::All).await;
++        let r = neg::run(NegOpts { auth: Some((11, 20)), ..nopts(mock.url(), 50) }, &ds).await.unwrap();
++        assert!(!r.failed() && r.supported && r.ops == 6, "{:?}", r.notes);
++    }
++
+     #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+     async fn negentropy_is_judged_by_the_reference_client() {
+         let ds = tests_synthetic(2500);
+diff --git a/crates/relay-bench/src/neg.rs b/crates/relay-bench/src/neg.rs
+index 26621a6..8a077b5 100644
+--- a/crates/relay-bench/src/neg.rs
++++ b/crates/relay-bench/src/neg.rs
+@@ -11,19 +11,28 @@
+ //! the client's own set and its first message happen before the clock starts: that
+ //! is the same for every relay and would only add noise.
+ //!
++//! With `--auth-seed`, every mailbox is synced on a connection AUTHed (NIP-42) as its
++//! recipient, as `query` reads it, so a relay that keeps gift wraps to their recipient
++//! is measured rather than refused. Each worker owns a share of the mailboxes, one
++//! connection per mailbox, opened and AUTHed before the clock starts. The mailboxes
++//! and connections are the same for a relay that never asks for AUTH.
++//!
+ //! A relay that answers NEG-ERR or a NOTICE does not implement NIP-77 (or refuses
+ //! the shape): the run is reported as unsupported, not failed.
+ 
+ use crate::data::{Dataset, FilterSpec, GIFT_WRAP};
+ use crate::hist::Histogram;
+ use crate::jsonw::Json;
+-use crate::net::{connect, recv_text, resolve, source_ip, RecvError, Target};
++use crate::net::{connect, recv_text, resolve, source_ip, Conn, RecvError, Target};
++use crate::query::{authenticate, Auth};
+ use crate::report::{clip, RunResult};
+ use crate::rng::Rng;
++use crate::sign::Signer;
+ use crate::wire::{parse_relay_msg, RelayMsg};
+ use negentropy::{Id, Negentropy, NegentropyStorageVector};
+ use relay_proto::hex;
+ use sha2::{Digest, Sha256};
++use std::collections::HashMap;
+ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
+ use std::sync::{Arc, Mutex};
+ use std::time::{Duration, Instant};
+@@ -53,6 +62,9 @@ pub struct NegOpts {
+     pub seed: u64,
+     pub timeout: Duration,
+     pub frame_limit: u64,
++    /// The dataset's generator seed and recipient count: sync each mailbox as its
++    /// recipient, AUTHed (NIP-42).
++    pub auth: Option<(u64, usize)>,
+     pub label: String,
+     pub src_ips: usize,
+     pub json: Option<String>,
+@@ -64,6 +76,7 @@ const MAILBOXES: usize = 8;
+ const EXTRAS: usize = 5;
+ 
+ struct Mailbox {
++    recipient: [u8; 32],
+     filter_json: String,
+     /// (created_at, id) of every live wrap for the recipient.
+     members: Vec<(u64, [u8; 32])>,
+@@ -91,7 +104,7 @@ fn pick_mailboxes(ds: &Dataset, mode: Mode, seed: u64) -> Result<Vec<Mailbox>, S
+         .map(|(r, _)| {
+             let f = FilterSpec { kinds: vec![GIFT_WRAP], p: vec![*r], ..Default::default() };
+             let members = ds.matching(&f).into_iter().map(|i| (u64::from(ds.events[i as usize].ts), ds.events[i as usize].id)).collect();
+-            Mailbox { filter_json: f.to_json(), members }
++            Mailbox { recipient: *r, filter_json: f.to_json(), members }
+         })
+         .collect())
+ }
+@@ -229,7 +242,12 @@ struct Shared {
+     target: Target,
+     boxes: Vec<Mailbox>,
+     opts: NegOpts,
+-    next: AtomicU64,
++    workers: usize,
++    /// Every recipient's key, with `--auth-seed`.
++    keys: HashMap<[u8; 32], Signer>,
++    accepted: AtomicU64,
++    unasked: AtomicU64,
++    refused: AtomicU64,
+     /// Sessions finished; zero means the relay has never answered a reconciliation.
+     completed: AtomicU64,
+     stop: AtomicBool,
+@@ -237,28 +255,50 @@ struct Shared {
+     notes: Mutex<Vec<String>>,
+ }
+ 
+-async fn worker(id: usize, sh: Arc<Shared>) -> (Histogram, Agg) {
+-    let mut hist = Histogram::new();
+-    let mut agg = Agg::default();
+-    let mut conn = None;
+-    let mut fails = 0;
+-    let note = |t: String| {
+-        let mut n = sh.notes.lock().unwrap();
++impl Shared {
++    fn note(&self, t: String) {
++        let mut n = self.notes.lock().unwrap();
+         if n.len() < 5 {
+             n.push(t);
+         }
+-    };
++    }
++}
++
++/// A connection for mailbox `b`, AUTHed as its recipient when the relay asks.
++async fn open(sh: &Shared, id: usize, b: usize) -> Result<Conn, String> {
++    let mut c = connect(&sh.target, source_ip(id, sh.opts.src_ips)).await.map_err(|e| format!("connect failed: {e}"))?;
++    if let Some(signer) = sh.keys.get(&sh.boxes[b].recipient) {
++        match authenticate(&mut c, signer, &sh.opts.url, sh.opts.timeout).await {
++            Ok(Auth::Accepted) => sh.accepted.fetch_add(1, Relaxed),
++            Ok(Auth::Unasked) => sh.unasked.fetch_add(1, Relaxed),
++            Err(e) => {
++                sh.note(e);
++                sh.refused.fetch_add(1, Relaxed)
++            }
++        };
++    }
++    Ok(c)
++}
++
++/// Worker `id` runs the sessions of mailboxes `id, id + workers, ...` on `conns`, the
++/// connections opened for them.
++async fn worker(id: usize, sh: Arc<Shared>, mut conns: HashMap<usize, Conn>) -> (Histogram, Agg) {
++    let mut hist = Histogram::new();
++    let mut agg = Agg::default();
++    let mut fails = 0;
++    let note = |t: String| sh.note(t);
++    let mut mine = (0..sh.opts.sessions).filter(|s| (s % sh.boxes.len() as u64) as usize % sh.workers == id);
+     while !sh.stop.load(Relaxed) {
+-        let s = sh.next.fetch_add(1, Relaxed);
+-        if s >= sh.opts.sessions {
+-            break;
+-        }
+-        if conn.is_none() {
+-            match connect(&sh.target, source_ip(id, sh.opts.src_ips)).await {
+-                Ok(c) => conn = Some(c),
++        let Some(s) = mine.next() else { break };
++        let b = (s % sh.boxes.len() as u64) as usize;
++        if !conns.contains_key(&b) {
++            match open(&sh, id, b).await {
++                Ok(c) => {
++                    conns.insert(b, c);
++                }
+                 Err(e) => {
+                     agg.errors += 1;
+-                    note(format!("connect failed: {e}"));
++                    note(e);
+                     fails += 1;
+                     if fails >= 3 {
+                         break;
+@@ -267,8 +307,8 @@ async fn worker(id: usize, sh: Arc<Shared>) -> (Histogram, Agg) {
+                 }
+             }
+         }
+-        let mb = &sh.boxes[(s % sh.boxes.len() as u64) as usize];
+-        match session(conn.as_mut().unwrap(), &format!("n{id}-{s}"), mb, s, &sh.opts).await {
++        let mb = &sh.boxes[b];
++        match session(conns.get_mut(&b).unwrap(), &format!("n{id}-{s}"), mb, s, &sh.opts).await {
+             Ok(d) => {
+                 fails = 0;
+                 sh.completed.fetch_add(1, Relaxed);
+@@ -296,12 +336,12 @@ async fn worker(id: usize, sh: Arc<Shared>) -> (Histogram, Agg) {
+             Err(SessionErr::NoReply) => {
+                 agg.errors += 1;
+                 note("no reply to NEG-OPEN".into());
+-                conn = None;
++                conns.remove(&b);
+             }
+             Err(SessionErr::Net(m)) => {
+                 agg.errors += 1;
+                 note(m);
+-                conn = None;
++                conns.remove(&b);
+                 fails += 1;
+                 if fails >= 3 {
+                     break;
+@@ -325,18 +365,49 @@ pub async fn run(o: NegOpts, ds: &Dataset) -> Result<RunResult, String> {
+     let workload = format!("neg_{}_{}", if o.mode == Mode::Heavy { "heavy" } else { "light" }, o.have_pct);
+     let (conns, sessions) = (o.conns.max(1), o.sessions);
+     let sizes: Vec<usize> = boxes.iter().map(|b| b.members.len()).collect();
++    let workers = conns.min(sessions.max(1) as usize).min(boxes.len());
++    let keys = match o.auth {
++        Some((seed, n)) => (0..n as u64).map(|i| Signer::derive(seed, "recipient", i)).map(|s| (s.pk, s)).collect(),
++        None => HashMap::new(),
++    };
+     let sh = Arc::new(Shared {
+         target,
+         boxes,
+         opts: o,
+-        next: AtomicU64::new(0),
++        workers,
++        keys,
++        accepted: AtomicU64::new(0),
++        unasked: AtomicU64::new(0),
++        refused: AtomicU64::new(0),
+         completed: AtomicU64::new(0),
+         stop: AtomicBool::new(false),
+         unsupported: Mutex::new(None),
+         notes: Mutex::new(Vec::new()),
+     });
++    // Open and AUTH every connection first: none of it is reconciliation.
++    let opening: Vec<_> = (0..workers)
++        .map(|w| {
++            let sh = sh.clone();
++            tokio::spawn(async move {
++                let mut held = HashMap::new();
++                for b in (w..sh.boxes.len()).step_by(sh.workers) {
++                    match open(&sh, w, b).await {
++                        Ok(c) => {
++                            held.insert(b, c);
++                        }
++                        Err(e) => sh.note(e),
++                    }
++                }
++                held
++            })
++        })
++        .collect();
++    let mut ready = Vec::new();
++    for t in opening {
++        ready.push(t.await.map_err(|e| format!("mailbox opener panicked: {e}"))?);
++    }
+     let started = Instant::now();
+-    let tasks: Vec<_> = (0..conns.min(sessions.max(1) as usize)).map(|i| tokio::spawn(worker(i, sh.clone()))).collect();
++    let tasks: Vec<_> = ready.into_iter().enumerate().map(|(i, held)| tokio::spawn(worker(i, sh.clone(), held))).collect();
+     let mut hist = Histogram::new();
+     let mut agg = Agg::default();
+     for t in tasks {
+@@ -354,7 +425,7 @@ pub async fn run(o: NegOpts, ds: &Dataset) -> Result<RunResult, String> {
+     }
+     let o = &sh.opts;
+     let mut r = RunResult::new(&o.label, "neg", &workload);
+-    r.conns = conns;
++    r.conns = workers;
+     r.param("url", o.url.as_str());
+     r.param("recipient_mode", if o.mode == Mode::Heavy { "heavy" } else { "light" });
+     r.param("have_pct", o.have_pct);
+@@ -364,6 +435,11 @@ pub async fn run(o: NegOpts, ds: &Dataset) -> Result<RunResult, String> {
+     r.param("dataset_events", ds.len());
+     r.param("dataset_fingerprint", format!("{:016x}", ds.fingerprint));
+     r.param("mailbox_sizes", Json::Arr(sizes.iter().map(|&n| Json::from(n)).collect()));
++    if o.auth.is_some() {
++        r.detail("auth_accepted", sh.accepted.load(Relaxed));
++        r.detail("auth_unasked", sh.unasked.load(Relaxed));
++        r.detail("auth_refused", sh.refused.load(Relaxed));
++    }
+     if let Some(why) = sh.unsupported.lock().unwrap().clone() {
+         r.supported = false;
+         r.unsupported_reason = format!("unsupported by the relay: {}", clip(&why, 160));
 diff --git a/crates/relay-bench/src/query.rs b/crates/relay-bench/src/query.rs
-index 86670e7..d26694d 100644
+index 86670e7..cd3a680 100644
 --- a/crates/relay-bench/src/query.rs
 +++ b/crates/relay-bench/src/query.rs
 @@ -7,6 +7,15 @@
@@ -263,7 +562,7 @@ index 86670e7..d26694d 100644
      Ok(StepDone { dt, events, verdict })
  }
  
-+enum Auth {
++pub(crate) enum Auth {
 +    Accepted,
 +    /// The relay never sent a challenge.
 +    Unasked,
@@ -272,7 +571,7 @@ index 86670e7..d26694d 100644
 +/// NIP-42 on a fresh connection, as `signer`. A probe REQ for the signer's own mailbox
 +/// draws the challenge from a relay that sends it only when a read needs it; one sent on
 +/// connect is already queued ahead of the probe's answer.
-+async fn authenticate(c: &mut crate::net::Conn, signer: &Signer, url: &str, wait: Duration) -> Result<Auth, String> {
++pub(crate) async fn authenticate(c: &mut crate::net::Conn, signer: &Signer, url: &str, wait: Duration) -> Result<Auth, String> {
 +    let probe = format!("[\"REQ\",\"auth-probe\",{{\"kinds\":[{}],\"#p\":[\"{}\"],\"limit\":1}}]", crate::data::GIFT_WRAP, signer.pk_hex());
 +    c.send_text(&probe).await.map_err(|e| e.to_string())?;
 +    let mut challenge = None;
@@ -523,6 +822,19 @@ index 86670e7..d26694d 100644
          if let Some(why) = sh.unsupported.lock().unwrap().clone() {
              r.supported = false;
              r.unsupported_reason = format!("unsupported by the relay: {}", clip(&why, 160));
+diff --git a/crates/relay-bench/src/report.rs b/crates/relay-bench/src/report.rs
+index e8711dd..231622e 100644
+--- a/crates/relay-bench/src/report.rs
++++ b/crates/relay-bench/src/report.rs
+@@ -108,6 +108,8 @@ impl RunResult {
+             .with("mismatches", self.mismatches)
+             .with("supported", self.supported)
+             .with("ok", self.supported && !self.failed())
++            .with("unsupported_reason", self.unsupported_reason.as_str())
++            .with("notes", Json::Arr(self.notes.iter().map(|n| Json::from(n.as_str())).collect()))
+             .with("params", Json::Obj(self.params.iter().map(|(k, v)| (k.clone(), clone_json(v))).collect()))
+             .with("detail", Json::Obj(self.detail.iter().map(|(k, v)| (k.clone(), clone_json(v))).collect()))
+     }
 diff --git a/crates/relay-bench/src/wire.rs b/crates/relay-bench/src/wire.rs
 index f3de013..2301775 100644
 --- a/crates/relay-bench/src/wire.rs
@@ -644,7 +956,7 @@ index ca7b6af..84c44d1 100644
      fn expand_names_and_groups() {
          assert_eq!(expand("classic").unwrap().len(), 12);
 diff --git a/crates/relay-bench/tests/integration.rs b/crates/relay-bench/tests/integration.rs
-index ec5da86..79f3d74 100644
+index ec5da86..1711eea 100644
 --- a/crates/relay-bench/tests/integration.rs
 +++ b/crates/relay-bench/tests/integration.rs
 @@ -121,6 +121,7 @@ fn query_opts(relay: &Relay, file: &Path, limit: Option<usize>) -> QueryOpts {
@@ -655,3 +967,11 @@ index ec5da86..79f3d74 100644
      }
  }
  
+@@ -194,6 +195,7 @@ async fn every_workload_validates_against_our_relay() {
+                 frame_limit: 60_000,
+                 label: "ours".into(),
+                 src_ips: 1,
++                auth: None,
+                 json: None,
+             };
+             let r = neg::run(o, &ds).await.unwrap();

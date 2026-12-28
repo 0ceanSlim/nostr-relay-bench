@@ -1,10 +1,13 @@
 # ditto-relay perf profile: default.toml plus
 #   - max_limit 1000 -> 5000 (per-filter limit cap)
 #   - max_subscriptions 20 -> 200 (per connection)
-# There are no per-IP or per-pubkey rate limits to lift, every kind is accepted, and gift wraps
+#   - req_bytes_per_second 262144 -> 0 (no per-client REQ download allowance, new in v2.5.3: all
+#     load comes from one container IP, which spends the 64 MiB burst within seconds)
+# There are no other per-IP or per-pubkey limits to lift, every kind is accepted, and gift wraps
 # are already readable without AUTH (auth_kinds = [] is the default).
 url = "ws://relay:13131/"
 bind = "0.0.0.0:13131"
 data_dir = "/data"
 max_limit = 5000
 max_subscriptions = 200
+req_bytes_per_second = 0

@@ -16,6 +16,8 @@
 # that keeps gift wraps to their recipient (NIP-17) is measured instead of refused. COUNT now picks
 # mailboxes with at least two wraps, like the inbox reads: one-wrap keys are Concord events' random
 # p tags, nobody's inbox. Concord reads stay unauthenticated; no key can AUTH for a random p.
+# The negentropy test AUTHs the same way, one connection per mailbox. The JSON also carries why
+# a relay counts as unsupported and the first few failures (unsupported_reason, notes).
 FROM rust:1.91-slim-trixie AS build
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
 ARG REF=b710dc5f7882478d87ff26a466b5cf3b9decbb15

@@ -11,7 +11,7 @@ query tests, then a fresh default instance (the relay as shipped) takes relay-te
 Needs Python 3.11+, git and Docker with the compose plugin. Settings come from bench.toml,
 and RELAY_CPUS / LOAD_CPUS in the environment override it.
 """
-import argparse, datetime, json, os, platform, re, shutil, subprocess, sys, time, tomllib
+import argparse, datetime, hashlib, json, os, platform, re, shutil, subprocess, sys, time, tomllib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -23,6 +23,10 @@ DATA = ROOT / "data"
 CACHE = ROOT / ".cache"
 NET = os.environ.get("RB_NET", "relaybench")  # a separate network per parallel tester
 TOOLS = ("relay-bench", "relay-tester", "nostr-bench")
+# relay-bench's query groups, in the order it runs them (workload.rs CLASSIC and VECTOR)
+CLASSIC = ("latest_1", "latest_100", "latest_500", "author", "kind", "author_kind", "tag", "time_window", "exact_id",
+           "exact_ids_100", "miss", "multi_filter")
+VECTOR = ("dm_inbox", "dm_catchup", "concord_page", "concord_paging", "dm_ids")
 
 
 def log(*a):
@@ -126,9 +130,18 @@ def dataset(s):
     """full.jsonl from relay-bench gen, split into public events and gift wraps (kind 1059).
     Public events are loaded and queried first, so a relay that keeps gift wraps private
     still gets judged fairly on everything else."""
-    # The generator's image id is part of the name, so a change to the tool makes a fresh dataset.
-    gen_id = sh(["docker", "image", "inspect", "-f", "{{.Id}}", "rb-relay-bench"], capture=True).stdout.strip()[7:15]
-    tag = f"{s['events']}-seed{s['seed']}-{gen_id}"
+    # A hash of the tool's source is part of the name, so a change to the tool makes a fresh
+    # dataset and nothing else does. (The image id changes on rebuilds of the same source.)
+    h = hashlib.sha256()
+    for f in sorted((ROOT / "tools" / "relay-bench").iterdir()):
+        h.update(f.name.encode() + b"\0" + f.read_bytes().replace(b"\r\n", b"\n"))
+    size = f"{s['events']}-seed{s['seed']}-"
+    tag = size + h.hexdigest()[:8]
+    # Older datasets of this size are several GB each and can be generated again.
+    for old in DATA.glob(f"*-{size}*.jsonl"):
+        if not old.name.endswith(f"-{tag}.jsonl"):
+            log("removing old dataset", old.name)
+            old.unlink()
     full, pub, wraps = (DATA / f"{n}-{tag}.jsonl" for n in ("full", "public", "wraps"))
     if not full.exists():
         DATA.mkdir(exist_ok=True)
@@ -210,6 +223,42 @@ class Relay:
         self.steps[step] = {"rc": rc, "tail": txt[-600:] if rc not in (0, 2) else ""}
         log(f"  {step}: rc={rc}")
 
+    def query(self, step, tests, *args):
+        """A group of query tests. When one hangs, it alone is recorded as timed out and the rest
+        still run, instead of the whole group being lost with it."""
+        left, budget, part = list(tests), 2 * self.s["query_timeout"], 0
+        jsonl = self.out / "relay-bench.jsonl"
+        timed_out = []
+        while left and budget > 60:
+            t0 = time.time()
+            name = step if not part else f"{step}_{part + 1}"
+            self.rb(name, "query", "--workload", ",".join(left), *args, timeout=min(budget, self.s["query_timeout"]))
+            budget -= time.time() - t0
+            if self.steps[name]["rc"] is not None:
+                break
+            done = {json.loads(l)["workload"] for l in jsonl.read_text(encoding="utf-8").splitlines() if l.startswith("{")} if jsonl.exists() else set()
+            left = [t for t in left if t not in done]
+            if left:
+                timed_out.append(left.pop(0))
+            part += 1
+        else:
+            timed_out += left
+        if timed_out:
+            self.steps[step]["timed_out"] = timed_out
+            log(f"  {step}: timed out on {', '.join(timed_out)}")
+
+    def tester(self, mode, step, name):
+        """relay-tester against a fresh instance of one profile."""
+        info = self.up(mode)
+        if mode == "default":
+            self.res["nip11_default"] = info
+        keys = [sh(["docker", "run", "--rm", "rb-relay-tester", "generate-keypair"], capture=True).stdout for _ in (1, 2)]
+        nsecs = [re.search(r"nsec1[a-z0-9]+", k).group(0) for k in keys]
+        rc, txt = self.tool("rb-relay-tester", ["relay-tester", "--script", self.url, *nsecs], self.s["tester_timeout"])
+        (self.out / name).write_text("\n".join(l for l in txt.splitlines() if l.startswith("{")) + "\n", encoding="utf-8")
+        self.steps[step] = {"rc": rc, "tail": "" if rc == 0 else txt[-600:]}
+        log(f"  {step}: rc={rc}")
+
     def footprint(self):
         ids = self.compose("perf", "ps", "-q", check=False).stdout.split()
         mem = 0.0
@@ -236,6 +285,7 @@ class Relay:
             return {"relay": self.id, "name": self.meta.get("name", self.id), "error": f"version: {e}", "minutes": 0}
         res = {"relay": self.id, "name": self.meta.get("name", self.id), "version": version, "commit": commit,
                "started": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
+        self.res = res
         log(f"{self.id}: {version}")
         res["activity"] = activity(self.id, self.meta)
         self.steps = res["steps"] = {}
@@ -248,16 +298,16 @@ class Relay:
             self.rb("ingest_public", "load", "--file", f"/data/{pub}", "--conns", "8", timeout=s["load_timeout"])
             self.rb("ingest_dup", "load", "--file", f"/data/{pub}", "--conns", "8", "--duplicates", "--count", str(s["dup_count"]),
                     timeout=s["load_timeout"])
-            self.rb("query_classic", "query", "--file", f"/data/{pub}", "--workload", "classic", *q, timeout=s["query_timeout"])
+            self.query("query_classic", CLASSIC, "--file", f"/data/{pub}", *q)
             self.rb("ingest_wraps", "load", "--file", f"/data/{wraps}", "--conns", "8", timeout=s["load_timeout"])
-            # Inbox reads and COUNT AUTH as the mailbox's recipient (tools/relay-bench/auth.patch).
+            # Inbox reads, COUNT and negentropy AUTH as the mailbox's recipient (tools/relay-bench/auth.patch).
             auth = ["--auth-seed", str(s["seed"])]
-            self.rb("query_vector", "query", "--file", f"/data/{full}", "--workload", "vector", *q, *auth, timeout=s["query_timeout"])
-            self.rb("query_count", "query", "--file", f"/data/{full}", "--workload", "count", *q, *auth, timeout=s["query_timeout"])
+            self.query("query_vector", VECTOR, "--file", f"/data/{full}", *q, *auth)
+            self.query("query_count", ("count",), "--file", f"/data/{full}", *q, *auth)
             self.rb("neg_light", "neg", "--file", f"/data/{full}", "--recipient-mode", "light", "--have", "90",
-                    "--sessions", str(s["neg_sessions"]), "--conns", "8", timeout=s["query_timeout"])
+                    "--sessions", str(s["neg_sessions"]), "--conns", "8", *auth, timeout=s["query_timeout"])
             self.rb("neg_heavy", "neg", "--file", f"/data/{full}", "--recipient-mode", "heavy", "--have", "90",
-                    "--sessions", str(max(1, s["neg_sessions"] // 10)), "--conns", "4", timeout=s["query_timeout"])
+                    "--sessions", str(max(1, s["neg_sessions"] // 10)), "--conns", "4", *auth, timeout=s["query_timeout"])
             time.sleep(5)
             res["footprint"] = self.footprint()
             self.rb("fanout", "fanout", "--subscribers", "1000", "--publishers", "4", "--rate", "2000",
@@ -278,18 +328,21 @@ class Relay:
             (self.out / "relay-perf.log").write_text(self.compose("perf", "logs", "--tail", "200", check=False).stdout or "", encoding="utf-8")
             self.down("perf")
         try:
-            res["nip11_default"] = self.up("default")
-            keys = [sh(["docker", "run", "--rm", "rb-relay-tester", "generate-keypair"], capture=True).stdout for _ in (1, 2)]
-            nsecs = [re.search(r"nsec1[a-z0-9]+", k).group(0) for k in keys]
-            rc, txt = self.tool("rb-relay-tester", ["relay-tester", "--script", self.url, *nsecs], s["tester_timeout"])
-            (self.out / "relay-tester.jsonl").write_text("\n".join(l for l in txt.splitlines() if l.startswith("{")) + "\n", encoding="utf-8")
-            self.steps["relay_tester"] = {"rc": rc}
-            log(f"  relay_tester: rc={rc}")
+            self.tester("default", "relay_tester", "relay-tester.jsonl")
         except Exception as e:
             res["error_default"] = str(e)[-2000:]
             log(f"  default profile failed: {str(e).splitlines()[0]}")
         finally:
             self.down("default")
+        # And on the opened profile: a relay that ships closed (members only, AUTH to write, a few
+        # events a minute) turns the tester away, which says nothing about how it handles the protocol.
+        if self.meta.get("perf", True) and not res.get("error"):
+            try:
+                self.tester("perf", "relay_tester_open", "relay-tester-open.jsonl")
+            except Exception as e:
+                log(f"  opened profile failed: {str(e).splitlines()[0]}")
+            finally:
+                self.down("perf")
         res["minutes"] = round((time.time() - t0) / 60, 1)
         return res
 

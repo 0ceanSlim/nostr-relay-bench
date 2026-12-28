@@ -17,7 +17,7 @@ a number is in this repo.
 |---|---|
 | `relays/<id>/` | One benchmarked relay: `relay.toml`, `compose.yaml`, its perf profile, optional `compose.<profile>.yaml` overlays |
 | `capability/criteria.toml` | The 18 capability criteria and their weights |
-| `capability/relays/<id>.toml` | One relay's capability scores (0–3) with evidence |
+| `capability/relays/<id>.toml` | One relay's capability scores (0–3) with evidence, the version they were scored at and the date |
 | `catalog.toml` | Every relay implementation we know of, benchmarked or not |
 | `tools/` | Pinned Dockerfiles for relay-bench, relay-tester and nostr-bench, plus nak for the weekly note |
 | `bench/run.py` | The weekly run |
@@ -54,14 +54,32 @@ For each relay, one at a time, on fresh volumes:
    gift-wrap and COUNT queries → negentropy → memory and disk → live fan-out → 10k idle
    connections → one-event-at-a-time writes.
 3. **Default profile** (the relay as shipped): relay-tester.
+4. relay-tester again, on a fresh copy of the perf profile. A relay that ships closed turns the
+   tester away, which says nothing about how it handles the protocol. A required check counts as
+   passed if it passes on either, and the page lists the ones only the policy was blocking.
+
+Inbox reads, COUNT and negentropy AUTH (NIP-42) as the recipient whose gift wraps they ask for.
+Each step has the same time limit for every relay. A test that runs out of time is recorded as
+timed out, and the rest of the step still runs. An area counts towards the performance index once
+at least half its tests gave a valid result.
 
 After the last relay: catalog activity, `summarize.py`, and with `--publish` a commit and push of
 `results/`, then `post.py`.
 
+## Capability scores
+
+People score these from the code and docs, so they go stale when a relay ships something new. The
+site build lists the ones due for another look: a newer version was benchmarked since the score,
+or the relay's NIP-11 lists a NIP whose criterion is scored 0. The page marks them too. If a run
+measures a feature working (negentropy or COUNT) that is scored 0, it shows as 1 until someone
+reviews it. To re-score, edit the scores and evidence in `capability/relays/<id>.toml` and set
+`version` and `scored`.
+
 ## The weekly note
 
 `bench/changes.py` compares each run with the one before it: new versions, relays added or
-missing, performance index moves over 10%, single tests moving over 50%, tests that flipped
+missing, performance index moves over 10% (on the tests both runs measured), areas that dropped
+out of an index or came back, NIPs newly advertised, single tests moving over 50%, tests that flipped
 between right and wrong, required checks gained or lost, capability re-scores, a new leader, and
 first of all any move in strfry itself, since every index is relative to it. The page shows the
 list; `bench/post.py` posts the top of it as a kind-1 note from the bench's own key, tagging the
@@ -106,8 +124,9 @@ no_tag = false                                # true to never be tagged
 - The relay must answer NIP-11 (`Accept: application/nostr+json`) on `http://relay:<port><path>`.
 
 **Perf profile:** raise per-IP, per-connection and per-pubkey limits. All load comes from one
-container IP. Accept every kind, allow filter limits up to 5000, and open gift-wrap reads if the
-relay allows that. Change nothing else, and say what you changed in a comment at the top of the
+container IP. Limits can arrive with a new release, so check again when a result drops for no
+clear reason. Accept every kind, allow filter limits up to 5000, and open gift-wrap reads if the
+relay allows that. Turn on NIP-77 if it ships switched off. Change nothing else, and say what you changed in a comment at the top of the
 file.
 
 **Default profile:** the shipped config with only what's needed to run in a container

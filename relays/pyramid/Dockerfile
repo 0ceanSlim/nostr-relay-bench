@@ -2,7 +2,9 @@
 # static musl build with -tags=libsecp256k1, Ubuntu runtime with git for grasp). Two binaries,
 # picked by MODE in the entrypoint:
 #   default: the tag as is.
-#   perf:    the tag with one change in core.go basicRejectionLogic: the closing
+#   perf:    the tag with two changes. The NIP-77 caps of 2 sessions per connection and 4 per
+#            IP are raised in main.go (fields of its relay library with no setting). And
+#            in core.go basicRejectionLogic: the closing
 #            "require being a member" check accepts everyone, so the bench's random keys can
 #            write to the main relay. pyramid has no setting for open writes (only members of the
 #            invite tree may publish), and the dataset has ~40k-800k distinct authors, so a
@@ -22,6 +24,8 @@ RUN templ generate && VERSION=$(git describe --tags --exact-match) \
  && CC=musl-gcc go build -tags=libsecp256k1 -ldflags="-X main.currentVersion=$VERSION -linkmode external -extldflags \"-static\"" -o /out/pyramid-default \
  && sed -i '/\/\/ require being a member/{n;s/if pyramid.IsMember(event.PubKey) {/if true { \/\/ rb perf: admit all writers/}' core.go \
  && grep -A1 '// require being a member' core.go | grep -q 'if true {' \
+ && sed -i 's/^\trelay.Negentropy = true$/&\n\trelay.MaxNegentropySessions, relay.MaxNegentropySessionsPerIP = 100000, 100000 \/\/ rb perf: one load IP/' main.go \
+ && grep -q 'MaxNegentropySessionsPerIP = 100000, 100000' main.go \
  && CC=musl-gcc go build -tags=libsecp256k1 -ldflags="-X main.currentVersion=$VERSION -linkmode external -extldflags \"-static\"" -o /out/pyramid-perf
 
 FROM ubuntu:24.04

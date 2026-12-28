@@ -3,8 +3,12 @@
 shows them and bench/post.py turns the latest into a Nostr note.
 
 The performance index here is the page's (site/app.js): each test against strfry in the same
-run, geometric mean per area, overall = geometric mean of the four index areas. Keep the two
-in step if the method changes."""
+run, geometric mean per area, overall = geometric mean of the four index areas. An area counts
+once at least half its tests gave a valid result. Keep the two in step if the method changes.
+
+It also holds the capability scores as the page and the headlines use them: the hand-written ones
+in capability/relays/, with a floor of 1 for a feature the bench has measured working, and a note
+of which scores are due for another look."""
 import json, math, sys, tomllib
 from pathlib import Path
 
@@ -27,6 +31,13 @@ NAMES = {"ingest": "bulk ingest", "ingest_dup": "duplicate resends", "write_roun
          "neg_light_90": "negentropy (small)", "neg_heavy_90": "negentropy (large)"}
 MOVE = 0.10        # a relay's overall index moving more than this is a headline
 TEST_MOVE = 0.50   # so is a single test moving more than this
+BAD = {"dropped": "dropped requests", "wrong": "wrong answers", "refused": "refused", "timeout": "timed out", "failed": "failed", "noanswer": "no answers"}
+# NIPs a relay can advertise that say something about a capability criterion
+NIPS = {42: ("auth", "AUTH"), 45: ("count", "COUNT"), 50: ("search", "search"), 62: ("protected_vanish", "request to vanish"),
+        70: ("protected_vanish", "protected events"), 77: ("negentropy", "negentropy sync"), 29: ("groups", "groups"),
+        43: ("groups", "relay membership"), 86: ("moderation", "management API")}
+# criterion -> tests that prove a relay has at least the basics of it
+PROOF = {"negentropy": ("neg_light_90", "neg_heavy_90"), "count": ("count",)}
 
 
 def value(r, tid):
@@ -55,18 +66,70 @@ def index(r, base):
         return None
     areas = {}
     for name, tests in AREAS.items():
-        areas[name] = geo([x for t, up in tests if (x := ratio(r, base, t, up)) is not None])
+        xs = [x for t, up in tests if (x := ratio(r, base, t, up)) is not None]
+        areas[name] = geo(xs) if 2 * len(xs) >= len(tests) else None
     parts = [v for v in areas.values() if v]
     return {"overall": 100 * geo(parts) if parts else None, **{k: v and 100 * v for k, v in areas.items()}}
 
 
+def moved(a, b, ba, bb):
+    """How much b is faster than a on what both runs measured: the areas and tests valid in both."""
+    ia, ib = index(a, ba), index(b, bb)
+    areas = []
+    for name, tests in AREAS.items():
+        if ia and ib and ia[name] and ib[name]:
+            areas.append(geo([y / x for t, up in tests if (x := ratio(a, ba, t, up)) and (y := ratio(b, bb, t, up))] or [1]))
+    return geo(areas)
+
+
+def why_missing(r, area):
+    """The commonest reason an area's tests didn't count."""
+    st = [s for t, _ in AREAS[area] if (s := value(r, t)[1]) != "ok"]
+    return BAD.get(max(set(st), key=st.count), "not measured") if st else "not measured"
+
+
+def latest(index_json=None):
+    """Each relay's result from the newest run it was in."""
+    if index_json is None:
+        p = ROOT / "results" / "index.json"
+        index_json = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"runs": []}
+    out = {}
+    for run in sorted(index_json["runs"], key=lambda r: r["date"]):
+        out.update(run["relays"])
+    return out
+
+
+def capability(index_json=None):
+    """capability/relays/*.toml, checked against the newest results. Adds to each relay:
+    detected  criteria scored 0 by hand that the bench measured working; counted as 1 until reviewed
+    review    why its scores are due for another look"""
+    now, out = latest(index_json), {}
+    for f in sorted((ROOT / "capability" / "relays").glob("*.toml")):
+        d = tomllib.loads(f.read_text(encoding="utf-8"))
+        s, r = d.setdefault("scores", {}), now.get(f.stem) or {}
+        d["detected"], d["review"] = [], []
+        for crit, tests in PROOF.items():
+            if not s.get(crit) and any(value(r, t)[1] == "ok" for t in tests):
+                s[crit] = 1
+                d["detected"].append(crit)
+                d.setdefault("evidence", {})[crit] = "Measured working by the bench; not reviewed yet, so it counts as 1."
+        if r.get("version") and d.get("version") != r["version"]:
+            d["review"].append(f"scored at {d.get('version') or d.get('scored') or 'an earlier version'}, now {r['version']}")
+        for nip in sorted((r.get("nip11") or {}).get("supported_nips") or [], key=str):
+            if nip in NIPS and not s.get(NIPS[nip][0]):
+                d["review"].append(f"advertises NIP-{nip:02d} ({NIPS[nip][1]}), scored 0")
+        out[f.stem] = d
+    return out
+
+
 def cap_scores():
     crit = tomllib.loads((ROOT / "capability" / "criteria.toml").read_text(encoding="utf-8"))["criterion"]
-    out = {}
-    for f in (ROOT / "capability" / "relays").glob("*.toml"):
-        s = tomllib.loads(f.read_text(encoding="utf-8")).get("scores", {})
-        out[f.stem] = round(100 * sum(c["weight"] * s.get(c["id"], 0) for c in crit) / (3 * sum(c["weight"] for c in crit)))
-    return out
+    total = 3 * sum(c["weight"] for c in crit)
+    return {k: round(100 * sum(c["weight"] * d["scores"].get(c["id"], 0) for c in crit) / total) for k, d in capability().items()}
+
+
+def some(xs, k=4):
+    return ", ".join(xs) if len(xs) <= k + 1 else f"{', '.join(xs[:k])} and {len(xs) - k} more"
 
 
 def pct(a, b):
@@ -102,29 +165,52 @@ def diff(prev, cur, caps_prev, caps_cur):
         elif a.get("error") and not b.get("error"):
             items.append({"relay": rid, "kind": "fixed", "good": True, "weight": 60, "text": f"{name} runs again"})
         ia, ib = idx_p.get(rid), idx_c.get(rid)
-        if ia and ib and ia["overall"] and ib["overall"] and abs(ib["overall"] / ia["overall"] - 1) >= MOVE:
-            up = ib["overall"] > ia["overall"]
-            area = max((k for k in AREAS if ia.get(k) and ib.get(k)), key=lambda k: abs(math.log(ib[k] / ia[k])), default=None)
-            items.append({"relay": rid, "kind": "perf", "good": up, "weight": 70 + 20 * abs(math.log(ib["overall"] / ia["overall"])),
-                          "text": f"{name} performance {n(ia['overall'])} → {n(ib['overall'])} ({pct(ia['overall'], ib['overall'])})"
+        # The index is a mean over the areas that counted, so it also jumps when an area drops out or
+        # comes back. Say that, and compare speed only on what both runs measured.
+        lost = [k for k in AREAS if ia and ib and ia[k] and not ib[k]]
+        back = [k for k in AREAS if ia and ib and ib[k] and not ia[k]]
+        g = moved(a, b, bp, bc)
+        big = bool(g and abs(g - 1) >= MOVE)
+        if big:
+            area = max((k for k in AREAS if ia[k] and ib[k]), key=lambda k: abs(math.log(ib[k] / ia[k])), default=None)
+            items.append({"relay": rid, "kind": "perf", "good": g > 1, "weight": 70 + 20 * abs(math.log(g)),
+                          "text": (f"{name} is {abs(g - 1) * 100:.0f}% {'faster' if g > 1 else 'slower'} on the areas both runs measured" if lost or back
+                                   else f"{name} performance {n(ia['overall'])} → {n(ib['overall'])} ({pct(ia['overall'], ib['overall'])})")
                                   + (f", mostly {area.lower()}" if area else "")})
+        if lost and not b.get("error"):
+            items.append({"relay": rid, "kind": "coverage", "good": False, "weight": 78,
+                          "text": f"{name}'s index no longer counts {', '.join(f'{k.lower()} ({why_missing(b, k)})' for k in lost)}"})
+        if back and not a.get("error"):
+            items.append({"relay": rid, "kind": "coverage", "good": True, "weight": 74,
+                          "text": f"{name}'s index now counts {', '.join(k.lower() for k in back)}"})
+        na, nb = (set((r.get("nip11") or {}).get("supported_nips") or []) & set(NIPS) for r in (a, b))
+        if na and nb - na:
+            items.append({"relay": rid, "kind": "feature", "good": True, "weight": 72,
+                          "text": f"{name} now advertises {some([f'NIP-{x:02d} ({NIPS[x][1]})' for x in sorted(nb - na)])}"})
+        if nb and na - nb:
+            items.append({"relay": rid, "kind": "feature", "good": None, "weight": 42,
+                          "text": f"{name} no longer advertises {some([f'NIP-{x:02d} ({NIPS[x][1]})' for x in sorted(na - nb)])}"})
         # single tests that flipped between right and wrong, or moved a lot on their own
-        broke, fixed = [], []
+        broke, fixed, gained = [], [], []
         for tid, label in NAMES.items():
             va, sa = value(a, tid)
             vb, sb = value(b, tid)
-            if sa == "ok" and sb in ("wrong", "refused"):
+            if sa == "ok" and sb in BAD:
                 broke.append(label)
-            elif sa in ("wrong", "refused") and sb == "ok":
+            elif sa in BAD and sb == "ok":
                 fixed.append(label)
-            elif sa == sb == "ok" and va and vb and tid != "fanout" and abs(vb / va - 1) >= TEST_MOVE and not (ia and ib and ia["overall"] and ib["overall"] and abs(ib["overall"] / ia["overall"] - 1) >= MOVE):
+            elif sa == "unsupported" and sb == "ok":
+                gained.append(label)
+            elif sa == sb == "ok" and va and vb and tid != "fanout" and abs(vb / va - 1) >= TEST_MOVE and not big:
                 items.append({"relay": rid, "kind": "test", "good": vb > va, "weight": 30, "text": f"{name}: {label} {n(va)} → {n(vb)} ({pct(va, vb)})"})
         if broke:
             items.append({"relay": rid, "kind": "test", "good": False, "weight": 80,
-                          "text": f"{name} now fails or refuses {len(broke)} test{'s' if len(broke) > 1 else ''}: {', '.join(broke)}"})
+                          "text": f"{name} now fails {len(broke)} test{'s' if len(broke) > 1 else ''}: {some(broke)}"})
+        if gained:
+            items.append({"relay": rid, "kind": "feature", "good": True, "weight": 76, "text": f"{name} now supports {some(gained)}"})
         if fixed:
             items.append({"relay": rid, "kind": "test", "good": True, "weight": 75,
-                          "text": f"{name} fixed {len(fixed)} test{'s' if len(fixed) > 1 else ''}: {', '.join(fixed)}"})
+                          "text": f"{name} fixed {len(fixed)} test{'s' if len(fixed) > 1 else ''}: {some(fixed)}"})
         ta, tb = a.get("tester") or {}, b.get("tester") or {}
         if ta.get("required_total") and tb.get("required_total") and ta["required_pass"] != tb["required_pass"]:
             d = tb["required_pass"] - ta["required_pass"]
@@ -142,7 +228,8 @@ def diff(prev, cur, caps_prev, caps_cur):
             items.append({"relay": BASE, "kind": "baseline", "good": None, "weight": 96,
                           "text": f"strfry itself measured {pct(1, g)} against last run, so every index shifts the other way"})
 
-    lead = lambda idx: max((k for k, v in idx.items() if v and v["overall"]), key=lambda k: idx[k]["overall"], default=None)
+    whole = lambda v: v and all(v[k] for k in AREAS)  # only a relay with all four areas can lead
+    lead = lambda idx: max((k for k, v in idx.items() if whole(v)), key=lambda k: idx[k]["overall"], default=None)
     lp, lc = lead(idx_p), lead(idx_c)
     if lc and lp != lc:
         items.append({"relay": lc, "kind": "lead", "good": True, "weight": 95, "text": f"{names[lc]} takes the top performance index from {names.get(lp, lp)}"})
