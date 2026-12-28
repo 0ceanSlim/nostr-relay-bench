@@ -1,5 +1,6 @@
 name = "HAVEN"
-scored = "2026-11-12"
+scored = "2026-12-28"
+version = "v1.2.2"
 summary = ""
 
 [scores]

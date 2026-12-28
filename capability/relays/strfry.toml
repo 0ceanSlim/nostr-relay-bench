@@ -1,5 +1,6 @@
 name = "strfry"
-scored = "2026-11-12"
+scored = "2026-12-28"
+version = "1.1.4"
 summary = ""
 
 [scores]

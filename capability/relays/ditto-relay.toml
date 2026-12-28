@@ -1,5 +1,6 @@
 name = "ditto-relay"
-scored = "2026-11-19"
+scored = "2026-12-28"
+version = "v2.5.3"
 summary = "Rust on LMDB + Tantivy, AGPL, Soapbox (Alex Gleason). Runs relay.ditto.pub v2.5. Claims 5x strfry. auth_kinds empty by default -> gift wraps public."
 
 [scores]
@@ -26,7 +27,7 @@ blossom = 0
 auth = "NIP-42; auth_kinds lists kinds readable only by author or tagged pubkeys, ids checked one by one (ditto-relay.example.toml, src/auth.rs). Empty by default, so gift wraps are public."
 write_policy = "strfry-compatible write policy plugin with timeout (src/plugin.rs); max_future_seconds; no built-in kind or pubkey rules."
 admission = "No allowlist, WoT gate or payments built in; only through the write policy plugin. WoT is used for ranking, not admission."
-rate_limits = "No rate limiter or connection cap in src/; per-connection max_subscriptions/max_filters/max_message_size; plugin gets the source IP."
+rate_limits = "Per-client REQ download allowance in bytes with exemptions (req_burst_bytes, req_bytes_per_second), per-connection max_subscriptions/max_filters and COUNT and sync budgets. No EVENT rate limit or connection cap; the plugin gets the source IP."
 negentropy = "NIP-77 with negentropy_max_events cap (src/negentropy.rs)."
 retention = "delete by filter with --age, queued background deletion (src/delete.rs, src/purge.rs), history_max_versions, NIP-40, compact/repack."
 deployment = "Static musl binaries plus .deb/.rpm with systemd unit and apt/dnf repos (README Installing); only url required; built-in TLS; no Docker image."
@@ -38,6 +39,6 @@ protected_vanish = "NIP-70 author-only publish (src/delete.rs is_protected) and 
 groups = "No NIP-29 or NIP-43."
 admin_ui = "No admin UI or live config reload; config read at startup."
 moderation = "delete/cancel/deletions CLI over a control socket (src/control.rs); no NIP-86 or NIP-56 intake."
-observability = "Prometheus metrics on metrics_bind (src/metrics.rs), tracing EnvFilter logs."
-maturity = "v2.5.1, runs relay.ditto.pub; Soapbox project."
+observability = "Prometheus metrics on metrics_bind (src/metrics.rs), /stats on the landing page, tracing EnvFilter logs."
+maturity = "v2.5.3, runs relay.ditto.pub; Soapbox project."
 blossom = "No bundled Blossom server."

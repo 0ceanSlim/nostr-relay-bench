@@ -1,5 +1,6 @@
 name = "magnitude"
-scored = "2026-11-19"
+scored = "2026-12-28"
+version = "master@c8a18885"
 summary = "Rust, own log+LSM, AGPL. No AUTH; #p 1059 served to anyone. NIPs 1,9,11,17,24,30,38,40,45,46,58,59,62,65,70,77,78. ACME TLS built in, strfry-format import/export, peer sync over NIP-77."
 
 [scores]

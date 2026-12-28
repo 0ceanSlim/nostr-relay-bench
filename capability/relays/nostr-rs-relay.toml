@@ -1,5 +1,6 @@
 name = "nostr-rs-relay"
-scored = "2026-11-12"
+scored = "2026-12-28"
+version = "0.10.0"
 summary = ""
 
 [scores]

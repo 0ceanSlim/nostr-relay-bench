@@ -1,5 +1,6 @@
 name = "newlay"
-scored = "2026-11-19"
+scored = "2026-12-28"
+version = "v0.3.66"
 summary = "Kotlin MP on LMDB, MIT, relay.tools. HLL COUNT, NIP-29/43, ~50 NIP-86 methods, bundled Blossom, phone or server. NIPs 1,9,11,29,40,42,43,45,50,70,77,86."
 
 [scores]
@@ -37,7 +38,7 @@ search = "NIP-50 over a store-time token index for [search] indexed_kinds (defau
 protected_vanish = "NIP-70 listed; no NIP-62 handling in the code."
 groups = "NIP-29 groups (39000-39003 signed by the relay identity) and NIP-43 membership (docs/newlay.example.toml [nip29], [nip43])."
 admin_ui = "No web admin UI; NIP-86 methods change live settings (setipcaps, setrelaymode, setwotgatewrites, tiers) without a restart (docs/MANAGEMENT_API.md)."
-moderation = "NIP-86 management API (54 methods in docs/MANAGEMENT_API.md), bans, moderation audit log, kind 1984 reports moderator-only with 9044 resolve (server/ModerationService.kt)."
+moderation = "NIP-86 management API (docs/MANAGEMENT_API.md), bans, CIDR range blocks in blockip/blockips, moderation audit log, kind 1984 reports moderator-only with 9044 resolve (server/ModerationService.kt)."
 observability = "Leveled newlay.* logs and an admin-only getrelaystatus aggregate snapshot ([status]); no metrics endpoint."
-maturity = "First commit 2026-07-08, 308 commits, frequent v0.3.x tags; small install base."
+maturity = "First commit 2026-07-08, frequent v0.3.x tags up to v0.3.66; small install base."
 blossom = "Bundled Blossom BUD-01/02/04/06/12 server ([blossom])."

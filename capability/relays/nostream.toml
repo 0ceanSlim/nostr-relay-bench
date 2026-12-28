@@ -1,5 +1,6 @@
 name = "nostream"
-scored = "2026-11-19"
+scored = "2026-12-28"
+version = "nostream@3.19.0"
 summary = ""
 
 [scores]
@@ -17,7 +18,7 @@ search = 2
 protected_vanish = 2
 groups = 1
 admin_ui = 2
-moderation = 2
+moderation = 3
 observability = 3
 maturity = 2
 blossom = 0
@@ -37,7 +38,7 @@ search = "NIP-50 via Postgres to_tsvector/plainto_tsquery with ranking (src/repo
 protected_vanish = "NIP-70 enforced (event-message-handler isProtectedEventBlocked) and NIP-62 request-to-vanish (src/handlers/event-strategies/vanish-event-strategy.ts)."
 groups = "NIP-43 membership only; no NIP-29."
 admin_ui = "Admin dashboard (resources/admin/dashboard.html) editing settings with validation, backups and restore, moderation actions, NIP-98 login; off by default."
-moderation = "Admin moderation actions and limits API, NIP-56 report intake scored by WoT distance with optional hiding; no NIP-86."
+moderation = "NIP-86 over HTTP for pubkeys, events, kinds, IP addresses and relay info (CHANGELOG 3.18.0, 3.19.0), admin moderation actions with an audit log, NIP-56 report intake scored by WoT distance. All off by default."
 observability = "OpenTelemetry metrics exported to the bundled Prometheus and Grafana dashboards, admin metrics SSE, health and diagnostics endpoints, debug logging namespaces."
-maturity = "Since 2022-04, 1027 commits (365 in the last 90 days), tagged releases to 3.16.0, long-running public deployments."
+maturity = "Since 2022-04, tagged releases to 3.19.0, long-running public deployments. v3 stops taking features on 31 December 2026 in favour of a Rust v4."
 blossom = "No Blossom server."

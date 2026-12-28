@@ -1,9 +1,10 @@
 name = "mattn/nostr-relay"
-scored = "2026-11-19"
+scored = "2026-12-28"
+version = "v0.0.272"
 summary = "Go relayer + SQLite/PG. Kind-less #p filter leaks 1059s. /gc and /reload unauthenticated."
 
 [scores]
-auth = 1
+auth = 2
 write_policy = 1
 admission = 1
 rate_limits = 1
@@ -23,7 +24,7 @@ maturity = 2
 blossom = 0
 
 [evidence]
-auth = "NIP-42 via relayer; REQs naming kind 4 or 1059 need AUTH as the party, but a filter without kinds returns them to anyone (relayer handlers.go validateFilterAccess)."
+auth = "NIP-42 via relayer; kinds 1059/21059 served only to their AUTHed recipient on REQ, COUNT and deletions, filters without kinds included (relay.go giftWrapViewer). No restricted reads for other kinds beyond kind 4."
 write_policy = "pubkey allowlist/blocklist tables, NIP-13 min-pow flag, NIP-26 delegation and NIP-65 shape checks, fixed 16384-byte content cap (relay.go AcceptEvent). No kind rules or scripting."
 admission = "allowlist table: when non-empty only listed pubkeys may write. No WoT, invites or payments."
 rate_limits = "One 5 msg/s per-connection limiter, burst 1, hardcoded (main.go WithPerConnectionLimiter(5.0, 1)); it delays rather than rejects. No per-IP, per-pubkey or per-kind limits."
@@ -39,5 +40,5 @@ groups = "No NIP-29 or NIP-43."
 admin_ui = "No admin UI; /reload re-reads the allow/block tables and is unauthenticated, as is /gc."
 moderation = "Bans are rows in the blocklist table edited in SQL, then /reload. No NIP-86 or NIP-56."
 observability = "Prometheus /metrics (Go runtime counters), JSON slog with LOG_LEVEL, /info with event count, optional pprof."
-maturity = "Since 2023-03, 621 commits (60 in the last 90 days), tags up to v0.0.270; built-in NIP-11 points at the author's relay (nostr.compile-error.net)."
+maturity = "Since 2023-03, tags up to v0.0.272; built-in NIP-11 points at the author's relay (nostr.compile-error.net)."
 blossom = "No Blossom server."

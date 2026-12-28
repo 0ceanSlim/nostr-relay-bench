@@ -1,5 +1,6 @@
 name = "pyramid"
-scored = "2026-11-12"
+scored = "2026-12-28"
+version = "v1.5.1"
 summary = ""
 
 [scores]
@@ -39,5 +40,5 @@ groups = "NIP-29 groups with roles, LiveKit calls and NIP-AD names (groups/), NI
 admin_ui = "Web settings, invite tree, member pages, database browser, logs and stats; settings saved live (handler.go settingsHandler)."
 moderation = "NIP-86 ban/allow pubkey, ban event, kinds, IP block, roles (main.go ManagementAPI); NIP-56 reports accepted for local events and members; moderated relay with vote queue."
 observability = "zerolog logs to file with a /log page and a /stats page (global/logging.go, stats.go); no metrics export."
-maturity = "Go, fiatjaf, 82 GitHub stars, frequent releases (v1.4.6 Nov 2026)."
+maturity = "Go, fiatjaf, 82 GitHub stars, frequent releases (v1.5.1 Dec 2026)."
 blossom = "Blossom server for members with per-level upload quotas (blossom/, Settings.Blossom)."
