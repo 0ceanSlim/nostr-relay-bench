@@ -1,200 +1,200 @@
-relay-1  | 1798497959399469⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399525⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959399534⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399542⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399604⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399647⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959399663⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399719⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959399731⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399739⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399745⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399806⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399849⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959399869⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399877⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399884⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399890⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399901⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399906⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399915⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399921⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399926⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399990⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959400034⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959400048⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959400056⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959400109⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959400120⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959400141⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959400174⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959400236⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959400245⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959400329⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959400350⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959400357⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959400855⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959400870⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959400919⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959400932⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959400975⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959400991⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401034⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401050⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401090⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401107⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401146⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401161⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401201⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401223⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401275⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401289⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401330⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401346⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401388⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401400⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401455⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401490⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401513⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401560⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401569⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401616⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401625⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401678⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401734⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401787⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401844⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401898⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959401937⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959399074⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959399274⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959402379⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959402402⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399667⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399868⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959399470⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959402775⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959402801⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959402839⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959402863⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959402900⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959402928⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959402956⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959403009⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959403066⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959403125⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959403154⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403169⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403182⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403181⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959403191⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403198⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403209⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403216⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403226⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403232⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403238⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403236⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959403248⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403254⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403272⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403278⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403282⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403283⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403292⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403306⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403312⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403322⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403363⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403370⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403393⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403405⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403417⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403423⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403433⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403442⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959403490⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403499⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403548⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403563⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403565⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403583⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403599⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403605⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403611⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403621⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403627⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403637⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959403653⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959404112⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959411397⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959411545⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411565⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411668⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411683⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411689⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411698⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411696⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411705⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411709⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411715⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411718⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411722⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411730⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411731⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411735⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411739⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411742⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411746⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411752⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411756⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411758⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411767⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411761⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411776⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411779⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411782⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411785⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411795⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411800⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411806⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411811⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411815⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411817⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411822⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411823⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411835⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959411944⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959412252⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959412274⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959412289⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959412302⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959412314⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959412320⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959412385⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959412401⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959412406⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959412571⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959412920⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959413143⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959413345⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959413356⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497959416620⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497959416648⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497980171882ℹ️ exiting emergency mode: memory pressure 116.4% < threshold 116.7% /build/pkg/ratelimit/badger_monitor.go:331
-relay-1  | 1798497983263610⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497983263655⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497983263783⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497983263804⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497983263902⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497983263920⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497983264014⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497983264034⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497983264128⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497983264145⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497983264236⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497983264253⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497983264365⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497983272661⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
-relay-1  | 1798497983264424⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
-relay-1  | 1798497983272741⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798508861177341ℹ️ /data: [4] [E] LOG Compact 5->6 (1, 4 -> 4 tables with 2 splits). [01942 . 01856 01725 01889 01964 .] -> [02060 02063 02046 02047 .], took 37.372s
+relay-1  | , deleted 70292 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508870384245ℹ️ /data: [6] [E] LOG Compact 5->6 (1, 4 -> 5 tables with 2 splits). [02040 . 01843 01863 01864 01892 .] -> [02052 02071 02080 02057 02058 .], took 45.101s
+relay-1  | , deleted 83353 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508881571920ℹ️ /data: [2] [E] LOG Compact 5->6 (1, 3 -> 3 tables with 1 splits). [02042 . 01999 02009 01902 .] -> [02059 02077 02087 .], took 54.886s
+relay-1  | , deleted -129412 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508881573923ℹ️ /data: [7] [E] LOG Compact 5->6 (1, 3 -> 4 tables with 1 splits). [02039 . 01893 01900 01891 .] -> [02051 02076 02088 02089 .], took 57.383s
+relay-1  | , deleted 85437 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508884456345ℹ️ /data: [0] [E] LOG Compact 0->4 (8, 8 -> 18 tables with 3 splits). [02011 02015 02032 02045 02049 02055 02062 02064 . 02003 02004 02005 02006 02010 02013 02021 02016 .] -> [02065 02067 02070 02073 02066 02068 02069 02072 02074 02075 02079 02083 02084 02078 02082 02086 02090 02092 .], took 21.647s
+relay-1  | , deleted -185279 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508886722316ℹ️ /data: [3] [E] LOG Compact 4->5 (1, 0 -> 1 tables with 1 splits). [02092 . .] -> [02094 .], took 2.263s
+relay-1  | , deleted 0 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508888777768ℹ️ /data: [0] [E] LOG Compact 4->5 (1, 1 -> 2 tables with 1 splits). [02067 . 02041 .] -> [02093 02095 .], took 4.321s
+relay-1  | , deleted -99 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508889344778ℹ️ /data: [6] [E] LOG Compact 4->5 (1, 0 -> 1 tables with 1 splits). [02083 . .] -> [02096 .], took 4.88s
+relay-1  | , deleted 0 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508889954135ℹ️ /data: [2] [E] LOG Compact 4->5 (1, 0 -> 1 tables with 1 splits). [02090 . .] -> [02097 .], took 5.473s
+relay-1  | , deleted 0 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508896015632ℹ️ /data: [0] [E] LOG Compact 4->5 (1, 1 -> 1 tables with 1 splits). [02070 . 02095 .] -> [02104 .], took 7.238s
+relay-1  | , deleted 138 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508897632983ℹ️ /data: [7] [E] LOG Compact 4->5 (1, 11 -> 11 tables with 4 splits). [02065 . 02023 02024 02035 02036 02026 02033 02034 02025 02029 02027 02093 .] -> [02099 02102 02111 02100 02103 02107 02101 02106 02098 02105 02109 .], took 8.84s
+relay-1  | , deleted -12136 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508900529347ℹ️ /data: [5] [E] LOG Compact 4->5 (1, 1 -> 2 tables with 1 splits). [02084 . 02044 .] -> [02108 02114 .], took 16.061s
+relay-1  | , deleted 2946 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508901771444ℹ️ /data: [0] [E] LOG Compact 4->5 (1, 1 -> 2 tables with 1 splits). [02073 . 02104 .] -> [02113 02116 .], took 5.756s
+relay-1  | , deleted -258 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508902377045ℹ️ /data: [7] [E] LOG Compact 5->6 (1, 1 -> 2 tables with 1 splits). [02102 . 02061 .] -> [02115 02117 .], took 4.744s
+relay-1  | , deleted -974 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508906721624ℹ️ /data: [0] [E] LOG Compact 4->5 (1, 1 -> 1 tables with 1 splits). [02066 . 02116 .] -> [02119 .], took 4.95s
+relay-1  | , deleted 286 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508909376232ℹ️ /data: [5] [E] LOG Compact 5->6 (1, 1 -> 1 tables with 1 splits). [02111 . 02117 .] -> [02123 .], took 2.659s
+relay-1  | , deleted 1650 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508909463598ℹ️ /data: [4] [E] LOG Compact 4->5 (1, 3 -> 3 tables with 1 splits). [02082 . 02054 02056 02038 .] -> [02112 02120 02122 .], took 24.993s
+relay-1  | , deleted -166561 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508913067377ℹ️ /data: [5] [E] LOG Compact 5->6 (1, 1 -> 2 tables with 1 splits). [02100 . 02123 .] -> [02124 02126 .], took 3.691s
+relay-1  | , deleted -1438 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508914064313ℹ️ /data: [2] [E] LOG Compact 5->6 (1, 1 -> 2 tables with 1 splits). [02028 . 02057 .] -> [02125 02129 .], took 24.11s
+relay-1  | , deleted 32126 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508915238332ℹ️ /data: [6] [E] LOG Compact 5->6 (1, 2 -> 2 tables with 1 splits). [02094 . 02050 02053 .] -> [02127 02131 .], took 25.262s
+relay-1  | , deleted 17230 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508922537309ℹ️ /data: [1] [E] LOG Compact 5->6 (1, 2 -> 2 tables with 1 splits). [02048 . 01310 01714 .] -> [02130 02135 .], took 33.736s
+relay-1  | , deleted 203724 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508926488057ℹ️ /data: [3] [E] LOG Compact 5->6 (1, 4 -> 5 tables with 2 splits). [02096 . 01884 01886 01842 02060 .] -> [02121 02136 02144 02132 02133 .], took 36.489s
+relay-1  | , deleted 72656 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508943715712ℹ️ /data: [6] [E] LOG Compact 0->4 (8, 8 -> 19 tables with 3 splits). [02081 02085 02091 02110 02118 02128 02134 02137 . 02068 02069 02072 02074 02075 02079 02078 02086 .] -> [02138 02141 02142 02145 02139 02140 02143 02146 02147 02148 02149 02151 02152 02150 02154 02156 02157 02159 02160 .], took 18.75s
+relay-1  | , deleted 167488 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508947711429ℹ️ /data: [4] [E] LOG Compact 4->5 (1, 1 -> 2 tables with 1 splits). [02141 . 02119 .] -> [02162 02164 .], took 3.994s
+relay-1  | , deleted -66 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508950570017ℹ️ /data: [2] [E] LOG Compact 4->5 (1, 1 -> 1 tables with 1 splits). [02160 . 02097 .] -> [02168 .], took 7.187s
+relay-1  | , deleted -117310 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508952613351ℹ️ /data: [6] [E] LOG Compact 4->5 (1, 10 -> 11 tables with 4 splits). [02138 . 02099 02103 02107 02101 02106 02098 02105 02109 02113 02162 .] -> [02165 02175 02176 02166 02172 02177 02167 02173 02174 02169 02170 .], took 4.893s
+relay-1  | , deleted -4329 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508953180901ℹ️ /data: [4] [E] LOG Compact 4->5 (1, 1 -> 1 tables with 1 splits). [02142 . 02164 .] -> [02178 .], took 5.469s
+relay-1  | , deleted 6 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508956857249ℹ️ /data: [4] [E] LOG Compact 4->5 (1, 1 -> 2 tables with 1 splits). [02145 . 02178 .] -> [02180 02184 .], took 3.676s
+relay-1  | , deleted 152 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508959646332ℹ️ /data: [4] [E] LOG Compact 4->5 (1, 1 -> 2 tables with 1 splits). [02139 . 02180 .] -> [02185 02188 .], took 2.789s
+relay-1  | , deleted 176 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508959676642ℹ️ /data: [6] [E] LOG Compact 5->6 (1, 3 -> 3 tables with 1 splits). [02175 . 02115 02124 02126 .] -> [02181 02183 02186 .], took 6.507s
+relay-1  | , deleted 1783 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508959854112ℹ️ /data: [7] [E] LOG Compact 4->5 (1, 3 -> 3 tables with 1 splits). [02157 . 02120 02122 02037 .] -> [02179 02189 02190 .], took 16.105s
+relay-1  | , deleted -249140 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508962826673ℹ️ /data: [0] [E] LOG Compact 5->6 (1, 1 -> 1 tables with 1 splits). [02176 . 02186 .] -> [02193 .], took 3.04s
+relay-1  | , deleted -1391 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508966114311ℹ️ /data: [5] [E] LOG Compact 4->5 (1, 3 -> 4 tables with 1 splits). [02154 . 02108 02114 02112 .] -> [02171 02187 02194 02196 .], took 22.397s
+relay-1  | , deleted -171455 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508970699179ℹ️ /data: [2] [E] LOG Compact 5->6 (1, 1 -> 2 tables with 1 splits). [02161 . 02121 .] -> [02198 02199 .], took 10.907s
+relay-1  | , deleted -375 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508979079435ℹ️ /data: [7] [E] LOG Compact 4->5 (1, 3 -> 3 tables with 1 splits). [02159 . 02189 02190 02168 .] -> [02197 02201 02203 .], took 19.225s
+relay-1  | , deleted -233196 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798508982485775ℹ️ /data: [0] [E] LOG Compact 5->6 (1, 1 -> 2 tables with 1 splits). [02166 . 02193 .] -> [02208 02215 .], took 3.498s
+relay-1  | , deleted 41 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798509002425373ℹ️ /data: [6] [E] LOG Compact 0->4 (8, 8 -> 19 tables with 3 splits). [02153 02155 02158 02163 02182 02195 02200 02207 . 02143 02146 02147 02148 02149 02151 02150 02156 .] -> [02209 02212 02214 02217 02210 02211 02213 02216 02218 02219 02220 02222 02223 02221 02225 02226 02230 02232 02233 .], took 22.366s
+relay-1  | , deleted -1088777 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798509005278305ℹ️ /data: [3] [E] LOG Compact 4->5 (1, 1 -> 2 tables with 1 splits). [02212 . 02191 .] -> [02235 02236 .], took 2.837s
+relay-1  | , deleted 285 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798509008104315ℹ️ /data: [3] [E] LOG Compact 4->5 (1, 1 -> 2 tables with 1 splits). [02214 . 02236 .] -> [02241 02243 .], took 2.826s
+relay-1  | , deleted -106 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798509011537325ℹ️ /data: [7] [E] LOG Compact 5->6 (1, 1 -> 1 tables with 1 splits). [02192 . 02215 .] -> [02250 .], took 3.391s
+relay-1  | , deleted 722 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798509011757341ℹ️ /data: [6] [E] LOG Compact 4->5 (1, 10 -> 11 tables with 4 splits). [02209 . 02165 02172 02177 02167 02173 02174 02169 02170 02185 02235 .] -> [02242 02248 02251 02239 02245 02246 02237 02244 02247 02238 02240 .], took 6.474s
+relay-1  | , deleted -1090 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798509011966674ℹ️ /data: [3] [E] LOG Compact 4->5 (1, 1 -> 2 tables with 1 splits). [02217 . 02241 .] -> [02249 02253 .], took 3.862s
+relay-1  | , deleted -134 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798509016397376ℹ️ /data: [3] [E] LOG Compact 4->5 (1, 1 -> 2 tables with 1 splits). [02211 . 02254 .] -> [02256 02257 .], took 2.918s
+relay-1  | , deleted -276 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798509017394460ℹ️ /data: [4] [E] LOG Compact 5->6 (1, 7 -> 9 tables with 3 splits). [02179 . 01516 02051 02076 02088 02089 01901 02052 .] -> [02206 02228 02252 02259 02205 02229 02231 02202 02204 .], took 56.297s
+relay-1  | , deleted 113768 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798509018355137ℹ️ /data: [7] [E] LOG Compact 5->6 (1, 1 -> 1 tables with 1 splits). [02248 . 02250 .] -> [02261 .], took 4.86s
+relay-1  | , deleted -17 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798509020741330ℹ️ /data: [2] [E] LOG Compact 4->5 (1, 1 -> 2 tables with 1 splits). [02221 . 02171 .] -> [02255 02262 .], took 18.282s
+relay-1  | , deleted 27416 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798509023162324ℹ️ /data: [5] [E] LOG Compact 5->6 (1, 1 -> 2 tables with 1 splits). [02234 . 02198 .] -> [02263 02265 .], took 15.026s
+relay-1  | , deleted 397 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798509023175314ℹ️ /data: [0] [E] LOG Compact 4->5 (1, 2 -> 2 tables with 1 splits). [02233 . 02201 02203 .] -> [02258 02264 .], took 20.716s
+relay-1  | , deleted -94759 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798509023612302ℹ️ /data: [4] [E] LOG Compact 4->5 (1, 0 -> 1 tables with 1 splits). [02230 . .] -> [02266 .], took 6.218s
+relay-1  | , deleted 0 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798509029653503ℹ️ /data: [4] [E] LOG Compact 5->6 (1, 1 -> 2 tables with 1 splits). [02251 . 02261 .] -> [02267 02268 .], took 6.041s
+relay-1  | , deleted 903 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798509041878323ℹ️ /data: [3] [E] LOG Compact 5->6 (1, 1 -> 2 tables with 1 splits). [02196 . 02206 .] -> [02270 02273 .], took 23.724s
+relay-1  | , deleted 14936 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798509068839601ℹ️ /data: [6] [E] LOG Compact 5->6 (1, 9 -> 8 tables with 3 splits). [02197 . 02202 02204 02071 02080 02125 02129 02058 01906 01983 .] -> [02271 02277 02279 02272 02276 02274 02278 02281 .], took 50.681s
+relay-1  | , deleted -132342 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798509068844351ℹ️ /data: [1] [E] LOG Compact 5->6 (1, 3 -> 3 tables with 1 splits). [02187 . 01898 02130 02135 .] -> [02269 02275 02280 .], took 1m0.698s
+relay-1  | , deleted -26903 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798510005351316ℹ️ /data: [7] [E] LOG Compact 0->4 (8, 8 -> 13 tables with 3 splits). [02224 02227 02282 02283 02284 02285 02286 02287 . 02216 02218 02219 02220 02222 02225 02226 02232 .] -> [02291 02292 02293 02294 02288 02289 02290 02296 02297 02299 02295 02298 02300 .], took 15.209s
+relay-1  | , deleted 9180081 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798510019267105ℹ️ /data: [5] [E] LOG Compact 4->5 (1, 2 -> 3 tables with 1 splits). [02297 . 02255 02262 .] -> [02303 02306 02307 .], took 13.9s
+relay-1  | , deleted -57727 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798510023618947ℹ️ /data: [5] [E] LOG Compact 5->6 (1, 1 -> 1 tables with 1 splits). [02243 . 02268 .] -> [02308 .], took 4.352s
+relay-1  | , deleted 264 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798510027108355ℹ️ /data: [3] [E] LOG Compact 4->5 (1, 2 -> 2 tables with 1 splits). [02300 . 02258 02264 .] -> [02304 02311 .], took 21.731s
+relay-1  | , deleted -246809 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798510029657377ℹ️ /data: [1] [E] LOG Compact 4->5 (1, 2 -> 3 tables with 1 splits). [02298 . 02194 02266 .] -> [02305 02314 02315 .], took 24.28s
+relay-1  | , deleted -131132 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798510057952327ℹ️ /data: [3] [E] LOG Compact 5->6 (1, 2 -> 2 tables with 1 splits). [02184 . 02308 01652 .] -> [02337 02357 .], took 30.844s
+relay-1  | , deleted 35051 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798510058884377ℹ️ /data: [4] [E] LOG Compact 5->6 (1, 42 -> 44 tables with 5 splits). [02242 . 01968 01973 01979 01981 01985 01987 01988 01993 01946 01953 01960 01967 01971 01976 01980 01982 01947 01951 01956 01962 01965 01970 01972 01945 01950 01954 01959 01963 01969 01974 01977 01948 01952 01955 01961 01966 01941 01991 02181 02183 02208 02267 .] -> [02339 02343 02349 02351 02352 02353 02356 02358 02359 02360 02313 02316 02320 02324 02328 02333 02342 02345 02350 02309 02317 02321 02325 02329 02332 02340 02344 02347 02310 02318 02322 02327 02331 02336 02341 02346 02348 02312 02319 02323 02326 02330 02334 02335 .], took 39.612s
+relay-1  | , deleted 40325 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798510058884483ℹ️ /data: This Range (numTables: 1)
+relay-1  | Left:
+relay-1  | 00000000  45 56 45 4e 54 53 00 00  00 00 00 00 00 00        |EVENTS........|
+relay-1  | 
+relay-1  | Right:
+relay-1  | 00000000  63 6d 70 00 00 0d 69 83  ff ff ff ff ff ff ff ff  |cmp...i.........|
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1487 /build/pkg/database/logger.go:58
+relay-1  | 1798510058884511ℹ️ /data: Next Range (numTables: 42)
+relay-1  | Left:
+relay-1  | 00000000  45 56 45 4e 54 53 00 00  00 00 00 00 00 00        |EVENTS........|
+relay-1  | 
+relay-1  | Right:
+relay-1  | 00000000  63 6d 70 00 00 0d 92 fc  ff ff ff ff ff ff ff ff  |cmp.............|
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1489 /build/pkg/database/logger.go:58
+relay-1  | 1798510059739708ℹ️ /data: [6] [E] LOG Compact 5->6 (1, 2 -> 3 tables with 1 splits). [02307 . 01888 02269 .] -> [02338 02361 02362 .], took 40.468s
+relay-1  | , deleted 6484 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58
+relay-1  | 1798510075895310ℹ️ /data: [0] [E] LOG Compact 5->6 (1, 5 -> 5 tables with 2 splits). [02311 . 02087 01989 01998 02127 02131 .] -> [02355 02364 02365 02354 02363 .], took 46.31s
+relay-1  | , deleted 201707 bytes
+relay-1  | /go/pkg/mod/github.com/dgraph-io/badger/v4@v4.8.0/levels.go:1479 /build/pkg/database/logger.go:58

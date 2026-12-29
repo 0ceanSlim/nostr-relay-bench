@@ -26,9 +26,9 @@
 {"info":null,"pass":true,"required":false,"test":"Accepts ephemeral events from the public"}
 {"info":null,"pass":true,"required":true,"test":"Sends OK after EVENT"}
 {"info":"blocked: signature is invalid","pass":true,"required":true,"test":"Verifies event signatures"}
-{"info":"blocked: event id is computed incorrectly, event has ID cafebabecafebabecafebabecafebabecafebabecafebabecafebabecafebabe, but when computed it is 59735d79c0b87c37e07c9c435a9997dafb4cf42f1e6689d1a31f12251a42b05a","pass":true,"required":true,"test":"Verifies event ID hashes"}
+{"info":"blocked: event id is computed incorrectly, event has ID cafebabecafebabecafebabecafebabecafebabecafebabecafebabecafebabe, but when computed it is 981afe9a6a03f67658c32d687cc75c5c992efe2b50f252008a2bfb210964a4c2","pass":true,"required":true,"test":"Verifies event ID hashes"}
 {"info":null,"pass":true,"required":true,"test":"Accepts NIP-01 JSON escape sequences"}
-{"info":"blocked: event id is computed incorrectly, event has ID c90fb81376c2e698433bff894c63b20442cdf30e2c033691f792745a3881b4bf, but when computed it is 0098b64ceb52862ba8f783d3c9b431d8a6c582844efd0ff072a3b95a703ad682","pass":false,"required":false,"test":"Accepts unlisted JSON escape sequences"}
+{"info":"blocked: event id is computed incorrectly, event has ID bff3a376fed67dcd7f53f68991c407de16dcd85363b23e98363f99ff4b20519b, but when computed it is 634f8f6ec60f114fd79754110934ec00ac7164fa341a150621cba0292e947b43","pass":false,"required":false,"test":"Accepts unlisted JSON escape sequences"}
 {"info":"Timed out","pass":false,"required":false,"test":"Accepts literals for JSON escape sequences"}
 {"info":null,"pass":true,"required":true,"test":"Accepts UTF-8 non-characters"}
 {"info":null,"pass":true,"required":true,"test":"Accepts event.created_at one week old"}
@@ -37,23 +37,23 @@
 {"info":null,"pass":true,"required":false,"test":"Accepts event.created_at from before nostr"}
 {"info":null,"pass":true,"required":false,"test":"Accepts event.created_at from before 2000"}
 {"info":null,"pass":true,"required":false,"test":"Accepts event.created_at from 1970"}
-{"info":"blocked: event id is computed incorrectly, event has ID 00e3191153978693eb468ca4c18083064b113538bb996e9edf8a82c961197d11, but when computed it is a5f1a9712f7aa6509e4dc2dbd7334ecc1fb3ea6cd78f6b69b65f36955fe5eef4","pass":false,"required":false,"test":"Accepts event.created_at from before 1970"}
+{"info":"blocked: event id is computed incorrectly, event has ID 458a074178cd74ee06b1b24f7e8da891ad3c00e00e3bf407991b7591f8473d57, but when computed it is ab796ccbb8bde8b2caba1e18c795810d7193ecb51391a761946162b1fe6f3756","pass":false,"required":false,"test":"Accepts event.created_at from before 1970"}
 {"info":"blocked: timestamp too far in the future","pass":false,"required":false,"test":"Accepts event.created_at one year into the future"}
 {"info":"blocked: timestamp too far in the future","pass":false,"required":false,"test":"Accepts event.created_at in the distant future"}
 {"info":"blocked: timestamp too far in the future","pass":false,"required":false,"test":"Accepts event.created_at greater than signed 32-bit"}
 {"info":"blocked: timestamp too far in the future","pass":false,"required":false,"test":"Accepts event.created_at greater than unsigned 32-bit"}
-{"info":"blocked: event id is computed incorrectly, event has ID 71d63f208716e8f23b2add7e793ac26851cea665146abd971cfc9fab5300eb4f, but when computed it is 2134fc3667899d375b1b7657641e2f920eeab6537f10b3cf3fb176e2929d8362","pass":false,"required":false,"test":"Accepts event.created_at in scientific notation"}
+{"info":"blocked: event id is computed incorrectly, event has ID 6ba6f29b86a2d2d7715b1533b08a3fe101d8d6e9b8df72570ee67264f5325e28, but when computed it is aa0be203a42c48004cf4d3581783151623bb01625f38cd6bd9fd3b306e52ab91","pass":false,"required":false,"test":"Accepts event.created_at in scientific notation"}
 {"info":null,"pass":true,"required":false,"test":"Accepts events with empty tags"}
 {"info":null,"pass":true,"required":true,"test":"Events are ordered from newest to oldest"}
 {"info":null,"pass":true,"required":true,"test":"Newest events are returned when filter is limited"}
-{"info":"Expected event is missing: d9260f596b32b8a863b6afe88233a7254d8030d6ef554bec603a006dd6ef837c","pass":false,"required":true,"test":"Finds by id"}
-{"info":"Expected event is missing: d9260f596b32b8a863b6afe88233a7254d8030d6ef554bec603a006dd6ef837c","pass":false,"required":true,"test":"Finds by pubkey and kind"}
+{"info":"Expected event is missing: 8055f2f581d2089ed8b50354213a55cba79068dd627f0135b8bb476f2fc8bec2","pass":false,"required":true,"test":"Finds by id"}
+{"info":"Expected event is missing: 8055f2f581d2089ed8b50354213a55cba79068dd627f0135b8bb476f2fc8bec2","pass":false,"required":true,"test":"Finds by pubkey and kind"}
 {"info":null,"pass":true,"required":true,"test":"Finds by pubkey and tags"}
 {"info":null,"pass":true,"required":true,"test":"Finds by kind and tags"}
 {"info":null,"pass":true,"required":true,"test":"Finds by tags"}
 {"info":null,"pass":true,"required":true,"test":"Finds by multiple tags"}
-{"info":"Expected event is missing: d9260f596b32b8a863b6afe88233a7254d8030d6ef554bec603a006dd6ef837c","pass":false,"required":true,"test":"Finds by pubkey"}
-{"info":"Expected event is missing: d9260f596b32b8a863b6afe88233a7254d8030d6ef554bec603a006dd6ef837c","pass":false,"required":true,"test":"Finds by scrape"}
+{"info":"Expected event is missing: 8055f2f581d2089ed8b50354213a55cba79068dd627f0135b8bb476f2fc8bec2","pass":false,"required":true,"test":"Finds by pubkey"}
+{"info":"Expected event is missing: 8055f2f581d2089ed8b50354213a55cba79068dd627f0135b8bb476f2fc8bec2","pass":false,"required":true,"test":"Finds by scrape"}
 {"info":null,"pass":true,"required":true,"test":"Since and until filters are inclusive"}
 {"info":null,"pass":true,"required":true,"test":"Limit zero works"}
 {"info":null,"pass":true,"required":false,"test":"Ephemeral subscriptions work"}
@@ -75,7 +75,7 @@
 {"info":"Failed to delete","pass":false,"required":true,"test":"Delete by a-tag is bound by a-tag"}
 {"info":null,"pass":true,"required":true,"test":"Cannot delete by id of other people's events"}
 {"info":null,"pass":true,"required":true,"test":"Cannot delete by a-tag of other people's events"}
-{"info":"blocked: eb058f1edb31b3e3f8a80c852c346c172386e41b99d9f515bbac429fdd01029b has been deleted","pass":true,"required":true,"test":"Resubmission of deleted-by-id event is rejected"}
-{"info":"blocked: ade877a38ff224d4c2d604cf1e1e6b96e2cb9e56870584b7d077e960e0884a02 was deleted by address 30023:88f2533a0723d15af5c815c8ca5038320ecc6e516be3223cf6de5ac83b6db47a:resubmission_of_older_delete_by_addr because it is older than the delete: event: 1798497793 delete: 1798497973","pass":true,"required":true,"test":"Rejects submission of event before address is deleted"}
+{"info":"blocked: a77fb592737f02c7961b81af6dd976533502144e112e34da2883babd3eddf03c has been deleted","pass":true,"required":true,"test":"Resubmission of deleted-by-id event is rejected"}
+{"info":"blocked: dd95b98eb4eb30153989e85594895ca954b6799adb2142510aa6f67506827d43 was deleted by address 30023:7d68e8b3d13135417d96ada335997c2d20889a7ff6066e4d964f93629c34edce:resubmission_of_older_delete_by_addr because it is older than the delete: event: 1798510121 delete: 1798510301","pass":true,"required":true,"test":"Rejects submission of event before address is deleted"}
 {"info":null,"pass":true,"required":true,"test":"Accepts submission of event after address is deleted"}
 {"info":null,"pass":true,"required":false,"test":"Can AUTH as unknown"}

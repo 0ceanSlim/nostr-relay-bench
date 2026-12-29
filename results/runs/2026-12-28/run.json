@@ -46,9 +46,9 @@
   "load_threads": 4
  },
  "tools": {
-  "relay-bench": "84f7eaf7b246",
-  "relay-tester": "385264294ba9",
-  "nostr-bench": "b63abc786aa5"
+  "relay-bench": "f63aff28b144",
+  "relay-tester": "8d21e616ad5c",
+  "nostr-bench": "27cdb4a5da03"
  },
  "capability": {
   "chorus": 32,

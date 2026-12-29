@@ -3,7 +3,7 @@
  "name": "ORLY",
  "version": "v0.66.11",
  "commit": "8a5e0eb889286fa3a8389c232f52501c7a120943",
- "started": "2026-12-28T22:16:25+00:00",
+ "started": "2026-12-29T01:03:07+00:00",
  "activity": {
   "commits_90d": 129,
   "last_commit": "2026-12-19"
@@ -22,7 +22,7 @@
    "tail": ""
   },
   "ingest_wraps": {
-   "rc": 2,
+   "rc": 0,
    "tail": ""
   },
   "query_vector": {
@@ -30,7 +30,7 @@
    "tail": ""
   },
   "query_count": {
-   "rc": 2,
+   "rc": 0,
    "tail": ""
   },
   "neg_light": {
@@ -46,7 +46,7 @@
    "tail": ""
   },
   "idle": {
-   "rc": 2,
+   "rc": 0,
    "tail": ""
   },
   "write_roundtrip": {
@@ -65,7 +65,7 @@
  "nip11": {
   "name": "ORLY",
   "description": "relay powered by the orly framework https://git.smesh.lol/orly dashboard: http://relay:3334/",
-  "pubkey": "52470d004605ea788766bbb7811daec31f6df0c103ff5a9235022451c35eb9f6",
+  "pubkey": "5bda6be4c8e082d65c26fcdfa358b427d0c67597dd9a420dfc42e30363d73834",
   "supported_nips": [
    1,
    4,
@@ -113,13 +113,13 @@
   "db_type": "badger"
  },
  "footprint": {
-  "rss_mb": 1314.8,
-  "disk_mb": 336.5
+  "rss_mb": 4462.6,
+  "disk_mb": 2358.1
  },
  "nip11_default": {
   "name": "ORLY",
   "description": "relay powered by the orly framework https://git.smesh.lol/orly dashboard: http://relay:3334/",
-  "pubkey": "e3dac87bcb68e480d3f15004a7e4b885f9d1763b1b7a74df364f9e353370b9d9",
+  "pubkey": "f8fff398bcf69240923c1450db0c243f284cf1d4f61ebde4f36868d4009b6a5a",
   "supported_nips": [
    1,
    4,
@@ -165,5 +165,5 @@
   "theme": "auto",
   "db_type": "badger"
  },
- "minutes": 33.9
+ "minutes": 72.7
 }
