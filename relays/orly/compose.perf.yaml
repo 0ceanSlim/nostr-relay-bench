@@ -1,7 +1,8 @@
 # ORLY perf profile. All load comes from one container IP, so the per-IP HTTP guard budgets are
 # raised, the per-IP, total-connection and goroutine caps are lifted (configurable since v0.66;
 # before that the per-IP cap was clamped to 10 in code), and the per-filter result cap goes from
-# 256 to 5000. NIP-77 ships switched off and is turned on, since the bench tests it. Nothing else
+# 256 to 5000. The adaptive limiter is off: during a bulk load it refuses every write while it compacts
+# the database, which turned away 752,466 of 850,000 gift wraps on 2026-12-28. NIP-77 ships switched off and is turned on, since the bench tests it. Nothing else
 # changes. Already open as shipped: every kind
 # is accepted (ACL mode none) and kind 1059 is served without AUTH (ORLY_AUTH_REQUIRED=false).
 services:
@@ -13,5 +14,6 @@ services:
       ORLY_MAX_GLOBAL_CONNECTIONS: "20000"    # default 500; the idle step opens 10000
       ORLY_GOROUTINE_WARNING: "500000"        # default 5000, above which new connections are slowed
       ORLY_GOROUTINE_MAX: "1000000"           # default 10000, above which they are refused
+      ORLY_RATE_LIMIT_ENABLED: "false"        # default true: delays, and refuses writes during compaction
       ORLY_NEGENTROPY_ENABLED: "true"         # default false
       ORLY_QUERY_RESULT_LIMIT: "5000"         # default 256 events per filter

@@ -29,6 +29,12 @@ NAMES = {"ingest": "bulk ingest", "ingest_dup": "duplicate resends", "write_roun
          "fanout": "live fan-out", "idle": "idle connections", "dm_inbox": "gift-wrap inbox", "dm_catchup": "inbox catch-up",
          "dm_ids": "gift wraps by id", "concord_page": "community page", "concord_paging": "community paging", "count": "COUNT",
          "neg_light_90": "negentropy (small)", "neg_heavy_90": "negentropy (large)"}
+# Runs where the bench itself changed, so a jump that day isn't all the relays' doing. The page
+# marks these on its chart and the headlines lead with them.
+BENCH_CHANGES = {
+    "2026-12-28": "Bench changed: negentropy now AUTHs, limits that held back ditto-relay, ORLY and pyramid are lifted, "
+                  "and correctness also counts checks that pass once a closed relay is opened.",
+}
 MOVE = 0.10        # a relay's overall index moving more than this is a headline
 TEST_MOVE = 0.50   # so is a single test moving more than this
 BAD = {"dropped": "dropped requests", "wrong": "wrong answers", "refused": "refused", "timeout": "timed out", "failed": "failed", "noanswer": "no answers"}
@@ -133,6 +139,8 @@ def some(xs, k=4):
 
 
 def pct(a, b):
+    if b >= 10 * a:
+        return f"{b / a:,.0f}×"
     return f"{'+' if b >= a else '−'}{abs(b / a - 1) * 100:.0f}%"
 
 
@@ -157,6 +165,8 @@ def diff(prev, cur, caps_prev, caps_cur):
     for rid in sorted(set(cur["relays"]) & set(prev["relays"])):
         a, b = prev["relays"][rid], cur["relays"][rid]
         name = names[rid]
+        # The same release twice: a test that starts working is the bench's doing or luck, not a fix.
+        same = a.get("version") == b.get("version") and a.get("commit") == b.get("commit")
         if a.get("version") != b.get("version") and b.get("version"):
             items.append({"relay": rid, "kind": "version", "good": None, "weight": 40,
                           "text": f"{name} {a.get('version') or '?'} → {b['version']}"})
@@ -210,7 +220,8 @@ def diff(prev, cur, caps_prev, caps_cur):
             items.append({"relay": rid, "kind": "feature", "good": True, "weight": 76, "text": f"{name} now supports {some(gained)}"})
         if fixed:
             items.append({"relay": rid, "kind": "test", "good": True, "weight": 75,
-                          "text": f"{name} fixed {len(fixed)} test{'s' if len(fixed) > 1 else ''}: {some(fixed)}"})
+                          "text": (f"{name}, same release, now has valid results for" if same else f"{name} fixed")
+                                  + f" {len(fixed)} {'more ' if same else ''}test{'s' if len(fixed) > 1 else ''}: {some(fixed)}"})
         ta, tb = a.get("tester") or {}, b.get("tester") or {}
         if ta.get("required_total") and tb.get("required_total") and ta["required_pass"] != tb["required_pass"]:
             d = tb["required_pass"] - ta["required_pass"]
@@ -219,6 +230,9 @@ def diff(prev, cur, caps_prev, caps_cur):
         if caps_prev and caps_cur and rid in caps_prev and rid in caps_cur and caps_prev[rid] != caps_cur[rid]:
             items.append({"relay": rid, "kind": "capability", "good": caps_cur[rid] > caps_prev[rid], "weight": 45,
                           "text": f"{name} capability {caps_prev[rid]} → {caps_cur[rid]}"})
+
+    if cur["date"] in BENCH_CHANGES:
+        items.append({"relay": None, "kind": "bench", "good": None, "weight": 99, "text": BENCH_CHANGES[cur["date"]]})
 
     # Every index is relative to strfry, so when strfry itself moves, say so before anything else.
     if bp and bc:
@@ -265,7 +279,7 @@ def compute(index_json):
             items = diff(prev, cur, prev.get("capability"), caps_cur)
             prev_date = prev["date"]
         out.append({"date": cur["date"], "prev": prev_date, "relays": len(cur["relays"]), "items": items})
-    return {"runs": out[::-1]}
+    return {"runs": out[::-1], "bench": sorted(BENCH_CHANGES.items())}
 
 
 def main():

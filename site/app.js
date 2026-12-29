@@ -413,8 +413,6 @@ function drawField() {
 
 const RANGES = [["7", "Last week"], ["31", "Month"], ["92", "3 months"], ["366", "Year"], ["all", "All time"]];
 const VIEWS = [["value", "Score"], ["change", "Change"]];
-// Dates the bench itself changed in a way that moves results; marked on the chart.
-const BENCH_CHANGES = [["2026-12-28", "Bench changed: negentropy now AUTHs, limits that held back ditto-relay, ORLY and pyramid are lifted, and correctness also counts checks that pass once a closed relay is opened."]];
 let HM = store.get("hm", "perf"), HR = store.get("hr", "all"), HV = store.get("hv", "change"), hot = null;
 const DAY = 864e5, ts = d => Date.parse(d + "T00:00:00Z");
 const dShort = d => new Date(ts(d)).toLocaleDateString("en", { day: "numeric", month: "short", timeZone: "UTC" });
@@ -540,7 +538,7 @@ function drawHist() {
   g += `</g>`;
   if (change) g += `<line class="ref" x1="${L}" x2="${W - R}" y1="${Y(log ? 1 : 0)}" y2="${Y(log ? 1 : 0)}"/>`;
   else if (log && !m[0].startsWith("test:")) g += `<line class="ref" x1="${L}" x2="${W - R}" y1="${Y(100)}" y2="${Y(100)}"/>`;
-  for (const [d, text] of BENCH_CHANGES) if (ts(d) > t0 && ts(d) < t1) g += `<g class="bc" data-tip="${esc(text)}"><rect x="${X(ts(d)) - 6}" y="${T}" width="12" height="${H - T - B}"/><line x1="${X(ts(d))}" x2="${X(ts(d))}" y1="${T}" y2="${H - B}"/></g>`;
+  for (const [d, text] of NEWS.bench || []) if (ts(d) > t0 && ts(d) < t1) g += `<g class="bc" data-tip="${esc(text)}"><rect x="${X(ts(d)) - 6}" y="${T}" width="12" height="${H - T - B}"/><line x1="${X(ts(d))}" x2="${X(ts(d))}" y1="${T}" y2="${H - B}"/></g>`;
 
   // The chosen relay and the biggest movers stand out; the rest stay readable behind them.
   const size = s => s.move == null ? 0 : Math.abs(log ? Math.log(s.move) : s.move);

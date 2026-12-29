@@ -41,6 +41,8 @@ def status(r):
         # make a throughput number meaningless; past 1% the relay isn't storing the load.
         refused = d.get("ok_false_refused", 0)
         sent = max(1, d.get("sent", 0))
+        if not d.get("sent"):  # it never got as far as sending: the relay took no connections
+            return "noanswer"
         if refused > 0.01 * sent:
             return "refused"
         if d.get("unacked", 0) > LOST_OK * sent:
