@@ -9,7 +9,7 @@ load_threads = 4
 label = ""
 
 [full]
-events = 1000000          # dataset size; ~30% public events, ~70% gift wraps (relay-bench's mix)
+events = 1000000          # dataset size; ~15% public events, ~85% gift wraps (relay-bench's mix)
 seed = 1
 queries = 4000
 dup_count = 100000

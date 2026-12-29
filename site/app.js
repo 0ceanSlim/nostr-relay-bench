@@ -295,7 +295,7 @@ function drawHead() {
   const ev = s.events || 1000000;
   const steps = [
     ["Build", `Each relay from its newest release (or main), in Docker, pinned to ${esc(host.relay_cpus ? "CPUs " + host.relay_cpus : "its own CPUs")}.`],
-    ["Load", `${fmt(ev)} generated events: 30% public notes, reactions and articles, 70% NIP-17 gift wraps.`],
+    ["Load", `${fmt(ev)} generated events: 15% public notes, reactions and articles, 85% NIP-17 gift wraps.`],
     ["Measure", `${TESTS.length} tests in ${AREAS.length} areas, each against strfry in the same run.`, "tests"],
     ["Check", "relay-tester's protocol checks, as shipped and opened up, plus 18 scored capabilities.", "method"]];
   $("#steps").innerHTML = steps.map(([t, d, tab], i) => `<div class="step"><span class="n">${i + 1} /</span><b>${t}</b><span>${d}${tab ? ` <a href="#" data-tab="${tab}">more</a>` : ""}</span></div>`).join("");
@@ -1001,7 +1001,7 @@ function drawMethod() {
     <h3>What runs</h3>
     <p>Each relay is built from its newest release tag, or from the head of its default branch when it doesn't tag releases, with the Docker definition in <code>relays/&lt;id&gt;/</code>. It runs three times, each on a fresh volume. The <b>perf profile</b> raises every per-client limit so the load generator, not a rate limiter, is what gets measured, and opens gift-wrap reads where the relay allows it. The <b>default profile</b> is the relay as shipped. relay-tester checks that one, then a fresh copy of the opened one. Where a relay needs a change to accept load at all (a membership gate, say), its notes say so.</p>
     <h3>Load</h3>
-    <p>${fmt(s.events || 1000000)} events from relay-bench's generator (seed ${s.seed ?? 1}): about 30% public events (kinds 0, 1, 7, 10050, 30023, 30078, replaceables, community traffic) and 70% NIP-17 gift wraps. Public events go in first and every public query runs before any gift wrap is loaded, so a relay that keeps gift wraps private is judged on everything else as normal. Each query workload is a pool of distinct queries drawn from the dataset with a fixed seed, so every relay faces the identical request stream and every answer is checked against what the dataset says it must be. The Tests tab lists each one.</p>
+    <p>${fmt(s.events || 1000000)} events from relay-bench's generator (seed ${s.seed ?? 1}): about 15% public events (kinds 0, 1, 7, 10050, 30023, 30078, replaceables, community traffic) and 85% NIP-17 gift wraps. Public events go in first and every public query runs before any gift wrap is loaded, so a relay that keeps gift wraps private is judged on everything else as normal. Each query workload is a pool of distinct queries drawn from the dataset with a fixed seed, so every relay faces the identical request stream and every answer is checked against what the dataset says it must be. The Tests tab lists each one.</p>
     <h3>Tools</h3>
     <p>relay-bench (VectorPrivacy/magnitude-relay) for load, queries, COUNT, negentropy, live fan-out and idle connections; nostr-bench (privkeyio) for one-event-at-a-time writes; relay-tester (mikedilger) for protocol conformance. Each is pinned to a commit in <code>tools/</code>${Object.keys(tools).length ? ` (images ${Object.entries(tools).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(", ")})` : ""}. relay-bench's live tests are patched to subscribe to public kinds instead of gift wraps, so a relay that keeps gift wraps private isn't marked as failing delivery; its Dockerfile says exactly what changed.</p>
     <h3>Machine</h3>
