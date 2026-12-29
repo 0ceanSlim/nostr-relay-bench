@@ -1,0 +1,21 @@
+{
+  "relay_url": "ws://relay:3355/",
+  "relay_name": "haven",
+  "workers": 8,
+  "num_events": 20000,
+  "async_mode": false,
+  "results": [
+    {
+      "test": "Peak Throughput",
+      "events_per_second": 65.05,
+      "avg_latency_ms": 68.771,
+      "p50_latency_ms": 0.196,
+      "p90_latency_ms": 11.813,
+      "p95_latency_ms": 69.450,
+      "p99_latency_ms": 2258.921,
+      "success_rate": 99.3,
+      "total_events": 19851,
+      "errors": 149
+    }
+  ]
+}

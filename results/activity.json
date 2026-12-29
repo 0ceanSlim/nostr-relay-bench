@@ -1,10 +1,10 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "relays": {
   "vespa-relay": {
    "name": "vespa-relay",
-   "commits_90d": 984,
-   "last_commit": "2026-12-27"
+   "commits_90d": 996,
+   "last_commit": "2026-12-28"
   },
   "morp": {
    "name": "MORP",
@@ -18,8 +18,8 @@
   },
   "nostream": {
    "name": "nostream",
-   "commits_90d": 725,
-   "last_commit": "2026-12-26"
+   "commits_90d": 727,
+   "last_commit": "2026-12-28"
   },
   "ditto-relay": {
    "name": "ditto-relay",
@@ -48,13 +48,13 @@
   },
   "citrine": {
    "name": "Citrine",
-   "commits_90d": 162,
-   "last_commit": "2026-12-27"
+   "commits_90d": 165,
+   "last_commit": "2026-12-28"
   },
   "swarm": {
    "name": "swarm",
-   "commits_90d": 52,
-   "last_commit": "2026-11-23"
+   "commits_90d": 64,
+   "last_commit": "2026-12-28"
   },
   "pyramid": {
    "name": "pyramid",
@@ -113,8 +113,8 @@
   },
   "superconductor": {
    "name": "SuperConductor",
-   "commits_90d": 17,
-   "last_commit": "2026-12-26"
+   "commits_90d": 25,
+   "last_commit": "2026-12-29"
   },
   "bcr-relay": {
    "name": "bcr-relay",
@@ -128,8 +128,8 @@
   },
   "Nostra (Notra)": {
    "name": "Nostra (Notra)",
-   "commits_90d": 17,
-   "last_commit": "2026-12-26"
+   "commits_90d": 27,
+   "last_commit": "2026-12-28"
   },
   "Relayer Basic": {
    "name": "Relayer Basic",
@@ -364,7 +364,7 @@
   },
   "zooid": {
    "name": "zooid",
-   "commits_90d": 13,
+   "commits_90d": 8,
    "last_commit": "2026-11-11"
   },
   "Parrhesia": {
@@ -379,7 +379,7 @@
   },
   "Ditto (server)": {
    "name": "Ditto (server)",
-   "commits_90d": 503,
+   "commits_90d": 504,
    "last_commit": "2026-12-27"
   },
   "lisp-nostr-relay": {
@@ -399,7 +399,7 @@
   },
   "nak serve": {
    "name": "nak serve",
-   "commits_90d": 98,
+   "commits_90d": 96,
    "last_commit": "2026-12-15"
   },
   "smartflowsocial-blastr": {
@@ -424,7 +424,7 @@
   },
   "Snowflare": {
    "name": "Snowflare",
-   "commits_90d": 3,
+   "commits_90d": 1,
    "last_commit": "2026-10-03"
   },
   "nostr-relay (CodyTseng)": {
@@ -480,8 +480,8 @@
   },
   "keychat-relay-ext": {
    "name": "keychat-relay-ext",
-   "commits_90d": 3,
-   "last_commit": "2026-12-25"
+   "commits_90d": 5,
+   "last_commit": "2026-12-28"
   },
   "blastr": {
    "name": "blastr",

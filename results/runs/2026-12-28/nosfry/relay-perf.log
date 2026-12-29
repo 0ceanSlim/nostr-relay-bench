@@ -1,0 +1,8 @@
+relay-1  | [2m2026-12-28T18:55:53.511172Z[0m [32m INFO[0m [2mnosfry[0m[2m:[0m open-file limit [3mlimit[0m[2m=[0m1048576 [3mrequested[0m[2m=[0m1000000
+relay-1  | [2m2026-12-28T18:55:53.511842Z[0m [32m INFO[0m [2mnosfry[0m[2m:[0m listening [3maddress[0m[2m=[0m0.0.0.0:7777
+relay-1  | [2m2026-12-28T18:55:53.512428Z[0m [32m INFO[0m [2mnosfry[0m[2m:[0m connection cap [3mmax_connections[0m[2m=[0m917440 [3msoft_nofile[0m[2m=[0m1048576
+relay-1  | [2m2026-12-28T18:59:18.250600Z[0m [33m WARN[0m [2mnosfry::writer[0m[2m:[0m slow store commit [3melapsed_ms[0m[2m=[0m1088 [3mevents[0m[2m=[0m316
+relay-1  | [2m2026-12-28T18:59:21.199110Z[0m [33m WARN[0m [2mnosfry::writer[0m[2m:[0m slow store commit [3melapsed_ms[0m[2m=[0m1049 [3mevents[0m[2m=[0m196
+relay-1  | [2m2026-12-28T18:59:35.379027Z[0m [33m WARN[0m [2mnosfry::writer[0m[2m:[0m slow store commit [3melapsed_ms[0m[2m=[0m1236 [3mevents[0m[2m=[0m196
+relay-1  | [2m2026-12-28T18:59:49.706362Z[0m [33m WARN[0m [2mnosfry::writer[0m[2m:[0m slow store commit [3melapsed_ms[0m[2m=[0m1013 [3mevents[0m[2m=[0m316
+relay-1  | [2m2026-12-28T19:00:04.235966Z[0m [33m WARN[0m [2mnosfry::writer[0m[2m:[0m slow store commit [3melapsed_ms[0m[2m=[0m1386 [3mevents[0m[2m=[0m207

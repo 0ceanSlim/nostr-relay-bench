@@ -1,0 +1,81 @@
+{"info":null,"pass":true,"required":false,"test":"NIP-11 document is provided"}
+{"info":null,"pass":true,"required":false,"test":"Claims support for NIP-04 (old DMs)"}
+{"info":null,"pass":true,"required":false,"test":"Claims support for NIP-09 (Deletion)"}
+{"info":null,"pass":true,"required":false,"test":"Claims support for NIP-11 (Relay Information Document)"}
+{"info":null,"pass":false,"required":false,"test":"Claims support for NIP-26 (Delegated Event Signing)"}
+{"info":null,"pass":false,"required":false,"test":"Claims support for NIP-29 (Relay-based Groups)"}
+{"info":null,"pass":true,"required":false,"test":"Claims support for NIP-40 (Expiration Timestamp)"}
+{"info":null,"pass":true,"required":false,"test":"Claims support for NIP-42 (AUTH)"}
+{"info":null,"pass":true,"required":false,"test":"Claims support for NIP-45 (COUNT)"}
+{"info":null,"pass":true,"required":false,"test":"Claims support for NIP-50 (SEARCH)"}
+{"info":null,"pass":false,"required":false,"test":"Claims support for NIP-59 (Giftwrap)"}
+{"info":null,"pass":true,"required":false,"test":"Claims support for NIP-65 (Relay Lists)"}
+{"info":null,"pass":false,"required":false,"test":"Claims support for NIP-94 (File Metadata)"}
+{"info":null,"pass":false,"required":false,"test":"Claims support for NIP-96 (HTTP file storage)"}
+{"info":null,"pass":true,"required":false,"test":"Prompts for AUTH when client connects"}
+{"info":null,"pass":true,"required":true,"test":"Auth event kind is verified"}
+{"info":null,"pass":true,"required":true,"test":"Auth event relay is verified"}
+{"info":null,"pass":true,"required":true,"test":"Auth event challenge is verified"}
+{"info":null,"pass":true,"required":true,"test":"Auth event time is verified"}
+{"info":"Timed out after EOSE","pass":true,"required":true,"test":"Supports EOSE"}
+{"info":"Did not close after EOSE","pass":false,"required":false,"test":"Closes complete subscriptions after EOSE"}
+{"info":"Did not close after EOSE","pass":true,"required":true,"test":"Keeps open incomplete subscriptions after EOSE"}
+{"info":null,"pass":true,"required":false,"test":"Public can write"}
+{"info":null,"pass":true,"required":false,"test":"Accepts relay lists from the public"}
+{"info":null,"pass":true,"required":false,"test":"Accepts DM relay lists from the public"}
+{"info":null,"pass":true,"required":false,"test":"Accepts ephemeral events from the public"}
+{"info":null,"pass":true,"required":true,"test":"Sends OK after EVENT"}
+{"info":"blocked: signature is invalid","pass":true,"required":true,"test":"Verifies event signatures"}
+{"info":"blocked: event id is computed incorrectly, event has ID cafebabecafebabecafebabecafebabecafebabecafebabecafebabecafebabe, but when computed it is 59735d79c0b87c37e07c9c435a9997dafb4cf42f1e6689d1a31f12251a42b05a","pass":true,"required":true,"test":"Verifies event ID hashes"}
+{"info":null,"pass":true,"required":true,"test":"Accepts NIP-01 JSON escape sequences"}
+{"info":"blocked: event id is computed incorrectly, event has ID c90fb81376c2e698433bff894c63b20442cdf30e2c033691f792745a3881b4bf, but when computed it is 0098b64ceb52862ba8f783d3c9b431d8a6c582844efd0ff072a3b95a703ad682","pass":false,"required":false,"test":"Accepts unlisted JSON escape sequences"}
+{"info":"Timed out","pass":false,"required":false,"test":"Accepts literals for JSON escape sequences"}
+{"info":null,"pass":true,"required":true,"test":"Accepts UTF-8 non-characters"}
+{"info":null,"pass":true,"required":true,"test":"Accepts event.created_at one week old"}
+{"info":null,"pass":true,"required":false,"test":"Accepts event.created_at one month old"}
+{"info":null,"pass":true,"required":false,"test":"Accepts event.created_at one year old"}
+{"info":null,"pass":true,"required":false,"test":"Accepts event.created_at from before nostr"}
+{"info":null,"pass":true,"required":false,"test":"Accepts event.created_at from before 2000"}
+{"info":null,"pass":true,"required":false,"test":"Accepts event.created_at from 1970"}
+{"info":"blocked: event id is computed incorrectly, event has ID 00e3191153978693eb468ca4c18083064b113538bb996e9edf8a82c961197d11, but when computed it is a5f1a9712f7aa6509e4dc2dbd7334ecc1fb3ea6cd78f6b69b65f36955fe5eef4","pass":false,"required":false,"test":"Accepts event.created_at from before 1970"}
+{"info":"blocked: timestamp too far in the future","pass":false,"required":false,"test":"Accepts event.created_at one year into the future"}
+{"info":"blocked: timestamp too far in the future","pass":false,"required":false,"test":"Accepts event.created_at in the distant future"}
+{"info":"blocked: timestamp too far in the future","pass":false,"required":false,"test":"Accepts event.created_at greater than signed 32-bit"}
+{"info":"blocked: timestamp too far in the future","pass":false,"required":false,"test":"Accepts event.created_at greater than unsigned 32-bit"}
+{"info":"blocked: event id is computed incorrectly, event has ID 71d63f208716e8f23b2add7e793ac26851cea665146abd971cfc9fab5300eb4f, but when computed it is 2134fc3667899d375b1b7657641e2f920eeab6537f10b3cf3fb176e2929d8362","pass":false,"required":false,"test":"Accepts event.created_at in scientific notation"}
+{"info":null,"pass":true,"required":false,"test":"Accepts events with empty tags"}
+{"info":null,"pass":true,"required":true,"test":"Events are ordered from newest to oldest"}
+{"info":null,"pass":true,"required":true,"test":"Newest events are returned when filter is limited"}
+{"info":"Expected event is missing: d9260f596b32b8a863b6afe88233a7254d8030d6ef554bec603a006dd6ef837c","pass":false,"required":true,"test":"Finds by id"}
+{"info":"Expected event is missing: d9260f596b32b8a863b6afe88233a7254d8030d6ef554bec603a006dd6ef837c","pass":false,"required":true,"test":"Finds by pubkey and kind"}
+{"info":null,"pass":true,"required":true,"test":"Finds by pubkey and tags"}
+{"info":null,"pass":true,"required":true,"test":"Finds by kind and tags"}
+{"info":null,"pass":true,"required":true,"test":"Finds by tags"}
+{"info":null,"pass":true,"required":true,"test":"Finds by multiple tags"}
+{"info":"Expected event is missing: d9260f596b32b8a863b6afe88233a7254d8030d6ef554bec603a006dd6ef837c","pass":false,"required":true,"test":"Finds by pubkey"}
+{"info":"Expected event is missing: d9260f596b32b8a863b6afe88233a7254d8030d6ef554bec603a006dd6ef837c","pass":false,"required":true,"test":"Finds by scrape"}
+{"info":null,"pass":true,"required":true,"test":"Since and until filters are inclusive"}
+{"info":null,"pass":true,"required":true,"test":"Limit zero works"}
+{"info":null,"pass":true,"required":false,"test":"Ephemeral subscriptions work"}
+{"info":null,"pass":false,"required":false,"test":"Persists ephemeral events"}
+{"info":null,"pass":true,"required":true,"test":"Accepts metadata"}
+{"info":null,"pass":true,"required":true,"test":"Replaces metadata"}
+{"info":null,"pass":false,"required":true,"test":"Accepts Contactlists"}
+{"info":"Not accepting contact lists","pass":false,"required":true,"test":"Replaces Contactlists"}
+{"info":null,"pass":false,"required":false,"test":"Replaced events are still available by ID"}
+{"info":null,"pass":true,"required":true,"test":"Replaceable events replace older ones"}
+{"info":"Refused submission of older replaceable event","pass":true,"required":true,"test":"Replaceable events rejected if a newer one exists"}
+{"info":null,"pass":true,"required":true,"test":"Addressable events replace older ones"}
+{"info":"Refused submission of older addressable event","pass":true,"required":true,"test":"Addressable events rejected if a newer one exists"}
+{"info":null,"pass":true,"required":true,"test":"Finds replaceable events"}
+{"info":null,"pass":true,"required":true,"test":"Finds addressable events"}
+{"info":null,"pass":true,"required":true,"test":"Deletes by id"}
+{"info":"Deleted event did not get deleted","pass":false,"required":true,"test":"Deletes by a-tag address"}
+{"info":null,"pass":true,"required":true,"test":"Delete by a-tag deletes older but not newer"}
+{"info":"Failed to delete","pass":false,"required":true,"test":"Delete by a-tag is bound by a-tag"}
+{"info":null,"pass":true,"required":true,"test":"Cannot delete by id of other people's events"}
+{"info":null,"pass":true,"required":true,"test":"Cannot delete by a-tag of other people's events"}
+{"info":"blocked: eb058f1edb31b3e3f8a80c852c346c172386e41b99d9f515bbac429fdd01029b has been deleted","pass":true,"required":true,"test":"Resubmission of deleted-by-id event is rejected"}
+{"info":"blocked: ade877a38ff224d4c2d604cf1e1e6b96e2cb9e56870584b7d077e960e0884a02 was deleted by address 30023:88f2533a0723d15af5c815c8ca5038320ecc6e516be3223cf6de5ac83b6db47a:resubmission_of_older_delete_by_addr because it is older than the delete: event: 1798497793 delete: 1798497973","pass":true,"required":true,"test":"Rejects submission of event before address is deleted"}
+{"info":null,"pass":true,"required":true,"test":"Accepts submission of event after address is deleted"}
+{"info":null,"pass":true,"required":false,"test":"Can AUTH as unknown"}

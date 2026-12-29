@@ -1,0 +1,200 @@
+relay-1  | 1798497959399469⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399525⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959399534⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399542⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399604⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399647⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959399663⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399719⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959399731⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399739⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399745⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399806⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399849⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959399869⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399877⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399884⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399890⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399901⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399906⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399915⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399921⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399926⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399990⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959400034⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959400048⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959400056⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959400109⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959400120⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959400141⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959400174⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959400236⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959400245⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959400329⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959400350⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959400357⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959400855⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959400870⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959400919⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959400932⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959400975⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959400991⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401034⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401050⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401090⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401107⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401146⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401161⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401201⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401223⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401275⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401289⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401330⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401346⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401388⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401400⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401455⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401490⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401513⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401560⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401569⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401616⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401625⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401678⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401734⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401787⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401844⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401898⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959401937⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959399074⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959399274⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959402379⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959402402⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399667⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399868⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959399470⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959402775⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959402801⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959402839⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959402863⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959402900⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959402928⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959402956⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959403009⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959403066⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959403125⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959403154⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403169⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403182⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403181⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959403191⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403198⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403209⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403216⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403226⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403232⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403238⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403236⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959403248⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403254⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403272⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403278⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403282⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403283⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403292⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403306⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403312⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403322⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403363⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403370⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403393⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403405⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403417⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403423⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403433⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403442⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959403490⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403499⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403548⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403563⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403565⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403583⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403599⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403605⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403611⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403621⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403627⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403637⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959403653⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959404112⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959411397⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959411545⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411565⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411668⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411683⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411689⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411698⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411696⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411705⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411709⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411715⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411718⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411722⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411730⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411731⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411735⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411739⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411742⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411746⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411752⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411756⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411758⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411767⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411761⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411776⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411779⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411782⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411785⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411795⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411800⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411806⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411811⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411815⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411817⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411822⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411823⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411835⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959411944⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959412252⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959412274⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959412289⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959412302⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959412314⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959412320⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959412385⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959412401⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959412406⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959412571⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959412920⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959413143⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959413345⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959413356⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497959416620⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497959416648⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497980171882ℹ️ exiting emergency mode: memory pressure 116.4% < threshold 116.7% /build/pkg/ratelimit/badger_monitor.go:331
+relay-1  | 1798497983263610⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497983263655⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497983263783⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497983263804⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497983263902⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497983263920⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497983264014⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497983264034⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497983264128⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497983264145⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497983264236⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497983264253⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497983264365⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497983272661⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
+relay-1  | 1798497983264424⚠️ refusing connection: emergency mode active /build/pkg/ratelimit/limiter.go:771
+relay-1  | 1798497983272741⚠️ refusing connection from 172.25.0.3: system overloaded /build/app/handle-websocket.go:103
